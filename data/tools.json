@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 113,
+  "tool_count": 114,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3338,6 +3338,37 @@
       "release": "https://github.com/openbenchwork/qidgap/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/qidgap/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/qidgap/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "ptslabel",
+      "title": "Recover action labels shifted by variable frame rates",
+      "tagline": "Audit and repair timestamp-based video action annotations against real decoded presentation times",
+      "problem": "vision",
+      "category": "formats",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyAV",
+        "FFmpeg",
+        "voxel51-eta"
+      ],
+      "symptoms": [
+        "action label points to wrong frames in VFR video",
+        "timestamp to frame conversion drifted after extraction",
+        "temporal annotations assumed a constant frame rate"
+      ],
+      "context": [
+        "Video understanding and temporal action datasets routinely convert timestamp annotations into frame ranges using total duration and frame count. Variable-frame-rate footage breaks that assumption, so labels can land on visually unrelated frames while the pipeline finishes cleanly.",
+        "ptslabel compares timestamps with actual decoded presentation intervals, measures errors from the real FiftyOne/ETA conversion path, rejects ambiguous metadata, and exports corrected FiftyOne and ActivityNet annotations with exact frame sets."
+      ],
+      "quickstart": "bash scripts/install_ffmpeg_7.1.1.sh\nuv sync --locked --extra dev\nuv run ptslabel audit .runtime/clips fixtures/annotations.json \\\n  --policy overlap --out .runtime/audit.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/ptslabel",
+      "release": "https://github.com/openbenchwork/ptslabel/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/ptslabel/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/ptslabel/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
