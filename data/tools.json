@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 114,
+  "tool_count": 116,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3369,6 +3369,66 @@
       "release": "https://github.com/openbenchwork/ptslabel/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/ptslabel/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/ptslabel/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "cutoffproof",
+      "title": "Keep retrieval decisions stable across score conversions",
+      "tagline": "Replay RAG retrieval cutoff decisions through real FAISS and LangChain adapters, diff acceptance, and synthesize verified replacement thresholds or impossibility witnesses",
+      "problem": "retrieval",
+      "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "FAISS",
+        "LangChain",
+        "NumPy"
+      ],
+      "symptoms": [
+        "retrieval scores changed after switching adapters",
+        "accepted documents flipped at the same cutoff",
+        "cosine threshold does not map to L2 distance"
+      ],
+      "context": [
+        "RAG pipelines often gate retrieval with a similarity cutoff, then change vector-store adapters or score interfaces without checking the decision boundary. Squared L2 distance, inner product and relevance-score conversions can preserve nearest-neighbour order while changing which documents are accepted.",
+        "cutoffproof replays real FAISS and LangChain adapters against an independent geometric oracle, reports false accepts and false rejects, and either synthesizes a verified replacement threshold or produces a conflicting-pair certificate showing no single cutoff works."
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run python experiments/make_demo_inputs.py\nuv run cutoffproof audit .runtime/demo/vectors.npz \\\n  --policy examples/retrieval.toml --out .runtime/demo/audit.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/cutoffproof",
+      "release": "https://github.com/openbenchwork/cutoffproof/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/cutoffproof/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/cutoffproof/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "guardorder",
+      "title": "Check agent guardrails finish before protected actions",
+      "tagline": "Deterministically verify agent guardrail ordering and synthesize minimal repairs on the real OpenAI Agents SDK",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "OpenAI Agents SDK",
+        "pytest"
+      ],
+      "symptoms": [
+        "tool ran before guardrail rejection",
+        "streamed output appeared before guardrail finished",
+        "handoff skipped destination guardrail"
+      ],
+      "context": [
+        "Agent frameworks can run input guardrails concurrently with model or tool work. Even a valid rejecting guardrail may fire after a protected action has already started, and handoffs can skip destination checks unless configured.",
+        "guardorder drives fixture-backed workflows through the real OpenAI Agents SDK with barrier-controlled schedules, records causal event order, reports violation traces, and verifies the smallest configuration changes that restore the declared ordering policy."
+      ],
+      "quickstart": "uv sync --frozen\nuv run guardorder check examples/workflow.py:build_fixture \\\n  --policy examples/guardrails.toml --json .runtime/check.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/guardorder",
+      "release": "https://github.com/openbenchwork/guardorder/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/guardorder/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/guardorder/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
