@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 124,
+  "tool_count": 125,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3668,6 +3668,35 @@
       "release": "https://github.com/openbenchwork/chunkoccurrence/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/chunkoccurrence/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/chunkoccurrence/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "aliasbudget",
+      "title": "Find agent tools that become unreachable in some contexts",
+      "tagline": "Context-conditioned agent tool collision audit and minimum public-name alias repair on the real OpenAI Agents SDK",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "OpenAI Agents SDK"
+      ],
+      "symptoms": [
+        "duplicate tool names shadow an enabled implementation",
+        "agent-as-tool names collapse after normalization",
+        "registration order changes which tool runs"
+      ],
+      "context": [
+        "Agents often enable tools dynamically by user role, feature flag or task context. Two implementations can share a public name, or distinct agent names can collapse to the same derived tool name, making one implementation unreachable only in particular capability combinations.",
+        "aliasbudget executes real OpenAI Agents SDK dispatch across contexts and registration orders, identifies unreachable implementations and minimum public-name rename plans, preserves protected names, and verifies repaired registries have no collisions."
+      ],
+      "quickstart": "uv sync\nuv run python -m aliasbudget gate --suite fixtures/registries.json\nuv run pytest",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/aliasbudget",
+      "release": "https://github.com/openbenchwork/aliasbudget/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/aliasbudget/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/aliasbudget/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
