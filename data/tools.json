@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 133,
+  "tool_count": 135,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3943,6 +3943,69 @@
       "release": "https://github.com/openbenchwork/pplledger/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/pplledger/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/pplledger/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "bindstride",
+      "title": "Catch ONNX Runtime bindings reading wrong tensor elements",
+      "tagline": "Detect ONNX Runtime CPU I/O bindings that silently read wrong elements or overwrite neighboring parent slots, with element provenance and verified staging repair",
+      "problem": "serving",
+      "category": "serving",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "ONNX Runtime",
+        "ONNX",
+        "PyTorch",
+        "NumPy"
+      ],
+      "symptoms": [
+        "bound tensor view produced wrong values with valid shape",
+        "transposed or stepped input read wrong elements",
+        "output binding overwrote neighboring request slots"
+      ],
+      "context": [
+        "ONNX Runtime Python I/O binding takes a raw pointer, dtype and shape but no tensor strides. Serving code that passes a base pointer for a transposed, stepped or padded view can succeed with valid shapes while reading or writing the wrong physical elements.",
+        "bindstride runs real CPUExecutionProvider binding calls for NumPy and PyTorch views, maps logical elements to parent-buffer slots, detects neighbor-slot overwrites against full allocation snapshots, keeps dense offset controls direct, and verifies a staging gather/scatter repair."
+      ],
+      "quickstart": "uv sync --frozen\nuv run bindstride selftest --provider cpu --report reports/selftest.json\nuv run python experiments/check_gate.py",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/bindstride",
+      "release": "https://github.com/openbenchwork/bindstride/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/bindstride/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/bindstride/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "splitshadow",
+      "title": "Find dataset shards that disappear or land in the wrong split",
+      "tagline": "Audit Hugging Face Datasets automatic split discovery, classify silent shard mismatches, and synthesize verified configs.data_files repairs",
+      "problem": "data",
+      "category": "loaders",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Datasets",
+        "PyArrow",
+        "PyYAML"
+      ],
+      "symptoms": [
+        "validation shard silently missing from dataset",
+        "automatic split discovery mixed train and test rows",
+        "new Parquet shard changed which files load"
+      ],
+      "context": [
+        "Hugging Face Datasets resolves local repository files into splits through ordered filename and directory patterns. Adding or reorganizing shards can make the loader choose a different pattern family while still loading successfully, dropping rows or leaking validation data into training.",
+        "splitshadow compares the complete physical shard inventory with real Datasets discovery and loaded row identities, attributes each mismatch, isolates trigger files, and generates an explicit configs.data_files YAML repair verified on an isolated copy."
+      ],
+      "quickstart": "uv sync --locked\nuv run splitshadow fixture-gate --report /tmp/report.json\nuv run python experiments/check_gate.py",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/splitshadow",
+      "release": "https://github.com/openbenchwork/splitshadow/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/splitshadow/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/splitshadow/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
