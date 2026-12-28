@@ -85,7 +85,7 @@ root-relative for GitHub Pages.
 | `assets/styles.css` | Editorial stylesheet, responsive rules and print styles |
 | `assets/app.js` | Catalogue search/filter state, URL params, keyboard shortcuts and copy buttons |
 | `assets/fonts/` | Self-hosted WOFF2 subsets and their SIL OFL license texts |
-| `assets/favicon.svg`, `assets/og-card.png` | Site icon and 1200×630 social card |
+| `assets/favicon.svg`, `assets/openbenchwork-avatar.png`, `assets/og-card.png` | Site icon, organisation avatar export (same mark) and 1200×630 social card |
 | `tests/test_site.py` | Data, page, link, asset, font and reproducible-build checks |
 | `.github/workflows/ci.yml` | Tests, build and freshness check on pushes and pull requests |
 | `.github/workflows/pages.yml` | Builds and deploys `_site/` to GitHub Pages on `main` |
