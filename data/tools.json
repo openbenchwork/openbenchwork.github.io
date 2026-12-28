@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 129,
+  "tool_count": 130,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3821,6 +3821,37 @@
       "release": "https://github.com/openbenchwork/previewleak/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/previewleak/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/previewleak/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "foldcurve",
+      "title": "Check tuned classification thresholds reproduce reported scores",
+      "tagline": "Forensic checker that replays scikit-learn TunedThresholdClassifierCV against out-of-fold decisions and certifies exact thresholds",
+      "problem": "serving",
+      "category": "serving",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "scikit-learn",
+        "NumPy",
+        "SciPy"
+      ],
+      "symptoms": [
+        "tuned threshold score is not attainable on validation folds",
+        "reported balanced accuracy drops on replay",
+        "chosen threshold regret after grid interpolation"
+      ],
+      "context": [
+        "scikit-learn TunedThresholdClassifierCV can evaluate thresholds on fold-specific grids and interpolate scores onto a common grid. Because classification decisions are step functions, the reported score at the selected threshold may not match applying that threshold to the same validation predictions.",
+        "foldcurve replays the real tuner against explicit fold scores, separates interpolation error from selection regret and coarse-grid loss, verifies an exact replacement threshold with an independent boundary oracle, and refuses to conflate mean-fold tuning with pooled out-of-fold scoring."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run foldcurve audit --csv fixtures/minimal_witness.csv \\\n  --scoring balanced_accuracy --thresholds 3 --out .runtime/audit.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/foldcurve",
+      "release": "https://github.com/openbenchwork/foldcurve/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/foldcurve/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/foldcurve/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
