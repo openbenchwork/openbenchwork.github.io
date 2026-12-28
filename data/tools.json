@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 135,
+  "tool_count": 136,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4006,6 +4006,38 @@
       "release": "https://github.com/openbenchwork/splitshadow/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/splitshadow/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/splitshadow/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "cornerphase",
+      "title": "Find oriented-box labels changed by starting corner and direction",
+      "tagline": "Audit oriented-box corner-encoding invariance in Ultralytics 8.3.0 resampling, conversion, and rotated candidate selection",
+      "problem": "vision",
+      "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Ultralytics",
+        "OpenCV",
+        "Shapely",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "same polygon encoded from another starting corner changed fitted box",
+        "resampled oriented-box labels diverged after augmentation",
+        "rotated assignment membership changed for identical geometry"
+      ],
+      "context": [
+        "Oriented bounding boxes can be stored as the same quadrilateral in eight cyclic or reversed vertex orders. Ultralytics resamples polygons and fits minimum-area rectangles, so the starting corner and direction can change which interior vertices survive and which rotated box becomes the training target.",
+        "cornerphase generates deterministic convex polygons, exercises real Ultralytics 8.3.0 dataset resampling, conversion and rotated candidate selection, checks equivalence against an independent geometry oracle, and verifies a vertex-preserving repair that is invariant to camera orientation and encoding order."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run cornerphase audit-fixtures --report .runtime/audit_report.json\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/cornerphase",
+      "release": "https://github.com/openbenchwork/cornerphase/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/cornerphase/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/cornerphase/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
