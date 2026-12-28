@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 122,
+  "tool_count": 123,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3609,6 +3609,36 @@
       "release": "https://github.com/openbenchwork/spanveto/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/spanveto/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/spanveto/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "rankballast",
+      "title": "Find zero-match documents that flip BM25 rankings",
+      "tagline": "Find the smallest addition of zero-match documents that reverses a SQLite FTS5 BM25 retrieval decision",
+      "problem": "retrieval",
+      "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "verify"
+      ],
+      "ecosystem": [
+        "SQLite FTS5",
+        "APSW"
+      ],
+      "symptoms": [
+        "adding unrelated documents changed BM25 rankings",
+        "multi-tenant corpus ingestion reordered search results",
+        "average document length flipped the top result"
+      ],
+      "context": [
+        "BM25 length normalisation depends on average document length across the whole corpus. Adding documents that contain none of the query terms can therefore change which existing document ranks first for an unchanged query.",
+        "rankballast runs real SQLite FTS5 in-memory indexes to find the smallest zero-match document addition that reverses a query, matches BM25 scores with an independent arithmetic oracle, and verifies that a physically separate index restores the baseline ranking."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python -m rankballast gate --suite fixtures/fts5.json\nuv run pytest -q",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/rankballast",
+      "release": "https://github.com/openbenchwork/rankballast/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/rankballast/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/rankballast/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
