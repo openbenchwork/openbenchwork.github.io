@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 142,
+  "tool_count": 146,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4222,6 +4222,128 @@
       "release": "https://github.com/openbenchwork/mmrprefix/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/mmrprefix/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/mmrprefix/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "turnquota",
+      "title": "Verify agent call budgets across approval pauses",
+      "tagline": "Two-sided logical-turn model-call budget checker for LangChain agents across interrupts, resumes and fresh user turns",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangChain",
+        "LangGraph"
+      ],
+      "symptoms": [
+        "model call limit reset after human approval resume",
+        "next user turn rejected after previous turn used quota",
+        "agent made more calls than per-turn budget allowed"
+      ],
+      "context": [
+        "A user thinks they allowed three model calls per request. After an approval interrupt, a run-scoped limit can reset on resume and allow extra calls, while a thread-scoped limit carries consumption into the next legitimate request and blocks it.",
+        "turnquota replays two user turns through real LangChain agent middleware and a fake chat model, verifies both failure directions against independently counted model entries, produces replayable minimal witnesses, and checks a turn-scoped middleware that retains budget across resumes and resets only on a new turn identifier."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/turnquota",
+      "release": "https://github.com/openbenchwork/turnquota/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/turnquota/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/turnquota/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "shardpair",
+      "title": "Catch dataset examples assembled from different source records",
+      "tagline": "Replay WebDataset tar grouping with member-level provenance to detect mixed feature-label pairs and verify copy-only repacking",
+      "problem": "data",
+      "category": "loaders",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "WebDataset",
+        "PyTorch",
+        "NumPy"
+      ],
+      "symptoms": [
+        "feature tensor and label came from different examples",
+        "duplicate archive keys silently mixed members",
+        "sample decodes cleanly with every required field"
+      ],
+      "context": [
+        "WebDataset groups successive tar members sharing a sample key. Permissive duplicate handling can keep features from one source record alongside a label from another, producing a fully decodable sample that never existed in the original dataset.",
+        "shardpair traces emitted members back to tar ordinals and content digests, separating true mixed ownership from ordinary sample loss, and generates copy-only repaired archives with unique source keys that reload both originals under strict grouping."
+      ],
+      "quickstart": "uv sync --frozen\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/shardpair",
+      "release": "https://github.com/openbenchwork/shardpair/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/shardpair/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/shardpair/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "werboundary",
+      "title": "Find ASR ranking wins caused by removed utterance boundaries",
+      "tagline": "Exact shared-partition sensitivity analysis for paired ASR WER rankings with minimum-removal reversal witnesses",
+      "problem": "serving",
+      "category": "serving",
+      "capabilities": [
+        "audit",
+        "verify"
+      ],
+      "ecosystem": [
+        "JiWER",
+        "RapidFuzz"
+      ],
+      "symptoms": [
+        "WER winner reversed after concatenating utterances",
+        "release comparison changed under contiguous scoring",
+        "cross-utterance alignment cancelled errors"
+      ],
+      "context": [
+        "Word error rate depends on which words may align. Concatenating independently evaluated utterances lets errors cross request boundaries, so the winning ASR system can change even though every utterance and transcript is still present.",
+        "werboundary finds the minimum number of shared utterance boundaries that must be removed to reverse a paired system ranking, validates its dynamic program against exhaustive partitions and real JiWER scoring, and emits replayable witnesses showing the exact boundary and alignment responsible."
+      ],
+      "quickstart": "uv sync --locked\nuv run werboundary analyze examples/proposal_example.jsonl\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/werboundary",
+      "release": "https://github.com/openbenchwork/werboundary/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/werboundary/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/werboundary/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "flowendpoint",
+      "title": "Verify optical-flow labels survive image augmentation",
+      "tagline": "Independent endpoint-geometry verifier for optical-flow vectors through real image augmentation pipelines, with diagnosis and vector-aware repair",
+      "problem": "vision",
+      "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Albumentations",
+        "OpenCV",
+        "NumPy"
+      ],
+      "symptoms": [
+        "flipped optical flow still points the wrong way",
+        "resized flow vectors were not scaled with frames",
+        "generic mask augmentation transformed flow as an image"
+      ],
+      "context": [
+        "Optical flow stores a displacement vector from each source pixel to its matching pixel in the next frame. Generic image/mask transforms move the vector field spatially while leaving vector values unchanged, so flips fail to negate components and resizes fail to scale them even though shapes and dtypes remain valid.",
+        "flowendpoint generates coordinate-coded frame pairs and known displacement fields, compares real Albumentations generic-mask augmentation against an independent endpoint oracle, attributes each wrong transformation component, and verifies a vector-aware path that preserves pixel correspondences."
+      ],
+      "quickstart": "uv sync --locked --python 3.12.13\nuv run python -m flowendpoint gate --seed 1729 --report reports/gate.json\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/flowendpoint",
+      "release": "https://github.com/openbenchwork/flowendpoint/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/flowendpoint/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/flowendpoint/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
