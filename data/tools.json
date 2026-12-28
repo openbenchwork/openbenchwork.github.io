@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 140,
+  "tool_count": 141,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4160,6 +4160,37 @@
       "release": "https://github.com/openbenchwork/nullcargo/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/nullcargo/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/nullcargo/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "choicewindow",
+      "title": "Find multiple-choice answers evaluated against different evidence",
+      "tagline": "Audit likelihood-based LLM evaluations for within-question evidence truncation caused by different answer lengths and verify common-context repairs",
+      "problem": "serving",
+      "category": "serving",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "lm-evaluation-harness",
+        "Hugging Face Transformers",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "longer answer choice truncated more of the shared prompt",
+        "choices for one question saw different passages",
+        "answer winner flipped after equalising context"
+      ],
+      "context": [
+        "Causal language-model scoring consumes part of the context window for each answer continuation. Different answer lengths can therefore leave different portions of the question, passage or few-shot demonstrations for choices belonging to the same question.",
+        "choicewindow exercises the real lm-evaluation-harness likelihood preparation path with local tokenizers, reconstructs retained context for every choice, reports affected questions and evidence lost, verifies common-context repairs with unchanged answer continuations, and refuses when declared evidence cannot fit."
+      ],
+      "quickstart": "uv sync --locked\nuv run choicewindow audit --input examples/sample_questions.jsonl --output-dir .runtime/audit\nuv run python experiments/check_gate.py",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/choicewindow",
+      "release": "https://github.com/openbenchwork/choicewindow/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/choicewindow/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/choicewindow/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
