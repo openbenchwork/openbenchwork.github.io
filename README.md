@@ -1,19 +1,27 @@
 # openbenchwork.github.io
 
-Source for the [openbenchwork](https://openbenchwork.github.io/) website: a
-browsable catalogue of gate-passed, open-source tools for the silent failures
-in AI/ML data, training, retrieval, agents and serving.
+Source for the [openbenchwork](https://openbenchwork.github.io/) website: an
+editorial field guide to gate-passed, open-source tools for the quiet failures
+in machine-learning data, training, retrieval, agents and serving.
 
 **Live site:** <https://openbenchwork.github.io/>
 
 ## What is here
 
-- **111 tools in 10 categories**, each with a short description, language and
-  links to its repository, `v0.1.0` release and tagged `GATE.md`.
-- **Gate-first methodology** explained in three steps: pre-register the risk,
-  measure against reality, and fail closed before release.
-- **Client-side search and category filters** with no cookies, trackers,
-  external fonts or runtime dependencies.
+- **An editorial front page** with the release seal, the 111-tool ledger and a
+  short explanation of why quiet failures matter.
+- **An atlas of the collection** — 10 subject-area columns where every one of
+  the 111 dots is one released tool; labels link straight to each catalogue
+  shelf.
+- **A method section grounded in a real gate record** — the three steps of the
+  gate process plus actual `collatecast` v0.1.0 specimen numbers linked to its
+  checked-in report.
+- **A 111-tool catalogue in 10 subject areas**, with client-side search,
+  category tabs, result counts, empty state and keyboard shortcuts (`/` to
+  search, `Esc` to clear/reset).
+- **Self-hosted typefaces** (Newsreader, Public Sans and IBM Plex Mono) under
+  the SIL Open Font License in `assets/fonts`, with no external requests,
+  trackers or cookies.
 - **Deterministic static output** built by a standard-library-only Python
   generator.
 
@@ -52,13 +60,14 @@ Always edit files under `assets/`, `data/` and `templates/`, then rebuild.
 | Path | Purpose |
 | --- | --- |
 | `build.py` | Validates catalogue JSON and renders `templates/index.html` into `_site/` |
-| `data/categories.json` | Category slugs, display order, titles, blurbs and colours |
+| `data/categories.json` | Subject-area slugs, display order, titles, blurbs and colours |
 | `data/tools.json` | The 111-tool catalogue and its release/gate links |
-| `templates/index.html` | Page shell with `[[CHIPS_HTML]]` and `[[SECTIONS_HTML]]` placeholders |
-| `assets/styles.css` | Hand-written responsive styling |
+| `templates/index.html` | Page shell with atlas, chips, catalogue sections and footer placeholders |
+| `assets/styles.css` | Hand-written editorial stylesheet, responsive rules and print styles |
 | `assets/app.js` | Search (`/` to focus), category chips, result count, empty state and reset (`Esc`) |
+| `assets/fonts/` | Self-hosted WOFF2 subsets and their SIL OFL license texts |
 | `assets/favicon.svg`, `assets/og-card.png` | Site icon and 1200×630 social card |
-| `tests/test_site.py` | Catalogue, markup, asset, link and reproducible-build checks |
+| `tests/test_site.py` | Catalogue, atlas, specimen, markup, asset, font and reproducible-build checks |
 | `.github/workflows/ci.yml` | Tests, build and freshness check on pushes and pull requests |
 | `.github/workflows/pages.yml` | Builds and deploys `_site/` to GitHub Pages on `main` |
 
@@ -70,10 +79,26 @@ Always edit files under `assets/`, `data/` and `templates/`, then rebuild.
    `v0.1.0` tag.
 2. Update `tool_count` in `data/tools.json` and any category counts or blurbs
    in `data/categories.json`.
-3. Update the expected counts and slug set in `tests/test_site.py`, then run
-   `make build check test`.
+3. Update the expected counts, categories and slug set in `tests/test_site.py`,
+   then run `make build check test`.
 4. Keep generated `_site/` files out of commits; GitHub Actions builds and
    deploys the site.
+
+The atlas, category tabs, card numbering and footer subject index are all
+generated from `data/categories.json` and `data/tools.json`; only the template
+and styling need touching for structural changes.
+
+## Fonts and credits
+
+- **Newsreader** — Copyright 2020 The Newsreader Project Authors
+  (`assets/fonts/OFL-Newsreader.txt`)
+- **Public Sans** — Copyright 2015 The Public Sans Project Authors
+  (`assets/fonts/OFL-PublicSans.txt`)
+- **IBM Plex Mono** — Copyright © 2017 IBM Corp.
+  (`assets/fonts/OFL-IBMPlexMono.txt`)
+
+Each family is self-hosted as Latin WOFF2 subsets from Google Fonts and used
+under the SIL Open Font License 1.1.
 
 ## Deployment
 
@@ -86,5 +111,5 @@ required.
 
 ## License
 
-[Apache-2.0](LICENSE). The catalogue data and site source are released under
-the same license as the openbenchwork tools.
+[Apache-2.0](LICENSE) for the site source and catalogue data. Fonts remain
+under their own SIL OFL licenses in `assets/fonts/`.

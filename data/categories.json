@@ -5,64 +5,64 @@
       "order": 1,
       "title": "Retrieval & Vector Stores",
       "short": "Retrieval",
-      "blurb": "Identity, recall, filtering and restore integrity for vector databases, indexes and RAG data.",
-      "color": "#5b5bd6"
+      "blurb": "Index integrity, embedding coverage, vector filtering and backup/restore checks.",
+      "color": "#4f5f9e"
     },
     {
       "slug": "serving",
       "order": 2,
       "title": "LLM Serving & Evaluation",
       "short": "Serving & Eval",
-      "blurb": "Tokenizer drift, gateway semantics, sampling, metrics and evaluation memory.",
-      "color": "#0e7c86"
+      "blurb": "Tokenizer drift, gateway behaviour, sampling, metrics and evaluation memory.",
+      "color": "#23787a"
     },
     {
       "slug": "agents",
       "order": 3,
       "title": "Agents, Tool Use & Safety",
       "short": "Agents",
-      "blurb": "Approval-once execution, tool lineages, guardrails, undo and instruction reach.",
-      "color": "#b45309"
+      "blurb": "Approval-once execution, tool lineage, guardrails, undo and instruction reach.",
+      "color": "#a8641a"
     },
     {
       "slug": "training",
       "order": 4,
       "title": "Training & Model Internals",
       "short": "Training",
-      "blurb": "Optimizer, scheduler, gradient, packing, quantization and export correctness.",
-      "color": "#be123c"
+      "blurb": "Optimizers, schedulers, gradients, packing, quantization and checkpoint export.",
+      "color": "#a8425c"
     },
     {
       "slug": "loaders",
       "order": 5,
       "title": "Loaders, Checkpoints & Resume",
       "short": "Loaders",
-      "blurb": "Collation precision, worker seeding, state loading, torn saves and checkpoint restore planning.",
-      "color": "#7c3aed"
+      "blurb": "Collation precision, worker seeding, state loading, torn saves and resume plans.",
+      "color": "#6f5196"
     },
     {
       "slug": "data",
       "order": 6,
       "title": "DataFrames & Numeric Hygiene",
       "short": "Data",
-      "blurb": "Silent coercion, nulls, rounding, merges, CSV/index loss and NumPy/Pandas/Torch edge cases.",
-      "color": "#0369a1"
+      "blurb": "Silent coercion, nulls, rounding, joins, index loss and numeric edge cases.",
+      "color": "#316b9c"
     },
     {
       "slug": "preprocessing",
       "order": 7,
       "title": "Preprocessing & Vision",
       "short": "Vision & Prep",
-      "blurb": "Image bit depth, alpha, EXIF frames, crops, masks and one-hot unknown categories.",
-      "color": "#15803d"
+      "blurb": "Bit depth, alpha, EXIF frames, crops, masks and unknown one-hot categories.",
+      "color": "#3f7350"
     },
     {
       "slug": "formats",
       "order": 8,
       "title": "Documents, Media & Formats",
       "short": "Formats",
-      "blurb": "PDF forms, EPUB annotations, table conversion, fonts and multi-value media tags.",
-      "color": "#a21caf"
+      "blurb": "PDF forms, EPUB annotations, table conversions, fonts and media tags.",
+      "color": "#874b74"
     },
     {
       "slug": "systems",
@@ -70,15 +70,15 @@
       "title": "Infrastructure & Systems",
       "short": "Systems",
       "blurb": "Networking, Kubernetes, DNS, Git, geospatial grids, telemetry, backups and protocols.",
-      "color": "#475569"
+      "color": "#53606c"
     },
     {
       "slug": "packaging",
       "order": 10,
       "title": "Packaging & Supply Chain",
       "short": "Packaging",
-      "blurb": "Lockfiles, release cooldowns, wheel ownership, OCI attestations and architecture reach.",
-      "color": "#92400e"
+      "blurb": "Lockfiles, cooldowns, wheel ownership, OCI attestations and architecture reach.",
+      "color": "#80572f"
     }
   ]
 }

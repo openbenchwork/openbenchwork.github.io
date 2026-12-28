@@ -25,70 +25,70 @@ EXPECTED_CATEGORIES = {
         "count": 12,
         "title": "Retrieval & Vector Stores",
         "short": "Retrieval",
-        "color": "#5b5bd6",
+        "color": "#4f5f9e",
     },
     "serving": {
         "order": 2,
         "count": 13,
         "title": "LLM Serving & Evaluation",
         "short": "Serving & Eval",
-        "color": "#0e7c86",
+        "color": "#23787a",
     },
     "agents": {
         "order": 3,
         "count": 9,
         "title": "Agents, Tool Use & Safety",
         "short": "Agents",
-        "color": "#b45309",
+        "color": "#a8641a",
     },
     "training": {
         "order": 4,
         "count": 19,
         "title": "Training & Model Internals",
         "short": "Training",
-        "color": "#be123c",
+        "color": "#a8425c",
     },
     "loaders": {
         "order": 5,
         "count": 7,
         "title": "Loaders, Checkpoints & Resume",
         "short": "Loaders",
-        "color": "#7c3aed",
+        "color": "#6f5196",
     },
     "data": {
         "order": 6,
         "count": 16,
         "title": "DataFrames & Numeric Hygiene",
         "short": "Data",
-        "color": "#0369a1",
+        "color": "#316b9c",
     },
     "preprocessing": {
         "order": 7,
         "count": 9,
         "title": "Preprocessing & Vision",
         "short": "Vision & Prep",
-        "color": "#15803d",
+        "color": "#3f7350",
     },
     "formats": {
         "order": 8,
         "count": 5,
         "title": "Documents, Media & Formats",
         "short": "Formats",
-        "color": "#a21caf",
+        "color": "#874b74",
     },
     "systems": {
         "order": 9,
         "count": 15,
         "title": "Infrastructure & Systems",
         "short": "Systems",
-        "color": "#475569",
+        "color": "#53606c",
     },
     "packaging": {
         "order": 10,
         "count": 6,
         "title": "Packaging & Supply Chain",
         "short": "Packaging",
-        "color": "#92400e",
+        "color": "#80572f",
     },
 }
 
@@ -208,6 +208,18 @@ EXPECTED_SLUGS = frozenset(
     }
 )
 
+EXPECTED_FONT_FILES = {
+    "assets/fonts/OFL-IBMPlexMono.txt",
+    "assets/fonts/OFL-Newsreader.txt",
+    "assets/fonts/OFL-PublicSans.txt",
+    "assets/fonts/ibm-plex-mono-400-latin.woff2",
+    "assets/fonts/ibm-plex-mono-500-latin.woff2",
+    "assets/fonts/ibm-plex-mono-600-latin.woff2",
+    "assets/fonts/newsreader-italic-latin.woff2",
+    "assets/fonts/newsreader-latin.woff2",
+    "assets/fonts/public-sans-latin.woff2",
+}
+
 
 class SiteParser(HTMLParser):
     """Collect the hooks the CSS and JavaScript depend on."""
@@ -216,6 +228,7 @@ class SiteParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids: set[str] = set()
         self.articles: list[dict[str, str]] = []
+        self.article_links: dict[str, list[dict[str, str]]] = {}
         self.sections: list[dict[str, str]] = []
         self.anchors: list[dict[str, str]] = []
         self.buttons: list[dict[str, object]] = []
@@ -223,7 +236,11 @@ class SiteParser(HTMLParser):
         self.meta: dict[str, str] = {}
         self.links: list[dict[str, str]] = []
         self.scripts: list[dict[str, str]] = []
+        self.atlas_cols: list[dict[str, str]] = []
+        self.atlas_links: list[dict[str, str]] = []
+        self.atlas_dots: list[dict[str, str]] = []
         self._button_stack: list[dict[str, object]] = []
+        self._current_article: str | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = {key: value or "" for key, value in attrs}
@@ -232,10 +249,20 @@ class SiteParser(HTMLParser):
             self.ids.add(values["id"])
         if tag == "article" and "tool-card" in classes:
             self.articles.append(values)
+            self._current_article = values.get("data-slug", "")
+            self.article_links[self._current_article] = []
         elif tag == "section" and "category-section" in classes:
             self.sections.append(values)
+        elif tag == "div" and "atlas-col" in classes:
+            self.atlas_cols.append(values)
+        elif tag == "span" and "atlas-dot" in classes:
+            self.atlas_dots.append(values)
         elif tag == "a":
             self.anchors.append(values)
+            if self._current_article is not None:
+                self.article_links[self._current_article].append(values)
+            if "atlas-col-head" in classes:
+                self.atlas_links.append(values)
         elif tag == "button":
             record: dict[str, object] = {"attrs": values, "text": []}
             self.buttons.append(record)
@@ -258,6 +285,8 @@ class SiteParser(HTMLParser):
             text.append(data)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "article" and self._current_article is not None:
+            self._current_article = None
         if tag == "button" and self._button_stack:
             record = self._button_stack.pop()
             text = record["text"]
@@ -335,7 +364,14 @@ class GeneratedSiteTests(unittest.TestCase):
         cls.tools = cls.tools_doc["tools"]
 
     def test_template_placeholders_are_resolved(self) -> None:
-        for token in ("__TOOL_COUNT__", "__CATEGORY_COUNT__", "[[CHIPS_HTML]]", "[[SECTIONS_HTML]]"):
+        for token in (
+            "__TOOL_COUNT__",
+            "__CATEGORY_COUNT__",
+            "[[ATLAS_HTML]]",
+            "[[CHIPS_HTML]]",
+            "[[SECTIONS_HTML]]",
+            "[[FOOTER_CATS_HTML]]",
+        ):
             self.assertNotIn(token, self.rendered)
         self.assertNotIn("[[", self.rendered)
         self.assertTrue(self.rendered.startswith("<!doctype html>"))
@@ -346,12 +382,16 @@ class GeneratedSiteTests(unittest.TestCase):
         slugs = [article["data-slug"] for article in self.parser.articles]
         self.assertEqual(len(slugs), len(set(slugs)))
         self.assertEqual(set(slugs), EXPECTED_SLUGS)
+        indexes = re.findall(r'<span class="card-index"[^>]*>(\d{3})</span>', self.rendered)
+        self.assertEqual(indexes, [f"{index:03d}" for index in range(1, 112)])
 
         tools_by_slug = {tool["slug"]: tool for tool in self.tools}
         for article in self.parser.articles:
             tool = tools_by_slug[article["data-slug"]]
             label = EXPECTED_CATEGORIES[tool["category"]]["title"]
             short = EXPECTED_CATEGORIES[tool["category"]]["short"]
+            self.assertEqual(article["id"], f"tool-{tool['slug']}")
+            self.assertIn(f"tool-{tool['slug']}", self.parser.ids)
             self.assertEqual(article["data-category"], tool["category"])
             expected_search = " ".join(
                 [tool["slug"], tool["tagline"], label, short, tool["language"]]
@@ -361,14 +401,13 @@ class GeneratedSiteTests(unittest.TestCase):
             self.assertIn(build._escape(tool["tagline"]), self.rendered)
 
     def test_card_links(self) -> None:
-        anchor_counts = Counter(anchor.get("href", "") for anchor in self.parser.anchors)
         for tool in self.tools:
             with self.subTest(slug=tool["slug"]):
+                links = self.parser.article_links[tool["slug"]]
+                anchor_counts = Counter(link.get("href", "") for link in links)
                 self.assertEqual(anchor_counts[tool["repo"]], 2)
                 self.assertEqual(anchor_counts[tool["release"]], 1)
-                # collatecast's GATE.md is also linked from the methodology note.
-                expected_gate_count = 2 if tool["slug"] == "collatecast" else 1
-                self.assertEqual(anchor_counts[tool["gate"]], expected_gate_count)
+                self.assertEqual(anchor_counts[tool["gate"]], 1)
 
     def test_category_sections_are_ordered(self) -> None:
         expected_order = [
@@ -385,6 +424,42 @@ class GeneratedSiteTests(unittest.TestCase):
             set(expected_order),
         )
 
+    def test_atlas_visualizes_every_tool(self) -> None:
+        expected_order = sorted(EXPECTED_CATEGORIES, key=lambda s: EXPECTED_CATEGORIES[s]["order"])
+        self.assertEqual(len(self.parser.atlas_cols), 10)
+        self.assertEqual([col["data-category"] for col in self.parser.atlas_cols], expected_order)
+        self.assertEqual(len(self.parser.atlas_links), 10)
+        self.assertEqual(
+            [link["href"] for link in self.parser.atlas_links],
+            [f"#cat-{slug}" for slug in expected_order],
+        )
+        self.assertEqual(len(self.parser.atlas_dots), 111)
+        tooltips = [dot["data-tooltip"] for dot in self.parser.atlas_dots]
+        self.assertEqual(len(tooltips), len(set(tooltips)))
+        self.assertEqual(set(tooltips), EXPECTED_SLUGS)
+        for slug in tooltips:
+            self.assertIn(f"tool-{slug}", self.parser.ids)
+
+    def test_specimen_gate_record_and_human_context(self) -> None:
+        for expected in (
+            "Specimen gate report",
+            "collatecast",
+            "180",
+            "78 corrupted values",
+            "30/30 abstained safely",
+            "reports/gate.json",
+            "A field guide to the",
+            "The collection, plotted.",
+            "The gate comes before the tool.",
+            "Pre-register the risk",
+            "Fail closed, then release",
+        ):
+            self.assertIn(expected, self.rendered)
+        self.assertIn(
+            "https://github.com/openbenchwork/collatecast/blob/v0.1.0/reports/gate.json",
+            self.rendered,
+        )
+
     def test_filter_chips(self) -> None:
         chips = [button for button in self.parser.buttons if "data-filter" in button["attrs"]]
         self.assertEqual(len(chips), 11)
@@ -393,7 +468,7 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertEqual(all_chip["attrs"]["data-filter"], "all")
         self.assertEqual(all_chip["attrs"]["aria-pressed"], "true")
         self.assertIn("is-active", all_chip["attrs"]["class"].split())
-        self.assertEqual(all_chip["text"], "111All")
+        self.assertEqual(all_chip["text"], "All 111")
 
         category_order = sorted(EXPECTED_CATEGORIES, key=lambda s: EXPECTED_CATEGORIES[s]["order"])
         self.assertEqual([chip["attrs"]["data-filter"] for chip in chips[1:]], category_order)
@@ -402,7 +477,7 @@ class GeneratedSiteTests(unittest.TestCase):
             expected = EXPECTED_CATEGORIES[slug]
             self.assertEqual(chip["attrs"]["data-category"], slug)
             self.assertEqual(chip["attrs"]["aria-pressed"], "false")
-            self.assertEqual(chip["text"], f"{expected['short']}{expected['count']}")
+            self.assertEqual(chip["text"], f"{expected['short']} {expected['count']}")
 
     def test_required_dom_hooks_for_javascript(self) -> None:
         required_ids = {
@@ -412,8 +487,9 @@ class GeneratedSiteTests(unittest.TestCase):
             "result-count",
             "empty-state",
             "sections",
+            "atlas",
+            "method",
             "catalogue",
-            "how",
             "top",
         }
         self.assertTrue(required_ids.issubset(self.parser.ids))
@@ -422,6 +498,7 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertEqual(search[0].get("type"), "search")
         self.assertEqual(search[0].get("aria-label"), "Search tools")
         self.assertEqual(search[0].get("autocomplete"), "off")
+        self.assertEqual(search[0].get("aria-controls"), "sections")
         self.assertEqual(self.parser.meta.get("viewport"), "width=device-width, initial-scale=1")
         self.assertIn('aria-live="polite"', self.rendered)
         self.assertIn('class="skip-link" href="#catalogue"', self.rendered)
@@ -466,6 +543,8 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertIn("assets/styles.css", local_refs)
         self.assertIn("assets/app.js", local_refs)
         self.assertIn("assets/favicon.svg", local_refs)
+        self.assertIn("assets/fonts/newsreader-latin.woff2", local_refs)
+        self.assertIn("assets/fonts/public-sans-latin.woff2", local_refs)
         self.assertIn("data/tools.json", local_refs)
         for ref in local_refs:
             self.assertFalse(ref.startswith(("/", "..")), ref)
@@ -473,6 +552,8 @@ class GeneratedSiteTests(unittest.TestCase):
             self.assertTrue((ROOT / ref).is_file(), ref)
 
         self.assertEqual(self.parser.scripts, [{"src": "assets/app.js", "defer": ""}])
+        self.assertEqual(self.parser.meta["og:image:width"], "1200")
+        self.assertEqual(self.parser.meta["og:image:height"], "630")
 
     def test_binary_and_svg_assets(self) -> None:
         og = (ROOT / "assets/og-card.png").read_bytes()
@@ -488,10 +569,18 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertNotIn("@import", css)
         self.assertNotIn("url(http", css)
         self.assertIn(":focus-visible", css)
-        self.assertIn("@media (max-width: 720px)", css)
+        self.assertIn("@media (max-width: 760px)", css)
         self.assertIn("prefers-reduced-motion", css)
+        self.assertIn("@media print", css)
         for category in EXPECTED_CATEGORIES:
             self.assertIn(f'[data-category="{category}"]', css)
+        font_refs = set(re.findall(r'url\("(fonts/[^"]+)"\)', css))
+        self.assertEqual(len(font_refs), 6)
+        for ref in font_refs:
+            self.assertTrue((ROOT / "assets" / ref).is_file(), ref)
+        for license_file in EXPECTED_FONT_FILES:
+            if license_file.endswith(".txt"):
+                self.assertTrue((ROOT / license_file).is_file(), license_file)
 
 
 class BuildOutputTests(unittest.TestCase):
@@ -519,7 +608,8 @@ class BuildOutputTests(unittest.TestCase):
                         "assets/styles.css",
                         "data/categories.json",
                         "data/tools.json",
-                    },
+                    }
+                    | EXPECTED_FONT_FILES,
                 )
                 for folder in ("assets", "data"):
                     for source in (ROOT / folder).rglob("*"):
@@ -563,6 +653,7 @@ class RepositoryFilesTests(unittest.TestCase):
         for target in ("build:", "check:", "test:", "serve:", "clean:"):
             self.assertIn(target, makefile)
         self.assertIn("https://openbenchwork.github.io/", readme)
+        self.assertIn("assets/fonts", readme)
         self.assertIn("_site/", gitignore)
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         self.assertIn("Apache License", license_text)
