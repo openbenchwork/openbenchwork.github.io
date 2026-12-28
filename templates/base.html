@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[PAGE_TITLE]]</title>
+  <meta name="description" content="[[PAGE_DESCRIPTION]]">
+  <meta name="theme-color" content="#f3eee3">
+  <meta name="author" content="Open Benchwork">
+  <meta property="og:title" content="[[PAGE_TITLE]]">
+  <meta property="og:description" content="[[PAGE_DESCRIPTION]]">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="[[PAGE_URL]]">
+  <meta property="og:image" content="https://openbenchwork.github.io/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="openbenchwork — find the failures your ML stack won't report">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="[[PAGE_URL]]">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Open Benchwork — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="brand-mark-bg" x="1" y="1" width="30" height="30" rx="6"/>
+          <path class="brand-mark-check" d="M8.5 16.5l4.3 4.1L23.4 10"/>
+          <circle class="brand-mark-dot" cx="25.6" cy="6.4" r="3"/>
+        </svg>
+        <span class="brand-name">openbenchwork</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/checks/"[[ACTIVE_CHECKS]]>Checks</a>
+        <a href="/notes/"[[ACTIVE_NOTES]]>Notes</a>
+        <a class="nav-github" href="https://github.com/openbenchwork" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+[[CONTENT]]
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-about">
+        <a class="brand brand-footer" href="/" aria-label="Open Benchwork — home">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect class="brand-mark-bg" x="1" y="1" width="30" height="30" rx="6"/>
+            <path class="brand-mark-check" d="M8.5 16.5l4.3 4.1L23.4 10"/>
+            <circle class="brand-mark-dot" cx="25.6" cy="6.4" r="3"/>
+          </svg>
+          <span class="brand-name">openbenchwork</span>
+        </a>
+        <p>An independent, open-source lab building reproducible checks for the quiet failures of machine-learning systems.</p>
+        <p class="footer-note">Every check links to its source, release and public verification record. No trackers, no cookies, no paid APIs.</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Browse by problem</h2>
+        [[FOOTER_PROBLEMS]]
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-title">Elsewhere</h2>
+        <ul class="footer-links">
+          <li><a href="/checks/">All checks</a></li>
+          <li><a href="/notes/">Field notes</a></li>
+          <li><a href="/method/">How checks are verified</a></li>
+          <li><a href="https://github.com/openbenchwork" target="_blank" rel="noopener">GitHub organisation <span aria-hidden="true">↗</span></a></li>
+          <li><a href="/data/tools.json" target="_blank" rel="noopener">Catalogue JSON <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/openbenchwork/collatecast/blob/v0.1.0/LICENSE" target="_blank" rel="noopener">Apache-2.0 license <span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Open Benchwork · Static site, no trackers or cookies</span>
+      <span>Set in Newsreader, Public Sans &amp; IBM Plex Mono</span>
+      <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

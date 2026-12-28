@@ -1,0 +1,131 @@
+{
+  "notes": [
+    {
+      "slug": "the-batch-that-rewrote-a-number",
+      "number": "01",
+      "tool": "collatecast",
+      "problem": "training",
+      "title": "180 batches ran clean. 78 values were already corrupted.",
+      "deck": "PyTorch picks a batch dtype from the first scalar it sees. Mix an int and a float, and later values can quietly lose precision before the training step.",
+      "reading_time": "4 min read",
+      "figures": [
+        {"value": "180", "label": "real batches run, 0 errors"},
+        {"value": "78", "label": "values actually corrupted"},
+        {"value": "100%", "label": "detector recall"}
+      ],
+      "sections": [
+        {
+          "heading": "What happened",
+          "paragraphs": [
+            "torch.utils.data.default_collate chooses the dtype of a batch of Python scalars from the first element's type. If the first sample is an int and a later sample is a float, the result becomes float32. Reverse the order and the same two values become float64.",
+            "Large Python integers exceed float32's 24-bit significand. A value like 16777217 can come out the other side as 16777216.0 with no exception, no warning, and no sign in the batch shape that anything changed."
+          ],
+          "code": "default_collate([7, 2.5])         # tensor([7., 2.5], float32)  narrowed\ndefault_collate([2.5, 7])         # tensor([2.5, 7.], float64)  order-dependent\ndefault_collate([16777217, 2.5])  # 16777217 -> 16777216.0"
+        },
+        {
+          "heading": "Why it is easy to miss",
+          "paragraphs": [
+            "The corruption happens before the model sees anything. It depends on batch composition and sample order, so homogeneous test batches can look perfect while a mixed real batch silently changes features or labels.",
+            "This is not a typo in a config or a shape error. The tensor is valid, the training loop runs, and the only clue is a number that is no longer the number you put in."
+          ]
+        },
+        {
+          "heading": "What the check does",
+          "paragraphs": [
+            "collatecast runs real default_collate batches, compares every leaf against an independent dtype and value oracle, and explains which scalar forced a narrowing. It also ships typed_collate, which preserves exact values and key order or refuses an unsafe leaf instead of guessing."
+          ]
+        },
+        {
+          "heading": "What the evidence shows",
+          "paragraphs": [
+            "In the v0.1.0 check, 180 real batches ran with zero execution errors and full oracle agreement. The audit found 100 risky collations, 78 of them with actual corrupted values. Detection caught 100% of risky cases with zero false positives across 80 safe controls, and the typed repair preserved values and order on all 100 risky cases while abstaining on 30 unsupported cases."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "when-the-tail-never-reached-the-embedding",
+      "number": "02",
+      "tool": "tailblind",
+      "problem": "retrieval",
+      "title": "The embedding stopped before the chunk did.",
+      "deck": "A vector store can keep the full text of a chunk while only embedding its first N tokens. Search still returns a vector; the ending never had a chance to match.",
+      "reading_time": "4 min read",
+      "figures": [
+        {"value": "1,000", "label": "planted truncations found per store"},
+        {"value": "0", "label": "false positives"},
+        {"value": "0", "label": "store content changes"}
+      ],
+      "sections": [
+        {
+          "heading": "What happened",
+          "paragraphs": [
+            "Embedding libraries and model endpoints apply token limits. When a chunk exceeds the effective limit — the smallest limit declared by the client, server, model and store — the stored text can remain complete while the vector represents only the beginning.",
+            "The store still answers queries and returns nearest neighbours. Nothing in the schema says that two different chunks sharing one bit-identical vector may actually share a truncated prefix. The tail is in the database but absent from the index."
+          ]
+        },
+        {
+          "heading": "Why it is easy to miss",
+          "paragraphs": [
+            "Truncation is not an ingestion failure. A 511-token cap can look healthy while text beyond the boundary disappears from retrieval. Similarity numbers remain in a plausible range, and evaluation sets built from short passages may never exercise the cutoff.",
+            "The damage surfaces later as unexplained misses: a document exists, a keyword may even find it, but the embedding never encoded the part that answered the question."
+          ]
+        },
+        {
+          "heading": "What the check does",
+          "paragraphs": [
+            "tailblind opens existing Chroma, Qdrant and pgvector stores read-only (Chroma through a byte-for-byte snapshot copy), computes the effective limit from all declared layers, tokenizes each stored chunk with its real Hugging Face tokenizer metadata and reports the predicted cut point, lost text span, shared-vector groups, configuration mismatches and a re-embed list.",
+            "It needs tokenizer/config files, not model weights or embedding inference."
+          ]
+        },
+        {
+          "heading": "What the evidence shows",
+          "paragraphs": [
+            "Across Chroma, Qdrant and pgvector, each store was scanned with 10,000 chunks and 1,000 planted truncations: every planted truncation was found, with 0 false positives. A 100,000-chunk scan per store stayed under 377 MB peak RSS, and before/after content hashes confirmed the stores were unchanged. The report also detected 30/30 planted config mismatches with 0/50 false alarms."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "one-approval-two-side-effects",
+      "number": "03",
+      "tool": "approveonce",
+      "problem": "agents",
+      "title": "One approval. Two side effects.",
+      "deck": "Human-in-the-loop approval is supposed to gate tool actions. Under retries, failed saves and parallel exits, six agent frameworks were driven offline against a real side-effect ledger.",
+      "reading_time": "4 min read",
+      "figures": [
+        {"value": "5/5", "label": "cited agent bugs reproduced"},
+        {"value": "64/64", "label": "duplicate executions stopped"},
+        {"value": "0/60", "label": "legitimate approvals blocked"}
+      ],
+      "sections": [
+        {
+          "heading": "What happened",
+          "paragraphs": [
+            "Approval gates sit between the model's request and a tool with real consequences. An approval can be consumed before a later save fails; a retry then re-enters the flow. Or two approved calls race through a parallel step with the same response-local identifier.",
+            "From the UI, the user approved one action. In the side-effect ledger, the tool ran twice. The frameworks were not necessarily broken at the happy path; the bug appeared in failure and concurrency schedules around the approval."
+          ]
+        },
+        {
+          "heading": "Why it is easy to miss",
+          "paragraphs": [
+            "Agent traces often show that the model was told the approval succeeded. The framework can report a successful tool call while the boundary that matters — how many times the side effect happened — lives somewhere else. Retries, save failures and parallel tool calls are exactly when attention is elsewhere."
+          ]
+        },
+        {
+          "heading": "What the check does",
+          "paragraphs": [
+            "approveonce drives six real agent frameworks offline with scripted fake models, records every tool side effect in an independent local SQLite ledger, and injects approval-gate fault schedules. It evaluates a drop-in SQLite guard that promises at-most-once execution plus an explicit unknown state."
+          ]
+        },
+        {
+          "heading": "What the evidence shows",
+          "paragraphs": [
+            "All 5/5 cited agent bugs were reproduced on pinned versions. The matrix covered 6 frameworks × 10 schedules = 60 cells and was stable across 20 repeats (60/60). The guard prevented 64/64 duplicate executions, raised zero false alarms on 60 correct flows, and blocked zero legitimate approvals. No paid APIs, model weights or network were used at runtime."
+          ]
+        }
+      ]
+    }
+  ]
+}

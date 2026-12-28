@@ -1,0 +1,29 @@
+{
+  "capabilities": [
+    {
+      "slug": "audit",
+      "label": "Audit",
+      "description": "Inspect, reproduce or measure what is happening."
+    },
+    {
+      "slug": "verify",
+      "label": "Verify",
+      "description": "Check behaviour against an independent oracle."
+    },
+    {
+      "slug": "repair",
+      "label": "Repair",
+      "description": "Fix, guard or migrate with a verified policy."
+    },
+    {
+      "slug": "fixtures",
+      "label": "Fixtures",
+      "description": "Test vectors, corpora or reproducible harnesses."
+    },
+    {
+      "slug": "plan",
+      "label": "Plan",
+      "description": "Size, preflight or choose a safe configuration."
+    }
+  ]
+}

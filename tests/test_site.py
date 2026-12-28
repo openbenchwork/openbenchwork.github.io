@@ -1,4 +1,4 @@
-"""Tests for the openbenchwork static catalogue site."""
+"""Tests for the openbenchwork static site."""
 
 from __future__ import annotations
 
@@ -11,202 +11,13 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import build  # noqa: E402
-
-
-EXPECTED_CATEGORIES = {
-    "retrieval": {
-        "order": 1,
-        "count": 12,
-        "title": "Retrieval & Vector Stores",
-        "short": "Retrieval",
-        "color": "#4f5f9e",
-    },
-    "serving": {
-        "order": 2,
-        "count": 13,
-        "title": "LLM Serving & Evaluation",
-        "short": "Serving & Eval",
-        "color": "#23787a",
-    },
-    "agents": {
-        "order": 3,
-        "count": 9,
-        "title": "Agents, Tool Use & Safety",
-        "short": "Agents",
-        "color": "#a8641a",
-    },
-    "training": {
-        "order": 4,
-        "count": 19,
-        "title": "Training & Model Internals",
-        "short": "Training",
-        "color": "#a8425c",
-    },
-    "loaders": {
-        "order": 5,
-        "count": 7,
-        "title": "Loaders, Checkpoints & Resume",
-        "short": "Loaders",
-        "color": "#6f5196",
-    },
-    "data": {
-        "order": 6,
-        "count": 16,
-        "title": "DataFrames & Numeric Hygiene",
-        "short": "Data",
-        "color": "#316b9c",
-    },
-    "preprocessing": {
-        "order": 7,
-        "count": 9,
-        "title": "Preprocessing & Vision",
-        "short": "Vision & Prep",
-        "color": "#3f7350",
-    },
-    "formats": {
-        "order": 8,
-        "count": 5,
-        "title": "Documents, Media & Formats",
-        "short": "Formats",
-        "color": "#874b74",
-    },
-    "systems": {
-        "order": 9,
-        "count": 15,
-        "title": "Infrastructure & Systems",
-        "short": "Systems",
-        "color": "#53606c",
-    },
-    "packaging": {
-        "order": 10,
-        "count": 6,
-        "title": "Packaging & Supply Chain",
-        "short": "Packaging",
-        "color": "#80572f",
-    },
-}
-
-EXPECTED_SLUGS = frozenset(
-    {
-        "adapterintent",
-        "aliasgate",
-        "alphadrop",
-        "anchorshelf",
-        "approveonce",
-        "archreach",
-        "argmaxnan",
-        "augtwin",
-        "bagcut",
-        "batchverdict",
-        "boolcast",
-        "bytekeep",
-        "calllineage",
-        "cellcarry",
-        "clipbounds",
-        "coldbuffer",
-        "collatecast",
-        "cooldown-proof",
-        "cropdebt",
-        "ddofgap",
-        "deltaproof",
-        "dmarc-walk-vectors",
-        "docbleed",
-        "dropany",
-        "embedgap",
-        "erasecheck",
-        "evalfootprint",
-        "fieldproof",
-        "filter-witness",
-        "foldfence",
-        "frameledger",
-        "frozenaxis",
-        "fuseledger",
-        "gainalign",
-        "glyphseam",
-        "gradshare",
-        "gridabsent",
-        "groupdrop",
-        "hangup",
-        "idfloat",
-        "idshift",
-        "imagebindcheck",
-        "indexleak",
-        "indexmend",
-        "inkprobe",
-        "jsonfinite",
-        "keyhole",
-        "keymute",
-        "keywake",
-        "linkrestore",
-        "lrclock",
-        "manyartists",
-        "maskroute",
-        "metricshift",
-        "mixedspace",
-        "naguard",
-        "nanreduce",
-        "nextgit-fixtures",
-        "nullintent",
-        "optorder",
-        "packfence",
-        "pauseproof",
-        "pinreach",
-        "pivotmean",
-        "pixdepth",
-        "policytwin",
-        "promptshift",
-        "prunereplay",
-        "pylock-witness",
-        "qdq-atlas",
-        "railreach",
-        "recallcliff",
-        "recomputeguard",
-        "renewal-rehearsal",
-        "resetledger",
-        "reshardscope",
-        "restoretwin",
-        "retryceiling",
-        "rootkeep",
-        "roundbank",
-        "rowbloom",
-        "rulereach",
-        "samplerbridge",
-        "schema-witness",
-        "serveclock",
-        "servedelta",
-        "shard-tally",
-        "sigcarry",
-        "slotguard",
-        "squeezebatch",
-        "sshconf-vectors",
-        "stalemap",
-        "strandscan",
-        "strtrunc",
-        "surgefit",
-        "tailblind",
-        "tailwindow",
-        "termreach",
-        "threadferry",
-        "tierank",
-        "tornsave",
-        "tracetrim",
-        "tripswap",
-        "undoproof",
-        "unknownrows",
-        "vectorpassport",
-        "warmset",
-        "wheel-survivor",
-        "workerbloat",
-        "wrapprune",
-        "zeroerase",
-    }
-)
 
 EXPECTED_FONT_FILES = {
     "assets/fonts/OFL-IBMPlexMono.txt",
@@ -222,53 +33,55 @@ EXPECTED_FONT_FILES = {
 
 
 class SiteParser(HTMLParser):
-    """Collect the hooks the CSS and JavaScript depend on."""
+    """Collect structural hooks, links and controls from a generated page."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: set[str] = set()
         self.articles: list[dict[str, str]] = []
-        self.article_links: dict[str, list[dict[str, str]]] = {}
         self.sections: list[dict[str, str]] = []
-        self.anchors: list[dict[str, str]] = []
+        self.anchors: list[dict[str, object]] = []
         self.buttons: list[dict[str, object]] = []
+        self.options: list[dict[str, object]] = []
         self.inputs: list[dict[str, str]] = []
+        self.selects: list[dict[str, str]] = []
+        self.forms: list[dict[str, str]] = []
         self.meta: dict[str, str] = {}
         self.links: list[dict[str, str]] = []
         self.scripts: list[dict[str, str]] = []
-        self.atlas_cols: list[dict[str, str]] = []
-        self.atlas_links: list[dict[str, str]] = []
-        self.atlas_dots: list[dict[str, str]] = []
+        self.tags: set[str] = set()
+        self._anchor_stack: list[dict[str, object]] = []
         self._button_stack: list[dict[str, object]] = []
-        self._current_article: str | None = None
+        self._option_stack: list[dict[str, object]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.tags.add(tag)
         values = {key: value or "" for key, value in attrs}
         classes = values.get("class", "").split()
         if "id" in values:
             self.ids.add(values["id"])
         if tag == "article" and "tool-card" in classes:
             self.articles.append(values)
-            self._current_article = values.get("data-slug", "")
-            self.article_links[self._current_article] = []
-        elif tag == "section" and "category-section" in classes:
+        elif tag == "section" and "problem-section" in classes:
             self.sections.append(values)
-        elif tag == "div" and "atlas-col" in classes:
-            self.atlas_cols.append(values)
-        elif tag == "span" and "atlas-dot" in classes:
-            self.atlas_dots.append(values)
         elif tag == "a":
-            self.anchors.append(values)
-            if self._current_article is not None:
-                self.article_links[self._current_article].append(values)
-            if "atlas-col-head" in classes:
-                self.atlas_links.append(values)
-        elif tag == "button":
             record: dict[str, object] = {"attrs": values, "text": []}
+            self.anchors.append(record)
+            self._anchor_stack.append(record)
+        elif tag == "button":
+            record = {"attrs": values, "text": []}
             self.buttons.append(record)
             self._button_stack.append(record)
+        elif tag == "option":
+            record = {"attrs": values, "text": []}
+            self.options.append(record)
+            self._option_stack.append(record)
         elif tag == "input":
             self.inputs.append(values)
+        elif tag == "select":
+            self.selects.append(values)
+        elif tag == "form":
+            self.forms.append(values)
         elif tag == "meta":
             key = values.get("property") or values.get("name")
             if key:
@@ -279,301 +92,425 @@ class SiteParser(HTMLParser):
             self.scripts.append(values)
 
     def handle_data(self, data: str) -> None:
-        if self._button_stack:
-            text = self._button_stack[-1]["text"]
-            assert isinstance(text, list)
-            text.append(data)
+        for stack in (self._anchor_stack, self._button_stack, self._option_stack):
+            if stack:
+                text = stack[-1]["text"]
+                assert isinstance(text, list)
+                text.append(data)
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "article" and self._current_article is not None:
-            self._current_article = None
-        if tag == "button" and self._button_stack:
-            record = self._button_stack.pop()
-            text = record["text"]
-            assert isinstance(text, list)
-            record["text"] = "".join(text)
+        if tag == "a" and self._anchor_stack:
+            self._finish(self._anchor_stack.pop())
+        elif tag == "button" and self._button_stack:
+            self._finish(self._button_stack.pop())
+        elif tag == "option" and self._option_stack:
+            self._finish(self._option_stack.pop())
+
+    @staticmethod
+    def _finish(record: dict[str, object]) -> None:
+        text = record["text"]
+        assert isinstance(text, list)
+        record["text"] = re.sub(r"\s+", " ", "".join(text)).strip()
 
 
-class CatalogueTests(unittest.TestCase):
+def parse_html(markup: str) -> SiteParser:
+    parser = SiteParser()
+    parser.feed(markup)
+    return parser
+
+
+def canonical_url(parser: SiteParser) -> str | None:
+    for link in parser.links:
+        if link.get("rel") == "canonical":
+            return link.get("href")
+    return None
+
+
+class DataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.categories_doc = json.loads((ROOT / "data/categories.json").read_text(encoding="utf-8"))
-        cls.tools_doc = json.loads((ROOT / "data/tools.json").read_text(encoding="utf-8"))
-        cls.categories = cls.categories_doc["categories"]
-        cls.tools = cls.tools_doc["tools"]
-        cls.tools_by_slug = {tool["slug"]: tool for tool in cls.tools}
+        cls.data = build.load_site_data()
+        cls.raw_tools = json.loads((ROOT / "data/tools.json").read_text(encoding="utf-8"))
+        cls.raw_notes = json.loads((ROOT / "data/notes.json").read_text(encoding="utf-8"))["notes"]
 
-    def test_metadata_counts(self) -> None:
-        self.assertEqual(len(self.categories), 10)
-        self.assertEqual(len(self.tools), 111)
-        self.assertEqual(self.tools_doc["tool_count"], 111)
-        self.assertEqual(self.tools_doc["category_count"], 10)
+    def test_declared_counts_match_data(self) -> None:
+        self.assertEqual(self.raw_tools["tool_count"], len(self.data["tools"]))
+        self.assertEqual(self.raw_tools["category_count"], len(self.data["categories"]))
+        self.assertEqual(self.raw_tools["problem_count"], len(self.data["problems"]))
+        self.assertGreater(len(self.data["tools"]), 0)
+        self.assertGreaterEqual(len(self.data["notes"]), 3)
 
-    def test_categories_are_exact_and_ordered(self) -> None:
-        self.assertEqual({category["slug"] for category in self.categories}, set(EXPECTED_CATEGORIES))
-        self.assertEqual([category["order"] for category in self.categories], list(range(1, 11)))
-        self.assertEqual(
-            [category["slug"] for category in self.categories],
-            sorted(EXPECTED_CATEGORIES, key=lambda slug: EXPECTED_CATEGORIES[slug]["order"]),
-        )
-        for category in self.categories:
-            expected = EXPECTED_CATEGORIES[category["slug"]]
-            self.assertEqual(category["order"], expected["order"])
-            self.assertEqual(category["title"], expected["title"])
-            self.assertEqual(category["short"], expected["short"])
-            self.assertEqual(category["color"], expected["color"])
-            self.assertTrue(category["blurb"].strip())
+    def test_taxonomies_are_valid_and_ordered(self) -> None:
+        for key, singular in (("categories", "category"), ("problems", "problem")):
+            items = self.data[key]
+            self.assertEqual([item["order"] for item in items], list(range(1, len(items) + 1)))
+            slugs = [item["slug"] for item in items]
+            self.assertEqual(len(slugs), len(set(slugs)))
+            self.assertTrue(all(build.SLUG_PATTERN.fullmatch(slug) for slug in slugs))
+        self.assertEqual(len({p["color"] for p in self.data["problems"]}), len(self.data["problems"]))
+        self.assertEqual(len({c["color"] for c in self.data["categories"]}), len(self.data["categories"]))
+        caps = [c["slug"] for c in self.data["capabilities"]]
+        self.assertEqual(len(caps), len(set(caps)))
 
-    def test_tool_set_and_category_counts(self) -> None:
-        self.assertEqual(len(self.tools), len(self.tools_by_slug))
-        self.assertEqual(set(self.tools_by_slug), EXPECTED_SLUGS)
-        counts = Counter(tool["category"] for tool in self.tools)
-        self.assertEqual(
-            dict(counts),
-            {slug: category["count"] for slug, category in EXPECTED_CATEGORIES.items()},
-        )
+    def test_every_problem_and_category_is_used(self) -> None:
+        problem_counts = Counter(tool["problem"] for tool in self.data["tools"])
+        category_counts = Counter(tool["category"] for tool in self.data["tools"])
+        self.assertEqual(set(problem_counts), {p["slug"] for p in self.data["problems"]})
+        self.assertEqual(set(category_counts), {c["slug"] for c in self.data["categories"]})
+        self.assertTrue(all(count > 0 for count in problem_counts.values()))
+        self.assertTrue(all(count > 0 for count in category_counts.values()))
 
-    def test_every_tool_has_valid_fields_and_urls(self) -> None:
-        allowed_languages = {"Python", "Go", "HTML", "JavaScript"}
-        for tool in self.tools:
+    def test_every_tool_has_rich_valid_metadata(self) -> None:
+        for tool in self.data["tools"]:
             slug = tool["slug"]
             with self.subTest(slug=slug):
                 self.assertRegex(slug, r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+                self.assertTrue(tool["title"].strip())
                 self.assertTrue(tool["tagline"].strip())
-                self.assertNotIn("\n", tool["tagline"])
-                self.assertIn(tool["language"], allowed_languages)
+                self.assertTrue(tool["quickstart"].strip())
+                self.assertGreaterEqual(len(tool["symptoms"]), 2)
+                self.assertGreaterEqual(len(tool["ecosystem"]), 1)
+                self.assertGreaterEqual(len(tool["capabilities"]), 1)
+                self.assertTrue(all(cap in self.data["capability_by_slug"] for cap in tool["capabilities"]))
+                self.assertEqual(len(set(tool["ecosystem"])), len(tool["ecosystem"]))
                 repo = f"https://github.com/openbenchwork/{slug}"
                 self.assertEqual(tool["repo"], repo)
                 self.assertEqual(tool["release"], f"{repo}/releases/tag/v0.1.0")
                 self.assertEqual(tool["gate"], f"{repo}/blob/v0.1.0/GATE.md")
+                self.assertEqual(tool["gate_report"], f"{repo}/blob/v0.1.0/reports/gate.json")
 
-    def test_build_loader_returns_sorted_catalogue(self) -> None:
-        categories, tools = build.load_catalogue()
-        category_order = {category["slug"]: index for index, category in enumerate(categories)}
-        keys = [(category_order[tool["category"]], tool["slug"]) for tool in tools]
+    def test_tools_are_sorted_by_problem_then_subject(self) -> None:
+        problem_order = {p["slug"]: i for i, p in enumerate(self.data["problems"])}
+        category_order = {c["slug"]: i for i, c in enumerate(self.data["categories"])}
+        keys = [
+            (
+                problem_order[tool["problem"]],
+                category_order[tool["category"]],
+                str(tool["title"]).lower(),
+                str(tool["slug"]),
+            )
+            for tool in self.data["tools"]
+        ]
         self.assertEqual(keys, sorted(keys))
+
+    def test_notes_are_valid_and_point_at_real_tools(self) -> None:
+        for note in self.raw_notes:
+            slug = note["slug"]
+            with self.subTest(note=slug):
+                self.assertRegex(slug, r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+                tool = self.data["tool_by_slug"][note["tool"]]
+                self.assertEqual(note["problem"], tool["problem"])
+                self.assertTrue(note["figures"])
+                self.assertTrue(note["sections"])
+                self.assertTrue(all(section["paragraphs"] for section in note["sections"]))
+        self.assertEqual(len(self.raw_notes), len({n["slug"] for n in self.raw_notes}))
+        self.assertEqual(len(self.raw_notes), len({n["number"] for n in self.raw_notes}))
 
 
 class GeneratedSiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.rendered = build.render_index()
-        cls.parser = SiteParser()
-        cls.parser.feed(cls.rendered)
-        cls.tools_doc = json.loads((ROOT / "data/tools.json").read_text(encoding="utf-8"))
-        cls.tools = cls.tools_doc["tools"]
+        cls.data = build.load_site_data()
+        cls.pages = build.render_all_pages(cls.data)
+        cls.home = cls.pages["index.html"]
+        cls.checks = cls.pages["checks/index.html"]
+        cls.tool_count = len(cls.data["tools"])
+        cls.problem_count = len(cls.data["problems"])
+        cls.category_count = len(cls.data["categories"])
+        cls.home_parser = parse_html(cls.home)
+        cls.checks_parser = parse_html(cls.checks)
 
-    def test_template_placeholders_are_resolved(self) -> None:
-        for token in (
-            "__TOOL_COUNT__",
-            "__CATEGORY_COUNT__",
-            "[[ATLAS_HTML]]",
-            "[[CHIPS_HTML]]",
-            "[[SECTIONS_HTML]]",
-            "[[FOOTER_CATS_HTML]]",
-        ):
-            self.assertNotIn(token, self.rendered)
-        self.assertNotIn("[[", self.rendered)
-        self.assertTrue(self.rendered.startswith("<!doctype html>"))
-        self.assertIn('<html lang="en">', self.rendered)
+    def test_expected_routes_are_generated(self) -> None:
+        expected = {
+            "index.html",
+            "checks/index.html",
+            "notes/index.html",
+            "method/index.html",
+            "404.html",
+            "robots.txt",
+            "sitemap.xml",
+        }
+        expected.update(f"tools/{tool['slug']}/index.html" for tool in self.data["tools"])
+        expected.update(f"notes/{note['slug']}/index.html" for note in self.data["notes"])
+        self.assertEqual(set(self.pages), expected)
+        for path, content in self.pages.items():
+            if path.endswith(".html"):
+                with self.subTest(path=path):
+                    self.assertTrue(content.startswith("<!doctype html>"))
+                    self.assertIn('<html lang="en">', content)
+                    self.assertNotRegex(content, r"\[\[[A-Z0-9_]+\]\]")
+                    self.assertNotIn("__TOOL_COUNT__", content)
+                    self.assertNotIn("__CATEGORY_COUNT__", content)
 
-    def test_all_tools_are_rendered_once(self) -> None:
-        self.assertEqual(len(self.parser.articles), 111)
-        slugs = [article["data-slug"] for article in self.parser.articles]
-        self.assertEqual(len(slugs), len(set(slugs)))
-        self.assertEqual(set(slugs), EXPECTED_SLUGS)
-        indexes = re.findall(r'<span class="card-index"[^>]*>(\d{3})</span>', self.rendered)
-        self.assertEqual(indexes, [f"{index:03d}" for index in range(1, 112)])
+    def test_homepage_is_problem_led_and_search_first(self) -> None:
+        self.assertIn("Find the failures your ML stack", self.home)
+        self.assertIn('action="/checks/" method="get"', self.home)
+        hero_inputs = [item for item in self.home_parser.inputs if item.get("id") == "hero-q"]
+        self.assertEqual(len(hero_inputs), 1)
+        self.assertEqual(hero_inputs[0].get("name"), "q")
+        self.assertIn("Search checks", self.home)
+        self.assertNotIn("GATE.md", self.home)
+        self.assertNotIn("Gate passed", self.home)
+        self.assertNotIn("gate-passed", self.home.lower())
 
-        tools_by_slug = {tool["slug"]: tool for tool in self.tools}
-        for article in self.parser.articles:
-            tool = tools_by_slug[article["data-slug"]]
-            label = EXPECTED_CATEGORIES[tool["category"]]["title"]
-            short = EXPECTED_CATEGORIES[tool["category"]]["short"]
-            self.assertEqual(article["id"], f"tool-{tool['slug']}")
-            self.assertIn(f"tool-{tool['slug']}", self.parser.ids)
-            self.assertEqual(article["data-category"], tool["category"])
-            expected_search = " ".join(
-                [tool["slug"], tool["tagline"], label, short, tool["language"]]
-            ).lower()
-            self.assertEqual(article["data-search"], expected_search)
-            self.assertIn(f">{tool['slug']}</a>", self.rendered)
-            self.assertIn(build._escape(tool["tagline"]), self.rendered)
+    def test_homepage_links_every_problem_and_note(self) -> None:
+        hrefs = [str(anchor["attrs"].get("href", "")) for anchor in self.home_parser.anchors]
+        for problem in self.data["problems"]:
+            self.assertIn(f"/checks/?problem={problem['slug']}", hrefs)
+            self.assertIn(build.escape(problem["title"]), self.home)
+        for note in self.data["notes"]:
+            self.assertIn(f"/notes/{note['slug']}/", hrefs)
+            self.assertIn(build.escape(note["title"]), self.home)
+        self.assertIn(f"All {self.tool_count} checks", self.home)
+        self.assertIn(f"Browse all {self.tool_count} checks", self.home)
 
-    def test_card_links(self) -> None:
-        for tool in self.tools:
+    def test_checks_page_renders_every_tool_in_problem_order(self) -> None:
+        self.assertEqual(len(self.checks_parser.articles), self.tool_count)
+        cards = self.checks_parser.articles
+        self.assertEqual([card["data-slug"] for card in cards], [tool["slug"] for tool in self.data["tools"]])
+        category_by_slug = self.data["category_by_slug"]
+        for card in cards:
+            tool = self.data["tool_by_slug"][card["data-slug"]]
             with self.subTest(slug=tool["slug"]):
-                links = self.parser.article_links[tool["slug"]]
-                anchor_counts = Counter(link.get("href", "") for link in links)
-                self.assertEqual(anchor_counts[tool["repo"]], 2)
-                self.assertEqual(anchor_counts[tool["release"]], 1)
-                self.assertEqual(anchor_counts[tool["gate"]], 1)
+                self.assertEqual(card["id"], f"tool-{tool['slug']}")
+                self.assertEqual(card["data-problem"], tool["problem"])
+                self.assertEqual(card["data-category"], tool["category"])
+                self.assertEqual(card["data-capabilities"].split(), tool["capabilities"])
+                self.assertIn(tool["title"].lower(), card["data-search"])
+                self.assertIn(tool["slug"], card["data-search"])
+                self.assertIn(tool["symptoms"][0].lower(), card["data-search"])
+                self.assertIn(f'href="/tools/{tool["slug"]}/"', self.checks)
+                self.assertIn(build.escape(tool["tagline"]), self.checks)
+                self.assertIn(build.escape(category_by_slug[tool["category"]]["short"]), self.checks)
+        self.assertNotIn("Gate passed", self.checks)
+        self.assertNotIn("gate-passed", self.checks.lower())
 
-    def test_category_sections_are_ordered(self) -> None:
-        expected_order = [
-            slug for slug in sorted(EXPECTED_CATEGORIES, key=lambda s: EXPECTED_CATEGORIES[s]["order"])
+    def test_checks_page_problem_sections_and_bars(self) -> None:
+        sections = self.checks_parser.sections
+        self.assertEqual([s["data-problem"] for s in sections], [p["slug"] for p in self.data["problems"]])
+        counts = Counter(tool["problem"] for tool in self.data["tools"])
+        for section in sections:
+            slug = section["data-problem"]
+            self.assertEqual(section["id"], f"problem-{slug}")
+            self.assertEqual(section["aria-labelledby"], f"problem-title-{slug}")
+            self.assertIn(f"problem-title-{slug}", self.checks_parser.ids)
+            self.assertIn(f"{build.plural(counts[slug], 'check')}", self.checks)
+        segments = re.findall(r'class="distribution-seg"[^>]*data-problem="([^"]+)"', self.checks)
+        self.assertEqual(segments, [p["slug"] for p in self.data["problems"]])
+        self.assertEqual(self.checks.count('class="distribution-seg"'), self.problem_count)
+
+    def test_checks_page_filters(self) -> None:
+        chips = [
+            button for button in self.checks_parser.buttons
+            if "data-problem-filter" in button["attrs"]
         ]
-        self.assertEqual([section["data-category"] for section in self.parser.sections], expected_order)
-        for section in self.parser.sections:
-            slug = section["data-category"]
-            self.assertEqual(section["id"], f"cat-{slug}")
-            self.assertEqual(section["aria-labelledby"], f"cat-title-{slug}")
-            self.assertIn(f"cat-title-{slug}", self.parser.ids)
-        self.assertEqual(
-            {article["data-category"] for article in self.parser.articles},
-            set(expected_order),
-        )
-
-    def test_atlas_visualizes_every_tool(self) -> None:
-        expected_order = sorted(EXPECTED_CATEGORIES, key=lambda s: EXPECTED_CATEGORIES[s]["order"])
-        self.assertEqual(len(self.parser.atlas_cols), 10)
-        self.assertEqual([col["data-category"] for col in self.parser.atlas_cols], expected_order)
-        self.assertEqual(len(self.parser.atlas_links), 10)
-        self.assertEqual(
-            [link["href"] for link in self.parser.atlas_links],
-            [f"#cat-{slug}" for slug in expected_order],
-        )
-        self.assertEqual(len(self.parser.atlas_dots), 111)
-        tooltips = [dot["data-tooltip"] for dot in self.parser.atlas_dots]
-        self.assertEqual(len(tooltips), len(set(tooltips)))
-        self.assertEqual(set(tooltips), EXPECTED_SLUGS)
-        for slug in tooltips:
-            self.assertIn(f"tool-{slug}", self.parser.ids)
-
-    def test_specimen_gate_record_and_human_context(self) -> None:
-        for expected in (
-            "Specimen gate report",
-            "collatecast",
-            "180",
-            "78 corrupted values",
-            "30/30 abstained safely",
-            "reports/gate.json",
-            "A field guide to the",
-            "The collection, plotted.",
-            "The gate comes before the tool.",
-            "Pre-register the risk",
-            "Fail closed, then release",
-        ):
-            self.assertIn(expected, self.rendered)
-        self.assertIn(
-            "https://github.com/openbenchwork/collatecast/blob/v0.1.0/reports/gate.json",
-            self.rendered,
-        )
-
-    def test_filter_chips(self) -> None:
-        chips = [button for button in self.parser.buttons if "data-filter" in button["attrs"]]
-        self.assertEqual(len(chips), 11)
-
+        self.assertEqual(len(chips), self.problem_count + 1)
+        counts = Counter(tool["problem"] for tool in self.data["tools"])
         all_chip = chips[0]
-        self.assertEqual(all_chip["attrs"]["data-filter"], "all")
+        self.assertEqual(all_chip["attrs"]["data-problem-filter"], "all")
         self.assertEqual(all_chip["attrs"]["aria-pressed"], "true")
         self.assertIn("is-active", all_chip["attrs"]["class"].split())
-        self.assertEqual(all_chip["text"], "All 111")
-
-        category_order = sorted(EXPECTED_CATEGORIES, key=lambda s: EXPECTED_CATEGORIES[s]["order"])
-        self.assertEqual([chip["attrs"]["data-filter"] for chip in chips[1:]], category_order)
-        for chip in chips[1:]:
-            slug = chip["attrs"]["data-filter"]
-            expected = EXPECTED_CATEGORIES[slug]
-            self.assertEqual(chip["attrs"]["data-category"], slug)
+        self.assertEqual(all_chip["text"], f"All checks {self.tool_count}")
+        for chip, problem in zip(chips[1:], self.data["problems"]):
+            self.assertEqual(chip["attrs"]["data-problem-filter"], problem["slug"])
             self.assertEqual(chip["attrs"]["aria-pressed"], "false")
-            self.assertEqual(chip["text"], f"{expected['short']} {expected['count']}")
+            self.assertEqual(chip["text"], f"{problem['tab']} {counts[problem['slug']]}")
+
+        selects = {item.get("id"): item for item in self.checks_parser.selects}
+        self.assertIn("subject-filter", selects)
+        self.assertIn("capability-filter", selects)
+        option_values = {option["attrs"].get("value") for option in self.checks_parser.options}
+        for category in self.data["categories"]:
+            self.assertIn(category["slug"], option_values)
+        for capability in self.data["capabilities"]:
+            self.assertIn(capability["slug"], option_values)
+        self.assertIn("all", option_values)
 
     def test_required_dom_hooks_for_javascript(self) -> None:
         required_ids = {
-            "tool-search",
+            "check-search",
             "search-clear",
             "reset-filters",
             "result-count",
             "empty-state",
-            "sections",
-            "atlas",
-            "method",
-            "catalogue",
-            "top",
+            "check-sections",
+            "subject-filter",
+            "capability-filter",
         }
-        self.assertTrue(required_ids.issubset(self.parser.ids))
-        search = [item for item in self.parser.inputs if item.get("id") == "tool-search"]
-        self.assertEqual(len(search), 1)
-        self.assertEqual(search[0].get("type"), "search")
-        self.assertEqual(search[0].get("aria-label"), "Search tools")
-        self.assertEqual(search[0].get("autocomplete"), "off")
-        self.assertEqual(search[0].get("aria-controls"), "sections")
-        self.assertEqual(self.parser.meta.get("viewport"), "width=device-width, initial-scale=1")
-        self.assertIn('aria-live="polite"', self.rendered)
-        self.assertIn('class="skip-link" href="#catalogue"', self.rendered)
+        self.assertTrue(required_ids.issubset(self.checks_parser.ids))
+        self.assertIn('aria-live="polite"', self.checks)
+        self.assertIn('id="empty-state" class="empty-state" hidden', self.checks)
+        self.assertIn("Showing", self.checks)
+        self.assertIn(f"of {self.tool_count} checks", self.checks)
 
         script = (ROOT / "assets/app.js").read_text(encoding="utf-8")
         for token in (
-            "tool-search",
+            "check-search",
             "search-clear",
             "reset-filters",
             "result-count",
             "empty-state",
+            "subject-filter",
+            "capability-filter",
+            "problem-filter",
+            ".problem-section",
             ".tool-card",
-            ".category-section",
-            ".chip[data-filter]",
+            "data-copy-target",
+            "history.replaceState",
         ):
             self.assertIn(token, script)
         self.assertNotIn("fetch(", script)
         self.assertNotIn("XMLHttpRequest", script)
 
-    def test_meta_and_asset_references(self) -> None:
-        self.assertIn("111", self.parser.meta["description"])
-        self.assertEqual(self.parser.meta["og:url"], "https://openbenchwork.github.io/")
-        self.assertEqual(
-            self.parser.meta["og:image"],
-            "https://openbenchwork.github.io/assets/og-card.png",
-        )
-        self.assertEqual(self.parser.meta["twitter:card"], "summary_large_image")
+    def test_tool_detail_pages(self) -> None:
+        for tool in self.data["tools"]:
+            slug = tool["slug"]
+            page = self.pages[f"tools/{slug}/index.html"]
+            parser = parse_html(page)
+            with self.subTest(slug=slug):
+                self.assertEqual(canonical_url(parser), f"https://openbenchwork.github.io/tools/{slug}/")
+                self.assertIn(f'data-problem="{tool["problem"]}"', page)
+                self.assertIn(build.escape(tool["title"]), page)
+                self.assertIn(build.escape(tool["tagline"]), page)
+                self.assertIn(f'href="{tool["repo"]}"', page)
+                self.assertIn(f'href="{tool["release"]}"', page)
+                self.assertIn(f'href="{tool["gate"]}"', page)
+                self.assertIn(f'href="{tool["gate_report"]}"', page)
+                self.assertIn(f'href="{tool["repo"]}#readme"', page)
+                self.assertIn(f'id="quickstart-code">{build.escape(tool["quickstart"])}</code>', page)
+                for symptom in tool["symptoms"]:
+                    self.assertIn(build.escape(symptom), page)
+                for paragraph in tool["context"]:
+                    self.assertIn(build.escape(paragraph), page)
+                self.assertIn(build.escape(self.data["problem_by_slug"][tool["problem"]]["title"]), page)
+                self.assertIn(build.escape(self.data["category_by_slug"][tool["category"]]["title"]), page)
+                self.assertIn("Verification &amp; source", page)
+                self.assertNotIn("Gate passed", page)
+                nearby = [item for item in self.data["tools"] if item["slug"] != slug]
+                self.assertTrue(any(f"/tools/{item['slug']}/" in page for item in nearby))
+                self.assertIn("/method/", page)
 
-        local_refs: set[str] = set()
-        for link in self.parser.links:
-            href = link.get("href", "")
-            if href and not href.startswith(("http://", "https://", "#")):
-                local_refs.add(href)
-        for script in self.parser.scripts:
-            src = script.get("src", "")
-            self.assertTrue(src and not src.startswith(("http://", "https://", "/")))
-            local_refs.add(src)
-        for anchor in self.parser.anchors:
-            href = anchor.get("href", "")
-            if href.startswith(("assets/", "data/")):
-                local_refs.add(href)
-        self.assertIn("assets/styles.css", local_refs)
-        self.assertIn("assets/app.js", local_refs)
-        self.assertIn("assets/favicon.svg", local_refs)
-        self.assertIn("assets/fonts/newsreader-latin.woff2", local_refs)
-        self.assertIn("assets/fonts/public-sans-latin.woff2", local_refs)
-        self.assertIn("data/tools.json", local_refs)
-        for ref in local_refs:
-            self.assertFalse(ref.startswith(("/", "..")), ref)
-            self.assertNotIn("://", ref)
-            self.assertTrue((ROOT / ref).is_file(), ref)
+    def test_note_pages_and_index(self) -> None:
+        notes_index = self.pages["notes/index.html"]
+        for note in self.data["notes"]:
+            self.assertIn(note["title"], notes_index)
+            page = self.pages[f"notes/{note['slug']}/index.html"]
+            parser = parse_html(page)
+            with self.subTest(note=note["slug"]):
+                tool = self.data["tool_by_slug"][note["tool"]]
+                self.assertEqual(canonical_url(parser), f"https://openbenchwork.github.io/notes/{note['slug']}/")
+                self.assertIn(build.escape(note["title"]), page)
+                self.assertIn(build.escape(note["deck"]), page)
+                for figure in note["figures"]:
+                    self.assertIn(build.escape(figure["value"]), page)
+                    self.assertIn(build.escape(figure["label"]), page)
+                for section in note["sections"]:
+                    self.assertIn(build.escape(section["heading"]), page)
+                    for paragraph in section["paragraphs"]:
+                        self.assertIn(build.escape(paragraph), page)
+                    if section.get("code"):
+                        self.assertIn(build.escape(section["code"]), page)
+                self.assertIn(f'/tools/{tool["slug"]}/', page)
+                self.assertIn(build.escape(tool["title"]), page)
 
-        self.assertEqual(self.parser.scripts, [{"src": "assets/app.js", "defer": ""}])
-        self.assertEqual(self.parser.meta["og:image:width"], "1200")
-        self.assertEqual(self.parser.meta["og:image:height"], "630")
+    def test_note_page_pager_links_are_in_order(self) -> None:
+        notes = self.data["notes"]
+        for index, note in enumerate(notes):
+            parser = parse_html(self.pages[f"notes/{note['slug']}/index.html"])
+            hrefs = [str(anchor["attrs"].get("href", "")) for anchor in parser.anchors]
+            if index > 0:
+                self.assertIn(f"/notes/{notes[index - 1]['slug']}/", hrefs)
+            if index + 1 < len(notes):
+                self.assertIn(f"/notes/{notes[index + 1]['slug']}/", hrefs)
+            self.assertIn("/notes/", hrefs)
 
-    def test_binary_and_svg_assets(self) -> None:
-        og = (ROOT / "assets/og-card.png").read_bytes()
-        self.assertEqual(og[:8], b"\x89PNG\r\n\x1a\n")
-        self.assertEqual((int.from_bytes(og[16:20], "big"), int.from_bytes(og[20:24], "big")), (1200, 630))
+    def test_method_is_quiet_and_separate(self) -> None:
+        method = self.pages["method/index.html"]
+        self.assertIn("How we check our work.", method)
+        self.assertIn("GATE.md", method)
+        self.assertIn("collatecast", method)
+        self.assertIn("https://github.com/openbenchwork/collatecast/blob/v0.1.0/GATE.md", method)
+        header = self.home.split("</header>", 1)[0]
+        self.assertNotIn("/method/", header)
+        self.assertIn('href="/method/"', self.home)
+        self.assertEqual(self.home.count('href="/method/"'), 1)
 
-        svg = ET.parse(ROOT / "assets/favicon.svg").getroot()
-        self.assertTrue(svg.tag.endswith("svg"))
-        self.assertEqual(svg.attrib.get("viewBox"), "0 0 64 64")
+    def test_sitemap_robots_and_404(self) -> None:
+        sitemap = self.pages["sitemap.xml"]
+        root = ET.fromstring(sitemap)
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        locs = [node.text for node in root.findall("s:url/s:loc", ns)]
+        expected = [
+            "https://openbenchwork.github.io/",
+            "https://openbenchwork.github.io/checks/",
+            "https://openbenchwork.github.io/notes/",
+            "https://openbenchwork.github.io/method/",
+        ]
+        expected += [f"https://openbenchwork.github.io/notes/{note['slug']}/" for note in self.data["notes"]]
+        expected += [f"https://openbenchwork.github.io/tools/{tool['slug']}/" for tool in self.data["tools"]]
+        self.assertEqual(sorted(locs), sorted(expected))
+        self.assertIn("Sitemap: https://openbenchwork.github.io/sitemap.xml", self.pages["robots.txt"])
+        self.assertIn("That check isn’t on this shelf.", self.pages["404.html"])
 
-    def test_css_is_local_and_accessible(self) -> None:
+    def test_internal_links_all_resolve(self) -> None:
+        static = {relative.as_posix() for _, relative in build._static_files()}
+        for page_path, content in self.pages.items():
+            if not page_path.endswith(".html"):
+                continue
+            parser = parse_html(content)
+            for anchor in parser.anchors:
+                href = str(anchor["attrs"].get("href", ""))
+                if not href or href.startswith(("#", "mailto:")):
+                    continue
+                parts = urlsplit(href)
+                if parts.scheme in ("http", "https"):
+                    self.assertTrue(href.startswith("https://"), (page_path, href))
+                    continue
+                target = parts.path
+                if target == "/":
+                    resolved = "index.html"
+                elif target.endswith("/"):
+                    resolved = f"{target.strip('/')}/index.html"
+                else:
+                    resolved = target.lstrip("/")
+                with self.subTest(page=page_path, href=href):
+                    self.assertTrue(
+                        resolved in self.pages or resolved in static or (ROOT / resolved).is_file(),
+                        (page_path, href, resolved),
+                    )
+
+    def test_meta_assets_and_local_references(self) -> None:
+        for page_path, content in self.pages.items():
+            if not page_path.endswith(".html"):
+                continue
+            parser = parse_html(content)
+            with self.subTest(page=page_path):
+                self.assertTrue(parser.meta.get("description"))
+                self.assertTrue(parser.meta.get("og:title"))
+                self.assertEqual(
+                    parser.meta.get("og:image"),
+                    "https://openbenchwork.github.io/assets/og-card.png",
+                )
+                self.assertEqual(parser.meta.get("twitter:card"), "summary_large_image")
+                self.assertEqual(parser.scripts, [{"src": "/assets/app.js", "defer": ""}])
+                for link in parser.links:
+                    href = link.get("href", "")
+                    if not href:
+                        continue
+                    if link.get("rel") == "canonical":
+                        self.assertTrue(href.startswith("https://openbenchwork.github.io/"), href)
+                        continue
+                    self.assertFalse(href.startswith(("http://", "https://")), href)
+                    self.assertTrue((ROOT / href.lstrip("/")).is_file(), href)
+
+    def test_css_fonts_and_resilience(self) -> None:
         css = (ROOT / "assets/styles.css").read_text(encoding="utf-8")
         self.assertNotIn("@import", css)
         self.assertNotIn("url(http", css)
         self.assertIn(":focus-visible", css)
-        self.assertIn("@media (max-width: 760px)", css)
         self.assertIn("prefers-reduced-motion", css)
         self.assertIn("@media print", css)
-        for category in EXPECTED_CATEGORIES:
-            self.assertIn(f'[data-category="{category}"]', css)
+        self.assertIn("@media (max-width: 760px)", css)
         font_refs = set(re.findall(r'url\("(fonts/[^"]+)"\)', css))
         self.assertEqual(len(font_refs), 6)
         for ref in font_refs:
@@ -582,6 +519,17 @@ class GeneratedSiteTests(unittest.TestCase):
             if license_file.endswith(".txt"):
                 self.assertTrue((ROOT / license_file).is_file(), license_file)
 
+    def test_visual_assets(self) -> None:
+        og = (ROOT / "assets/og-card.png").read_bytes()
+        self.assertEqual(og[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(
+            (int.from_bytes(og[16:20], "big"), int.from_bytes(og[20:24], "big")),
+            (1200, 630),
+        )
+        svg = ET.parse(ROOT / "assets/favicon.svg").getroot()
+        self.assertTrue(svg.tag.endswith("svg"))
+        self.assertEqual(svg.attrib.get("viewBox"), "0 0 64 64")
+
 
 class BuildOutputTests(unittest.TestCase):
     def test_build_and_check_are_reproducible(self) -> None:
@@ -589,50 +537,40 @@ class BuildOutputTests(unittest.TestCase):
             old_out = build.OUT
             build.OUT = Path(tmp) / "_site"
             try:
-                size = build.build()
-                self.assertEqual(size, len(build.render_index()))
+                count = build.build()
+                self.assertEqual(count, len(build.render_all_pages()))
                 self.assertEqual(build.check(), [])
 
+                pages = set(build.render_all_pages())
+                static = {relative.as_posix() for _, relative in build._static_files()}
                 files = {
                     path.relative_to(build.OUT).as_posix()
                     for path in build.OUT.rglob("*")
                     if path.is_file()
                 }
-                self.assertEqual(
-                    files,
-                    {
-                        "index.html",
-                        "assets/app.js",
-                        "assets/favicon.svg",
-                        "assets/og-card.png",
-                        "assets/styles.css",
-                        "data/categories.json",
-                        "data/tools.json",
-                    }
-                    | EXPECTED_FONT_FILES,
-                )
-                for folder in ("assets", "data"):
-                    for source in (ROOT / folder).rglob("*"):
-                        if source.is_file():
-                            relative = source.relative_to(ROOT)
-                            self.assertEqual((build.OUT / relative).read_bytes(), source.read_bytes())
+                self.assertEqual(files, pages | static)
+                self.assertTrue(EXPECTED_FONT_FILES.issubset(files))
+                for _, relative in build._static_files():
+                    self.assertEqual((build.OUT / relative).read_bytes(), (ROOT / relative).read_bytes())
 
                 (build.OUT / "index.html").write_text("stale", encoding="utf-8")
                 errors = build.check()
-                self.assertEqual(len(errors), 1)
-                self.assertIn("stale", errors[0])
+                self.assertTrue(any("index.html" in error and "stale" in error for error in errors))
 
                 build.build()
                 self.assertEqual(build.check(), [])
                 (build.OUT / "assets/app.js").unlink()
-                errors = build.check()
-                self.assertTrue(any("assets/app.js" in error for error in errors))
+                self.assertTrue(any("assets/app.js" in error for error in build.check()))
+
+                build.build()
+                (build.OUT / "extra.txt").write_text("stray", encoding="utf-8")
+                self.assertTrue(any("extra.txt" in error for error in build.check()))
             finally:
                 build.OUT = old_out
 
 
 class RepositoryFilesTests(unittest.TestCase):
-    def test_workflows_and_local_commands_exist(self) -> None:
+    def test_workflows_commands_and_docs_exist(self) -> None:
         ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
         pages = (ROOT / ".github/workflows/pages.yml").read_text(encoding="utf-8")
         makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
@@ -652,8 +590,15 @@ class RepositoryFilesTests(unittest.TestCase):
             self.assertIn(token, pages)
         for target in ("build:", "check:", "test:", "serve:", "clean:"):
             self.assertIn(target, makefile)
-        self.assertIn("https://openbenchwork.github.io/", readme)
-        self.assertIn("assets/fonts", readme)
+        for snippet in (
+            "https://openbenchwork.github.io/",
+            "assets/fonts",
+            "data/problems.json",
+            "quickstart",
+            "/checks/",
+            "/tools/",
+        ):
+            self.assertIn(snippet, readme)
         self.assertIn("_site/", gitignore)
         license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
         self.assertIn("Apache License", license_text)

@@ -1,0 +1,70 @@
+    <section class="checks-hero" data-problem="all" aria-labelledby="checks-title">
+      <div class="container checks-hero-grid">
+        <div>
+          <p class="section-kicker">The catalogue</p>
+          <h1 id="checks-title">Find a check for what broke.</h1>
+          <p class="lede">Search by symptom, library or tool. Browse by problem first — use subject area and capability as narrower filters.</p>
+        </div>
+        <aside class="distribution-card" aria-label="Checks by problem">
+          <div class="distribution-head">
+            <span class="distribution-title">The catalogue, by problem</span>
+            <span class="distribution-total">[[TOOL_COUNT]] checks</span>
+          </div>
+          <div class="distribution-bar" role="img" aria-label="Distribution of [[TOOL_COUNT]] checks across [[PROBLEM_COUNT]] problems">
+[[DISTRIBUTION_HTML]]
+          </div>
+          <p class="distribution-note">Each segment is one problem area, sized by the number of checks in it. Choose a tab below to filter.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="catalogue" aria-label="Check catalogue">
+      <div class="container">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <input id="check-search" class="search-input" type="search" placeholder="Search checks — symptom, library or name" aria-label="Search checks" aria-controls="check-sections" autocomplete="off" spellcheck="false">
+              <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>Clear</button>
+            </div>
+            <div class="select-group" aria-label="Narrow the catalogue">
+              <label class="select-wrap">
+                <span class="select-label">Subject</span>
+                <select id="subject-filter" aria-label="Filter by subject area">
+[[SUBJECT_OPTIONS_HTML]]
+                </select>
+              </label>
+              <label class="select-wrap">
+                <span class="select-label">Capability</span>
+                <select id="capability-filter" aria-label="Filter by capability">
+[[CAPABILITY_OPTIONS_HTML]]
+                </select>
+              </label>
+            </div>
+            <div class="result-bar" aria-live="polite">
+              <span id="result-count">Showing [[TOOL_COUNT]] of [[TOOL_COUNT]] checks</span>
+              <span class="result-hint"><kbd>/</kbd> search <span aria-hidden="true">·</span> <kbd>esc</kbd> clear</span>
+            </div>
+          </div>
+          <div class="chips" role="group" aria-label="Filter by problem">
+[[PROBLEM_TABS_HTML]]
+          </div>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-kicker">Nothing on this shelf</p>
+          <p class="empty-title">No checks match those filters.</p>
+          <p class="empty-copy">Try a broader symptom, or reset the filters to see all [[TOOL_COUNT]] checks.</p>
+          <button id="reset-filters" class="btn btn-small" type="button">Reset search &amp; filters</button>
+        </div>
+
+        <div id="check-sections">
+[[CHECK_SECTIONS_HTML]]
+        </div>
+
+        <div class="catalogue-end">
+          <p><strong>[[TOOL_COUNT]] checks · [[PROBLEM_COUNT]] problem areas · [[CATEGORY_COUNT]] subject areas</strong><span>Every entry links to its detail page, source, release and verification record.</span></p>
+          <a class="text-link" href="/">Back to home <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </section>

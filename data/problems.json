@@ -1,0 +1,95 @@
+{
+  "problems": [
+    {
+      "slug": "data",
+      "order": 1,
+      "title": "Data & numeric surprises",
+      "tab": "Data",
+      "color": "#316b9c",
+      "blurb": "Rows disappear, dtypes shift silently, joins explode and numbers stop meaning what they say.",
+      "signals": [
+        "pandas lost rows",
+        "wrong dtype or precision",
+        "CSV or JSON values changed"
+      ]
+    },
+    {
+      "slug": "training",
+      "order": 2,
+      "title": "Training & checkpoints",
+      "tab": "Training",
+      "color": "#a8425c",
+      "blurb": "Gradients, optimizer state, schedulers, collation, packing and restores drift away from what you configured.",
+      "signals": [
+        "loss will not reproduce",
+        "checkpoint resume went wrong",
+        "optimizer state misassigned"
+      ]
+    },
+    {
+      "slug": "retrieval",
+      "order": 3,
+      "title": "Retrieval & RAG",
+      "tab": "Retrieval",
+      "color": "#4f5f9e",
+      "blurb": "Embeddings miss chunks, filters drift, indexes go stale and backups do not restore the store you expected.",
+      "signals": [
+        "missing retrieval results",
+        "embedding coverage gap",
+        "filter migration changed recall"
+      ]
+    },
+    {
+      "slug": "serving",
+      "order": 4,
+      "title": "Serving & evaluation",
+      "tab": "Serving",
+      "color": "#23787a",
+      "blurb": "Upgrades change tokens, caches ignore settings, gateways leak work and evaluation numbers move with batch shape.",
+      "signals": [
+        "upgrade changed model output",
+        "tokenizer IDs shifted",
+        "evals disagree"
+      ]
+    },
+    {
+      "slug": "agents",
+      "order": 5,
+      "title": "Agents & tool use",
+      "tab": "Agents",
+      "color": "#a8641a",
+      "blurb": "Approvals repeat, results attach to the wrong call, guardrails miss traffic and undo destroys work.",
+      "signals": [
+        "tool ran twice after approval",
+        "guardrail missed content",
+        "undo removed files"
+      ]
+    },
+    {
+      "slug": "vision",
+      "order": 6,
+      "title": "Images, documents & media",
+      "tab": "Vision & media",
+      "color": "#3f7350",
+      "blurb": "Decoders drop bit depth or alpha, annotations drift through EXIF, tables lose their headers and fonts break shaping.",
+      "signals": [
+        "image conversion lost alpha",
+        "boxes shifted after EXIF",
+        "PDF field invisible"
+      ]
+    },
+    {
+      "slug": "systems",
+      "order": 7,
+      "title": "Platforms & supply chain",
+      "tab": "Systems",
+      "color": "#80572f",
+      "blurb": "Backups, DNS, Git, GitOps, telemetry, package locks and remote-code dependencies fail in ways configs do not show.",
+      "signals": [
+        "restore missed hard links",
+        "lockfile installed different packages",
+        "GPU wheel unsupported"
+      ]
+    }
+  ]
+}

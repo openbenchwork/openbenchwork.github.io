@@ -2,1005 +2,3280 @@
   "generated_for": "openbenchwork.github.io",
   "tool_count": 111,
   "category_count": 10,
+  "problem_count": 7,
   "tools": [
     {
       "slug": "embedgap",
+      "title": "Find source text lost before embedding",
       "tagline": "Trace source text through chunking, metadata and tokenizer truncation to find and repair embedding coverage gaps",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Tokenizers",
+        "LangChain"
+      ],
+      "symptoms": [
+        "retrieval misses passages that exist in the source",
+        "chunking or truncation drops text",
+        "embedding coverage gaps after rechunking"
+      ],
+      "context": [
+        "Trace every source passage through chunking, metadata prefixing and tokenizer truncation, compute the union of source intervals that actually survive into each embedding input, detect silently uncovered intervals, and search for a freshly verified lower-cost chunking configuration that restores coverage.",
+        "No embedding inference, no model weights, no paid APIs, CPU-only. EmbedGap loads only real Hugging Face Tokenizers tokenizer.json metadata for intfloat/e5-small-v2 and FacebookAI/roberta-base to measure token exposure. It does not measure semantic retrieval quality."
+      ],
+      "quickstart": "uv sync --locked --dev\nuv run embedgap tokenizers",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/embedgap",
       "release": "https://github.com/openbenchwork/embedgap/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/embedgap/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/embedgap/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/embedgap/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "erasecheck",
+      "title": "Find deleted RAG records still on disk",
       "tagline": "File-level deletion-residue scanner and verified purge recipes for five local vector stores",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Chroma",
+        "Qdrant",
+        "LanceDB",
+        "pgvector"
+      ],
+      "symptoms": [
+        "deleted documents remain in store files",
+        "purge left residue after collection delete",
+        "need clean local vector-store removal"
+      ],
+      "context": [
+        "File-level evidence that deleted RAG records left disk, with tested purge recipes for five local vector stores.",
+        "erasecheck plants uniquely identifiable text markers and exact float32 vectors in real local stores, deletes them through the store API, and scans every file under the instance root (data files, WAL/segments, logs, snapshots) for residual bytes. Every hit carries the file path, byte offset, encoding and a readback verification flag. A purge search then finds a short recipe that removes residue while preserving 100% of live…"
+      ],
+      "quickstart": "uv sync --locked --extra dev --extra engines\nuv run erasecheck stores",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/erasecheck",
       "release": "https://github.com/openbenchwork/erasecheck/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/erasecheck/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/erasecheck/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/erasecheck/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "filter-witness",
+      "title": "Check metadata filters after moving from Chroma to Qdrant",
       "tagline": "Vector-database metadata filter migration counterexample checker",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "Chroma",
+        "Qdrant"
+      ],
+      "symptoms": [
+        "vector filter migration changed results",
+        "metadata filters select different documents",
+        "Chroma-to-Qdrant filter translation"
+      ],
+      "context": [
+        "Counterexample checker for Chroma ↔ Qdrant metadata filter translations.",
+        "When an application moves from Chroma to Qdrant, metadata filters are rewritten into a different filter language. A translation can look reasonable yet select a different set of documents. Filter Witness accepts a paired native Chroma where object and Qdrant filter, generates minimal metadata records ordered by simplicity, and checks eligibility against real Chroma and Qdrant engines until it finds a distinguishing record —…"
+      ],
+      "quickstart": "uv sync --extra dev --extra engines --extra adapters\nuv run filter-witness list",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/filter-witness",
       "release": "https://github.com/openbenchwork/filter-witness/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/filter-witness/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/filter-witness/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/filter-witness/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "fuseledger",
+      "title": "Audit hybrid retrieval fusion and document identity",
       "tagline": "Replay hybrid RAG retrieval fusion, audit document-identity violations, and repair with provenance",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangChain",
+        "LlamaIndex"
+      ],
+      "symptoms": [
+        "hybrid search results changed after fusion",
+        "duplicate documents share a fused score",
+        "RRF rank provenance is unclear"
+      ],
+      "context": [
+        "Replay hybrid RAG retrieval fusion (RRF) over JSONL traces with the real offline LangChain Classic EnsembleRetriever and LlamaIndex Core QueryFusionRetriever adapters. fuseledger produces:",
+        "terms built each fused score and which representative record a framework emitted; merging, false splitting, and representative-source substitution, relative to an explicitly declared chunk-level or document-level policy; a complete provenance manifest, verified against an independent reference;"
+      ],
+      "quickstart": "uv sync --frozen\nuv run fuseledger audit examples/sample_traces.jsonl --native --out audit.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/fuseledger",
       "release": "https://github.com/openbenchwork/fuseledger/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/fuseledger/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/fuseledger/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/fuseledger/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "indexmend",
+      "title": "Repair LlamaIndex ingestion after failed updates",
       "tagline": "Diagnose and reconstruct inconsistent LlamaIndex ingestion state after failed document updates",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LlamaIndex"
+      ],
+      "symptoms": [
+        "document update left index inconsistent",
+        "store hash does not match vector contents",
+        "failed ingestion corrupted index state"
+      ],
+      "context": [
+        "IndexMend reconciles LlamaIndex document-store hashes against actual vector membership and available source revisions, explains the damage and recoverability of each document, and emits a minimal supported repair plan. An optional executor applies that plan on disposable copies and verifies exact equality with a fresh clean rebuild plus retry convergence.",
+        "Pinned backends: llama-index-core 0.14.23 and 0.14.26, SimpleDocumentStore + SimpleVectorStore, and SimpleDocumentStore + local Qdrant (llama-index-vector-stores-qdrant==0.11.0, qdrant-client==1.21.0, no server/listener). All documents, node IDs and 8-dimensional embeddings are deterministic and synthetic; no model weights, inference, network calls at runtime, or paid APIs are used."
+      ],
+      "quickstart": "uv sync --locked --dev\nuv run indexmend --version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/indexmend",
       "release": "https://github.com/openbenchwork/indexmend/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/indexmend/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/indexmend/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/indexmend/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "mixedspace",
+      "title": "Detect mixed embedding models in one vector store",
       "tagline": "Row-level offline detection of mixed embedding models in a vector store",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "Vector stores"
+      ],
+      "symptoms": [
+        "collection contains vectors from different models",
+        "partial re-embed left stale rows",
+        "similarity scores changed after migration"
+      ],
+      "context": [
+        "When rows in a collection were embedded with a mix of models (e.g. a partial re-embed or migration), same-dimension vectors coexist silently: the store still returns nearest neighbours, but scores are meaningless across models. mixedspace finds the affected rows using only the stored text and precomputed vectors:",
+        "1. find each row's lexical (TF-IDF) neighbours in the stored text; 2. measure the cosine similarity between the row's vector and those neighbours' vectors; 3. rows from a different model are near-orthogonal to their lexical neighbours, so they get a high cross_fraction and are listed for re-embedding."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run mixedspace scan parquet store.parquet \\\n  --vector-column embedding --text-columns title,text --id-column id \\\n  --out report.json --reembed reembed.csv --fail-on-mixed",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/mixedspace",
       "release": "https://github.com/openbenchwork/mixedspace/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/mixedspace/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/mixedspace/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/mixedspace/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "recallcliff",
+      "title": "Audit pgvector recall cliffs from prepared statements",
       "tagline": "Audit PostgreSQL prepared-statement plan cliffs on pgvector filtered recall and verify repairs",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "PostgreSQL",
+        "pgvector"
+      ],
+      "symptoms": [
+        "filtered vector recall dropped after query plan change",
+        "prepared statement returns fewer neighbours",
+        "pgvector plan cliff"
+      ],
+      "context": [
+        "Find where PostgreSQL prepared-statement planning changes a filtered vector search from high-recall to almost useless, with EXPLAIN/counter evidence and verified query repairs.",
+        "Pinned to PostgreSQL 16.15 / 17.11 and pgvector 0.8.6 (gate.lock pins both container images by SHA-256 digest), CPU-only, synthetic 32-dimensional vectors, no model weights or paid APIs. Local runs use single-user loopback-only containers; CI uses isolated service containers."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run recallcliff --version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/recallcliff",
       "release": "https://github.com/openbenchwork/recallcliff/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/recallcliff/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/recallcliff/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/recallcliff/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "restoretwin",
+      "title": "Verify vector-store backups and restores",
       "tagline": "Offline verifier for vector-database backup/restore state across Qdrant, Weaviate, and Milvus",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "Qdrant",
+        "Weaviate",
+        "Milvus"
+      ],
+      "symptoms": [
+        "restored vector database does not match backup",
+        "backup validation for vector stores",
+        "collection restore changed contents"
+      ],
+      "context": [
+        "restoretwin inventories the source state, backs up and restores through each engine's official route into a fresh throwaway container, diffs configuration/state and exact-search results, reports losses, and generates + executes a restore plan to recover them."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run restoretwin diff --source source.json --restored restored.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/restoretwin",
       "release": "https://github.com/openbenchwork/restoretwin/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/restoretwin/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/restoretwin/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/restoretwin/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "strandscan",
+      "title": "Check HNSW graph reachability in vector indexes",
       "tagline": "Read-only HNSW reachability auditor with copy-only repair for FAISS, hnswlib/Chroma and pgvector",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "FAISS",
+        "hnswlib",
+        "Chroma",
+        "pgvector"
+      ],
+      "symptoms": [
+        "HNSW index has unreachable vectors",
+        "nearest-neighbour recall dropped after deletes",
+        "vector graph repair plan"
+      ],
+      "context": [
+        "strandscan parses persisted HNSW graphs directly from real engines (FAISS, hnswlib, Chroma, pgvector) without running queries or mutating the store. It computes the entry envelope reachable by greedy upper-layer descent, classifies every live row as fully_reachable, partially_reachable (entry- or tombstone-dependent) or never_reachable, and produces a minimal structural repair plan on a deep copy of the graph."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run strandscan versions",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/strandscan",
       "release": "https://github.com/openbenchwork/strandscan/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/strandscan/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/strandscan/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/strandscan/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "tailblind",
+      "title": "Find stored chunks whose tail never reached the embedding",
       "tagline": "Read-only audit of populated embedding stores (Chroma, Qdrant, pgvector) for stored chunks whose tail text never reached the vector",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "Chroma",
+        "Qdrant",
+        "pgvector",
+        "Hugging Face Tokenizers"
+      ],
+      "symptoms": [
+        "stored text was truncated before embedding",
+        "different texts share one vector",
+        "retrieval misses document tails"
+      ],
+      "context": [
+        "tailblind opens existing vector stores without writing to them, computes the effective embedding limit as the smallest declared client / server / model / store limit, tokenizes every stored chunk with the real Hugging Face tokenizer (tokenizer/config JSON only, no weights), and reports:"
+      ],
+      "quickstart": "uv sync --locked --dev\nuv run tailblind scan --store chroma --path /path/to/chroma_dir --collection chunks \\\n  --config pipeline.json --out report.json --chunks-out chunks.jsonl --summary",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/tailblind",
       "release": "https://github.com/openbenchwork/tailblind/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/tailblind/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/tailblind/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/tailblind/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "termreach",
+      "title": "Find stored text keyword search cannot match",
       "tagline": "Five-engine keyword-search reachability audit: find stored text defaults cannot match, reproduce cited failures, and verify repaired index settings",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "SQLite FTS5",
+        "PostgreSQL",
+        "LanceDB",
+        "Qdrant",
+        "Weaviate"
+      ],
+      "symptoms": [
+        "keyword search misses names or codes",
+        "full-text index tokenizer hides text",
+        "hybrid RAG lexical branch never matches"
+      ],
+      "context": [
+        "Find stored text your keyword search can never match — then rebuild a copy with settings that reach it.",
+        "Hybrid RAG relies on keyword/full-text search for names, codes and exact terms. Default tokenizers can silently make Chinese, Japanese, Thai or dotted/code text unmatchable while vector search still returns something. termreach audits fitted keyword indexes across SQLite FTS5, PostgreSQL, LanceDB 0.42.1, Qdrant and Weaviate over a reproducible multilingual corpus (18 vendored Universal Declaration of Human Rights translations…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run termreach version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/termreach",
       "release": "https://github.com/openbenchwork/termreach/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/termreach/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/termreach/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/termreach/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "vectorpassport",
+      "title": "Verify FAISS document identity after delete or rebuild",
       "tagline": "Verify and repair FAISS document identity mappings after deletion or reconstruction",
+      "problem": "retrieval",
       "category": "retrieval",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "FAISS"
+      ],
+      "symptoms": [
+        "FAISS IDs no longer map to the right documents",
+        "index rebuild changed vector identity",
+        "delete and reconstruct lost provenance"
+      ],
+      "context": [
+        "Vector stores pair a FAISS index (vectors → integer IDs) with a map (integer IDs → document IDs). Some FAISS index types retain explicit stored IDs after deletion (IndexIDMap2), while widely used LangChain deletion code renumbers its document map consecutively. Searching can then silently return the wrong document. vectorpassport scans saved indexes read-only with JSON mappings/manifests, reports exact identity mismatches…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run vectorpassport version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/vectorpassport",
       "release": "https://github.com/openbenchwork/vectorpassport/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/vectorpassport/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/vectorpassport/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/vectorpassport/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "batchverdict",
+      "title": "Measure batch-dependent TorchMetrics score changes",
       "tagline": "Exact attainable bounds and paired reversal witnesses for batch-dependent TorchMetrics evaluation scores",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "audit",
+        "verify"
+      ],
+      "ecosystem": [
+        "TorchMetrics"
+      ],
+      "symptoms": [
+        "eval score changes with batch size",
+        "model ranking flips when batching changes",
+        "metrics shift after regrouping samples"
+      ],
+      "context": [
+        "Bound how much a reported binary evaluation score or model-selection decision can change solely because the same ordered predictions were split into different contiguous batches.",
+        "CPU-only, synthetic predictions, pinned torch==2.14.0+cpu and torchmetrics==1.8.2. No model weights, GPUs, hosted APIs, or network calls at runtime."
+      ],
+      "quickstart": "uv sync --locked\nuv run batchverdict bounds --csv case.csv",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/batchverdict",
       "release": "https://github.com/openbenchwork/batchverdict/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/batchverdict/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/batchverdict/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/batchverdict/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "evalfootprint",
+      "title": "Predict and shrink Hugging Face evaluation memory",
       "tagline": "Predict HF Trainer evaluation prediction retention and generate verified metric-preserving reductions",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "Hugging Face Transformers"
+      ],
+      "symptoms": [
+        "evaluation runs out of memory storing predictions",
+        "Trainer hangs on to large prediction arrays",
+        "reduce eval memory without changing metrics"
+      ],
+      "context": [
+        "Long training runs can finish and then fail during their first evaluation because Trainer accumulates full logits of shape [examples, sequence_length, vocabulary_size] — the published support report attempted a 149 GiB allocation for (22162, 36, 50265) float32. evalfootprint gives a configuration-specific retained-prediction timeline across every EvalLoopContainer accumulation boundary, reproduces the published allocation…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run evalfootprint version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/evalfootprint",
       "release": "https://github.com/openbenchwork/evalfootprint/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/evalfootprint/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/evalfootprint/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/evalfootprint/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "fieldproof",
+      "title": "Catch request fields dropped by LLM gateways",
       "tagline": "Differential field-preservation harness for LLM gateways using recording mock upstreams",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "LiteLLM",
+        "Portkey",
+        "Bifrost",
+        "TensorZero"
+      ],
+      "symptoms": [
+        "gateway silently drops a request field",
+        "upstream never receives a setting",
+        "compare gateway request payloads"
+      ],
+      "context": [
+        "Differential request-field preservation harness for local LLM gateways.",
+        "Fieldproof sends one field at a time to real gateways, records the request that actually reaches a local mock upstream, and reports silent field drops. No paid API, model weights, GPU, or external network is used by the gateways under test."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run fieldproof cases                 # 52 fields (35 official + 17 vendor)",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/fieldproof",
       "release": "https://github.com/openbenchwork/fieldproof/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/fieldproof/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/fieldproof/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/fieldproof/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "hangup",
+      "title": "Check whether LLM gateways cancel work on disconnect",
       "tagline": "Audit whether LLM gateways cancel upstream generation when clients disconnect (LiteLLM, MLflow, Bifrost, Envoy, nginx, Portkey, Traefik)",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "LiteLLM",
+        "MLflow",
+        "Bifrost",
+        "Envoy",
+        "nginx",
+        "Portkey"
+      ],
+      "symptoms": [
+        "upstream generation continues after client disconnect",
+        "cancelled request still burns tokens",
+        "gateway keeps generating in background"
+      ],
+      "context": [
+        "Does your LLM gateway stop upstream generation when the client leaves?",
+        "hangup is a deterministic, CPU-only Docker harness that hangs up on OpenAI- and Anthropic-style requests at scripted points and inspects a fake upstream's timestamped log to see whether the gateway actually closed the upstream connection. It covers non-streaming and streaming requests, reverse proxies, multi-hop chains, and records both cancellation and spend/usage mismatches."
+      ],
+      "quickstart": "uv sync --frozen\nuv run python -m hangup targets          # pinned images/digests",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/hangup",
       "release": "https://github.com/openbenchwork/hangup/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/hangup/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/hangup/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/hangup/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "idshift",
+      "title": "Detect tokenizer ID drift across Transformers versions",
       "tagline": "Detect Hugging Face tokenizer token-ID drift between Transformers versions and verify config-override fixes",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Transformers",
+        "Hugging Face Tokenizers"
+      ],
+      "symptoms": [
+        "tokenizer IDs changed after upgrading Transformers",
+        "same text turns into different tokens",
+        "embedding input shifted between versions"
+      ],
+      "context": [
+        "Tokenizer versions can silently rename or reorder tokens while keeping the same API. idshift compares token IDs between pinned Transformers releases and verifies a config override that restores the original mapping."
+      ],
+      "quickstart": "uv sync --frozen\nuv run idshift check 01-ai/Yi-1.5-9B-Chat \\\n  --v4-python .runtime/venvs/v4_57_6/bin/python \\\n  --v5-python .runtime/venvs/v5_3_0/bin/python",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/idshift",
       "release": "https://github.com/openbenchwork/idshift/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/idshift/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/idshift/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/idshift/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "keyhole",
+      "title": "Find request settings ignored by LLM response caches",
       "tagline": "Find request settings that LLM response caches ignore (wrong, stale, or cross-tenant cached answers)",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "LiteLLM",
+        "Redis"
+      ],
+      "symptoms": [
+        "cache returns an answer for a different request",
+        "response cache ignores a setting",
+        "stale or cross-tenant cached replies"
+      ],
+      "context": [
+        "Find request settings that LLM response caches ignore — before they return the answer to a different request.",
+        "LLM gateways and libraries build cache keys from a fixed list of fields. When a request setting is left out, two requests that differ only in that setting share one cached answer. Users then get wrong, stale, or cross-tenant replies, and evaluation suites report the wrong configuration's score."
+      ],
+      "quickstart": "uv sync --locked\nuv run keyhole systems             # pinned systems and cache engines",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/keyhole",
       "release": "https://github.com/openbenchwork/keyhole/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/keyhole/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/keyhole/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/keyhole/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "metricshift",
+      "title": "Keep vLLM and SGLang alerts in sync across versions",
       "tagline": "Versioned metric catalogs and unit-aware rewriter for vLLM, SGLang and dcgm-exporter alerts, dashboards and autoscalers",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "vLLM",
+        "SGLang",
+        "dcgm-exporter"
+      ],
+      "symptoms": [
+        "serving metric renamed after upgrade",
+        "alerts fire on the wrong unit",
+        "dashboard queries broke after release"
+      ],
+      "context": [
+        "Serving dashboards and alerts hard-code metric names and units that change between vLLM, SGLang and dcgm-exporter releases. metricshift keeps a versioned catalogue and rewrites queries to match."
+      ],
+      "quickstart": "uv sync\nuv run metricshift catalog list",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/metricshift",
       "release": "https://github.com/openbenchwork/metricshift/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/metricshift/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/metricshift/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/metricshift/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "promptshift",
+      "title": "Diff rendered eval prompts across harness releases",
       "tagline": "Diff rendered lm-evaluation-harness requests, few-shot picks, stops, generation settings and scorer behavior across releases",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "lm-evaluation-harness"
+      ],
+      "symptoms": [
+        "eval prompt changed after harness upgrade",
+        "few-shot examples differ between versions",
+        "benchmark scores moved for hidden reasons"
+      ],
+      "context": [
+        "promptshift captures the rendered requests an lm-evaluation-harness release would send to a model (prompts, few-shot picks, stop strings, generation settings) with a dummy capture harness — no inference and no model weights — and replays deterministic canned answers through each release's own task filters and scorer. It then emits per-task verdicts and a browsable static atlas containing hashes and short diffs, never datasets."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run promptshift compare \\\n  --version-a 0.4.12 --version-b 0.4.13 \\\n  --tasks tasks/quickstart_tasks.txt \\\n  --out report.json --atlas-dir atlas_out",
       "language": "HTML",
       "repo": "https://github.com/openbenchwork/promptshift",
       "release": "https://github.com/openbenchwork/promptshift/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/promptshift/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/promptshift/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/promptshift/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "retryceiling",
+      "title": "Measure nested retry amplification in AI applications",
       "tagline": "Measure and reduce nested AI-application retry amplification across OpenAI/Anthropic SDKs, LangChain, Tenacity and application layers",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "OpenAI SDK",
+        "Anthropic SDK",
+        "LangChain",
+        "Tenacity"
+      ],
+      "symptoms": [
+        "one request turns into dozens of retries",
+        "nested retry layers multiply load",
+        "reduce retry policy without losing reliability"
+      ],
+      "context": [
+        "Prove the maximum request amplification of an AI application and generate a smaller verified retry policy.",
+        "RetryCeiling executes real nested retry stacks — OpenAI and Anthropic SDK clients, LangChain RunnableRetry, Tenacity, and an application retry layer — against deterministic synthetic HTTP failure scripts over in-memory httpx2.MockTransport transports. It attributes every physical HTTP attempt to the retry layer that caused it, measures amplification (for example 27 requests from 3 layers × 3 attempts), verifies the claimed…"
+      ],
+      "quickstart": "uv sync\nuv run retryceiling demo --sdk openai --sdk-attempts 3 --framework langchain --framework-attempts 3 --app-attempts 3 --script persistent_429 --json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/retryceiling",
       "release": "https://github.com/openbenchwork/retryceiling/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/retryceiling/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/retryceiling/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/retryceiling/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "samplerbridge",
+      "title": "Compare sampling semantics across inference engines",
       "tagline": "Compare and translate sampling semantics between Transformers logits processors and llama.cpp samplers",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "Hugging Face Transformers",
+        "llama.cpp"
+      ],
+      "symptoms": [
+        "temperature or top-p behaves differently between engines",
+        "logits processors do not match llama.cpp samplers",
+        "same sampling config produces different outputs"
+      ],
+      "context": [
+        "samplerbridge runs identical synthetic logits/config pairs through both real native paths:",
+        "It quantifies where distributions disagree, verifies both implementations against independent float64 numerical references, searches all 24 core-sampler orders to translate Transformers configs into verified llama.cpp settings, and refuses to claim equivalence for tie-boundary or unsupported policies."
+      ],
+      "quickstart": "uv sync --locked\nuv run samplerbridge version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/samplerbridge",
       "release": "https://github.com/openbenchwork/samplerbridge/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/samplerbridge/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/samplerbridge/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/samplerbridge/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "schema-witness",
+      "title": "Find token-level witnesses for broken structured output",
       "tagline": "Model-free structured-output verification for LLM inference engines: concrete token-level witnesses and deterministic reproducers",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "JSON Schema",
+        "LLM inference engines"
+      ],
+      "symptoms": [
+        "structured output violates JSON Schema",
+        "grammar accepts a near-miss token",
+        "reproduce a schema decoding failure"
+      ],
+      "context": [
+        "Model-free, CPU-only structured-output verification and fuzzing for LLM inference engines.",
+        "schema-witness compiles a JSON Schema with the real grammar engine, checks token-level acceptance and independent JSON Schema validation, generates deterministic valid/near-miss candidates, and minimizes failures into replayable token witnesses."
+      ],
+      "quickstart": "uv sync --extra dev --extra xgrammar --extra llguidance\nuv run schema-witness check examples/quantity.schema.json \\\n  --candidate '{\"quantity\": 1}'",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/schema-witness",
       "release": "https://github.com/openbenchwork/schema-witness/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/schema-witness/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/schema-witness/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/schema-witness/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "servedelta",
+      "title": "See what a vLLM or llama-server upgrade changes",
       "tagline": "Show what a vLLM or llama-server upgrade does to an exact launch command, Compose service or Kubernetes manifest",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "vLLM",
+        "llama.cpp"
+      ],
+      "symptoms": [
+        "upgrade changed launch behaviour",
+        "serving config needs updating after image bump",
+        "compare serving manifests before and after upgrade"
+      ],
+      "context": [
+        "No model weights, no GPU, no API keys. Everything is derived from pinned argument parsers and pinned source code."
+      ],
+      "quickstart": "uv sync --dev\nuv run servedelta versions",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/servedelta",
       "release": "https://github.com/openbenchwork/servedelta/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/servedelta/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/servedelta/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/servedelta/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "surgefit",
+      "title": "Plan Ray Serve capacity for traffic surges",
       "tagline": "Offline Ray Serve surge-capacity placement planner and least-cost temporary capacity solver",
+      "problem": "serving",
       "category": "serving",
+      "capabilities": [
+        "plan"
+      ],
+      "ecosystem": [
+        "Ray Serve"
+      ],
+      "symptoms": [
+        "traffic spike exceeds serving capacity",
+        "need least-cost temporary capacity",
+        "plan Ray Serve placement before an event"
+      ],
+      "context": [
+        "Determine whether a Ray Serve deployment can start its surge replacements before stopping existing replicas on a frozen cluster inventory — and compute the minimum-cost temporary capacity needed to unblock the rollout.",
+        "Ray 2.60 introduced max_surge_percent for start-before-stop rolling upgrades. A cluster can fit the old deployment and fit the new deployment after old replicas stop, yet lack a compatible placement for the first replacement replica while old replicas are still occupying resources (for example, due to STRICT_PACK/STRICT_SPREAD bundles, fragmentation, or explicit custom resources). surgefit validates deployment YAML/JSON with…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run surgefit version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/surgefit",
       "release": "https://github.com/openbenchwork/surgefit/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/surgefit/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/surgefit/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/surgefit/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "approveonce",
+      "title": "Stop duplicate tool runs after one approval",
       "tagline": "Offline approval-gate fault-injection tests and at-most-once guard for six agent frameworks",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangGraph",
+        "OpenAI Agents SDK",
+        "Pydantic AI",
+        "Mastra"
+      ],
+      "symptoms": [
+        "approved tool ran twice",
+        "retry repeated a side effect",
+        "approval gate lost state after failure"
+      ],
+      "context": [
+        "One approval, one action — offline fault-injection tests for agent human-in-the-loop approval gates."
+      ],
+      "quickstart": "uv sync --extra dev --extra frameworks\nuv run pytest -q  # drives the six framework adapters offline",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/approveonce",
       "release": "https://github.com/openbenchwork/approveonce/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/approveonce/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/approveonce/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/approveonce/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "bytekeep",
+      "title": "Check coding-agent edits preserve exact bytes",
       "tagline": "Byte-preservation conformance tests for coding-agent edit tools",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "Coding agents"
+      ],
+      "symptoms": [
+        "coding agent changed bytes outside the edit",
+        "edit tool corrupted file encoding",
+        "scripted edit did not preserve untouched content"
+      ],
+      "context": [
+        "Bytekeep drives real coding-agent CLIs with scripted edit tool calls from a local fake-model HTTP server, then checks the resulting files byte-for-byte. A passing case either changes exactly the requested bytes or explicitly refuses without touching the file. BOMs, CRLF/LF/mixed line endings, trailing whitespace, tabs, Unicode, non-UTF-8 bytes, missing final newlines, permissions, and symlinks all stay under test.",
+        "No real model, paid API, model weights, GPU, or external network access is used for edit runs: each agent is configured with a dummy key and a loopback mock of its own wire protocol."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run bytekeep agents",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/bytekeep",
       "release": "https://github.com/openbenchwork/bytekeep/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/bytekeep/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/bytekeep/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/bytekeep/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "calllineage",
+      "title": "Match agent tool results to the right call",
       "tagline": "Verify every executed agent tool keeps its own result across SDK results, prompts, persisted history and UI",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Vercel AI SDK",
+        "AI SDK Workflow"
+      ],
+      "symptoms": [
+        "parallel tool calls swapped results",
+        "UI shows the wrong tool output",
+        "history attached a result to another call"
+      ],
+      "context": [
+        "When parallel tool calls share response-local IDs, get repeated arguments, or complete out of order, AI SDKs and UIs can silently associate a call with another execution's result. calllineage records an independent execution identity at tool invocation time, extracts content-based claims from four representations (sdk, prompt, history, ui), detects association faults without relying on provider-supplied ID equality, localizes…"
+      ],
+      "quickstart": "npm ci\nnode bin/calllineage.mjs version  # CLI; see README for verify/repair input JSON",
       "language": "JavaScript",
       "repo": "https://github.com/openbenchwork/calllineage",
       "release": "https://github.com/openbenchwork/calllineage/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/calllineage/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/calllineage/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/calllineage/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "nullintent",
+      "title": "Migrate absent versus null in agent tool calls",
       "tagline": "Detect and migrate absent-vs-null semantic changes in agent tool-call datasets",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Parquet",
+        "Arrow",
+        "TRL"
+      ],
+      "symptoms": [
+        "null field became absent in tool arguments",
+        "dataset cleanup removed explicit nulls",
+        "agent tool-call dataset changed semantics"
+      ],
+      "context": [
+        "Agent tool arguments are arbitrary JSON objects. {} and {\"expiry\": null} can mean different things: leave a field untouched versus explicitly clear it. When conversations pass through ordinary Arrow struct inference and Parquet (or through TRL's legacy remove_none_values cleanup), absent keys become explicit null values and intentional null values get deleted.",
+        "NullIntent compares source JSONL with an archive, reports every changed argument path as an RFC 6901 JSON Pointer, migrates records losslessly through Hugging Face Datasets' Json() feature, offers a compact field-presence sidecar for fixed-schema pipelines, and abstains on archive-only records where the stored representation cannot distinguish absent from null."
+      ],
+      "quickstart": "uv run nullintent compare fixtures/conversations.jsonl.gz \\\n  archive.parquet --output compare.json --diagnostics diagnostics.jsonl.gz",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/nullintent",
       "release": "https://github.com/openbenchwork/nullintent/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/nullintent/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/nullintent/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/nullintent/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "railreach",
+      "title": "See what LLM traffic actually reaches guardrails",
       "tagline": "Measure which LLM traffic content actually reaches configured guardrails across real gateways",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "LiteLLM",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "symptoms": [
+        "guardrail never saw part of the prompt",
+        "content in another message field bypassed checks",
+        "gateway drops content before safety layer"
+      ],
+      "context": [
+        "RailReach puts one unique marker in every message location across OpenAI Chat Completions, OpenAI Responses and Anthropic Messages endpoints (streamed and non-streamed), sends traffic through real gateways to a local stub guardrail and mock model over loopback, and classifies each case as scanned, delivered-unscanned, blocked or error.",
+        "No paid API, licence key, GPU, or model weights are used by the gateways under test."
+      ],
+      "quickstart": "uv sync\nuv run railreach cases          # show catalog summary",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/railreach",
       "release": "https://github.com/openbenchwork/railreach/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/railreach/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/railreach/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/railreach/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "rulereach",
+      "title": "Trace whether AGENTS.md rules reach the model",
       "tagline": "Trace which AGENTS.md / instruction-file rules reach coding-agent models, and when they disappear",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "AGENTS.md",
+        "Coding agents"
+      ],
+      "symptoms": [
+        "instruction file rule disappeared from context",
+        "agent ignored project guidance",
+        "rules were truncated before reaching the model"
+      ],
+      "context": [
+        "rulereach puts a unique marker in each rule, drives real coding-agent CLIs against a scripted local fake model, and captures every model request. It currently covers Codex CLI 0.153.4, OpenCode 2.0.16, Gemini CLI 0.74.1 and Goose 1.64.0 across six stages: startup, subdirectory start, nested file read, subagent, summarisation/compaction, and session resume."
+      ],
+      "quickstart": "uv sync\nuv run rulereach check .           # live audit of a repository (lists missing rules + cutoff byte)",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/rulereach",
       "release": "https://github.com/openbenchwork/rulereach/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/rulereach/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/rulereach/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/rulereach/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "threadferry",
+      "title": "Repair paused LangGraph threads after upgrades",
       "tagline": "Classify and repair paused LangGraph threads across version upgrades",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangGraph",
+        "SQLite",
+        "PostgreSQL"
+      ],
+      "symptoms": [
+        "paused agent thread fails to resume after upgrade",
+        "checkpoint state changed type silently",
+        "migrate serialized LangGraph checkpoints"
+      ],
+      "context": [
+        "Long-running agents store paused threads as serialized LangGraph checkpoints. Upgrading LangGraph, its checkpoint serializer, or the graph schema can make a paused thread fail to resume — or silently turn a typed Pydantic state object into a plain dict that breaks the next node. threadferry scans checkpoint databases read-only, statically classifies each thread as SAFE, REPAIRABLE, or BROKEN against a target graph/serializer…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run threadferry version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/threadferry",
       "release": "https://github.com/openbenchwork/threadferry/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/threadferry/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/threadferry/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/threadferry/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "tracetrim",
+      "title": "Find the least destructive AI telemetry masking",
       "tagline": "Find the least destructive OpenInference masking configuration satisfying a declared AI telemetry privacy policy",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "OpenInference"
+      ],
+      "symptoms": [
+        "privacy policy bans prompt content in traces",
+        "telemetry masking breaks debugging",
+        "need compliant but useful agent traces"
+      ],
+      "context": [
+        "AI applications want traces with latency, model identity, token usage, tool execution and errors, while privacy policies often prohibit prompts, model outputs, tool arguments, tool schemas, retrieval documents or invocation parameters. OpenInference's masking controls interact and duplicate data across span attributes. TraceTrim measures those interactions with real instrumentation, emits the environment-variable…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run tracetrim solve policies/satisfiable/sat-a1.yaml",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/tracetrim",
       "release": "https://github.com/openbenchwork/tracetrim/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/tracetrim/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/tracetrim/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/tracetrim/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "undoproof",
+      "title": "Test what coding-agent undo really deletes",
       "tagline": "Test which files coding-agent undo/restore/rewind destroys",
+      "problem": "agents",
       "category": "agents",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "OpenCode",
+        "Gemini CLI",
+        "Cline"
+      ],
+      "symptoms": [
+        "undo removed uncommitted work",
+        "rewind destroyed files it did not create",
+        "restore did not recover the prior state"
+      ],
+      "context": [
+        "undoproof drives real coding-agent CLIs (OpenCode, Gemini CLI, Cline) with a scripted local mock model against disposable git repositories, invokes each agent's real undo entry point, and compares the repository before and after undo (existence, type, content SHA-256, mode, symlink target). It reports lost paths, restores failures, and protected-path violations, and separates cited reproductions, candidate bugs, documented…"
+      ],
+      "quickstart": "uv sync --locked\nuv run undoproof scan /path/to/repo",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/undoproof",
       "release": "https://github.com/openbenchwork/undoproof/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/undoproof/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/undoproof/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/undoproof/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "adapterintent",
+      "title": "Verify LoRA targets, ranks and scaling",
       "tagline": "Compile and verify LoRA targeting, ranks and scaling intent through real PEFT (metadata-only)",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "PEFT",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "LoRA adapter does not target the intended modules",
+        "rank or scaling differs from config intent",
+        "adapter metadata is misleading"
+      ],
+      "context": [
+        "Compile a LoRA training specification into an explicit layer-by-layer plan and verify that real PEFT preserves its target paths, ranks, alpha/effective scaling, and trainable parameter counts through configuration conversion and reload.",
+        "AdapterIntent runs before training. It uses PyTorch meta-device architectures (no weight data and no model downloads) and the real PEFT matching and serialization code, so a targeting or rank/alpha mistake can be caught before a fine-tuning run instead of after an expensive experiment."
+      ],
+      "quickstart": "uv sync --frozen\nuv run adapterintent plan --spec spec.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/adapterintent",
       "release": "https://github.com/openbenchwork/adapterintent/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/adapterintent/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/adapterintent/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/adapterintent/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "coldbuffer",
+      "title": "Find uninitialized buffers in Hugging Face remote-code models",
       "tagline": "Find Hugging Face Hub remote-code models whose non-persistent buffers Transformers 5 silently leaves uninitialized, and generate an _init_weights patch",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Transformers",
+        "Hugging Face Hub"
+      ],
+      "symptoms": [
+        "model outputs drift after loading remote code",
+        "non-persistent buffer stays uninitialized",
+        "hidden state behaviour changes after Transformers upgrade"
+      ],
+      "context": [
+        "Some Hugging Face remote-code models never refill non-persistent buffers after meta-device construction and from_pretrained, so Transformers 5 can leave caches or position state uninitialized. coldbuffer finds affected models and generates a buffer-restore patch."
+      ],
+      "quickstart": "uv sync --frozen\nuv run coldbuffer build-image",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/coldbuffer",
       "release": "https://github.com/openbenchwork/coldbuffer/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/coldbuffer/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/coldbuffer/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/coldbuffer/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "deltaproof",
+      "title": "Prove LoRA adapters actually change model output",
       "tagline": "Prove every LoRA adapter module actually changes runtime output in vLLM/llama.cpp",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "vLLM",
+        "llama.cpp",
+        "LoRA"
+      ],
+      "symptoms": [
+        "adapter loaded but output did not change",
+        "LoRA weights seem inactive",
+        "compare adapters against the base model"
+      ],
+      "context": [
+        "deltaproof compares real serving runtimes (vLLM CPU and llama.cpp) against a PEFT reference on locally constructed tiny random models. It builds adapters, enables one module at a time, computes teacher-forced prompt log-probability deltas, and reports each module as applied, ignored, wrong_strength, wrong_output, or rejected. No downloaded model weights, no GPU, no paid APIs."
+      ],
+      "quickstart": "uv sync\nuv run deltaproof list-architectures",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/deltaproof",
       "release": "https://github.com/openbenchwork/deltaproof/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/deltaproof/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/deltaproof/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/deltaproof/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "docbleed",
+      "title": "Detect cross-document leakage in training batches",
       "tagline": "Detect cross-document leakage in packed or padded training batches",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "Hugging Face Transformers",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "packed examples attend to another document",
+        "padded rows leak across boundaries",
+        "training batch mixes unrelated examples"
+      ],
+      "context": [
+        "Packed training rows can silently share attention masks, caches, or recurrent/SSM states across document boundaries. docbleed runs deterministic probes with tiny random-init Transformers models (config-only, no downloaded weights), compares packed/padded document outputs against isolated document outputs, and returns LEAK, SAFE, or UNKNOWN (fail-closed for unsupported/CUDA-only paths). It includes reproductions of four cited…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run docbleed version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/docbleed",
       "release": "https://github.com/openbenchwork/docbleed/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/docbleed/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/docbleed/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/docbleed/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "foldfence",
+      "title": "Catch validation leakage in out-of-fold features",
       "tagline": "Detect validation-label leakage into out-of-fold training features, attribute influencing cells, and verify nested fold-local repairs",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "pandas",
+        "scikit-learn"
+      ],
+      "symptoms": [
+        "target encoding leaked validation labels",
+        "nested cross-validation scores look too good",
+        "out-of-fold features computed on full data"
+      ],
+      "context": [
+        "Target encoding creates one numeric feature per categorical column using the target. A common pipeline computes out-of-fold target encodings once across the whole dataset and then slices those features inside a different outer cross-validation loop. Every row may look “out-of-fold” for itself, yet outer-training rows can still have encodings computed from outer-validation labels. FoldFence exposes that dependency with…"
+      ],
+      "quickstart": "uv sync --all-extras\nuv run foldfence list-datasets",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/foldfence",
       "release": "https://github.com/openbenchwork/foldfence/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/foldfence/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/foldfence/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/foldfence/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "frozenaxis",
+      "title": "Catch ONNX exports with frozen shapes or branches",
       "tagline": "Catch ONNX exports that bake example shapes or branches while declaring dimensions dynamic",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "ONNX"
+      ],
+      "symptoms": [
+        "exported model only works for one input shape",
+        "dynamic axes declared but not true",
+        "ONNX graph baked in example branches"
+      ],
+      "context": [
+        "An ONNX graph can advertise dynamic dimensions while still baking in the example shape or a fixed branch. frozenaxis inspects exports for those hidden constraints before deployment."
+      ],
+      "quickstart": "uv sync --frozen\nuv run frozenaxis version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/frozenaxis",
       "release": "https://github.com/openbenchwork/frozenaxis/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/frozenaxis/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/frozenaxis/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/frozenaxis/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "gradshare",
+      "title": "Diagnose gradient accumulation normalization",
       "tagline": "Measure per-example gradient-accumulation contribution coefficients, diagnose normalization denominators, and apply verified reduction repairs",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "effective gradients differ with accumulation steps",
+        "micro-batch size changes learning rate",
+        "loss normalization denominators do not match"
+      ],
+      "context": [
+        "Measure how much each training example actually contributes to a gradient-accumulation step, diagnose the normalization denominator responsible, and apply a verified reduction repair.",
+        "GradShare is a CPU-only diagnostic library, CLI, and pytest plugin for gradient-accumulation correctness. It runs real PyTorch autograd over synthetic leaf logits only — no neural-network weights, no model downloads, no GPU. It also routes those leaf logits through actual pinned Transformers Trainer and Accelerate loss-processing paths using parameter-free callable models."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run gradshare audit --demo demo_label_smoothing",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/gradshare",
       "release": "https://github.com/openbenchwork/gradshare/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/gradshare/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/gradshare/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/gradshare/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "lrclock",
+      "title": "Verify warmup, decay and minimum learning rate",
       "tagline": "Replay training configs through real PyTorch/Accelerate schedulers to verify warmup, decay and minimum LR in optimizer-update units",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "PyTorch",
+        "Accelerate"
+      ],
+      "symptoms": [
+        "learning-rate schedule differs from intended curve",
+        "optimizer updates skipped during warmup",
+        "checkpoint resume changed LR timing"
+      ],
+      "context": [
+        "Verify the learning-rate schedule distributed training actually uses.",
+        "LRClock replays a small YAML training configuration through the real pinned PyTorch scheduler and Hugging Face Accelerate AcceleratedScheduler implementations in-process, records the learning rate after every optimizer update event, and checks when warmup peaks and the minimum learning rate is first reached in applied optimizer-update units. It detects schedules whose constructor arguments do not realize the declared intent…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run lrclock simulate examples/cosine_world4_unscaled_faulty.yaml \\\n  --csv /tmp/timeline.csv --html /tmp/timeline.html",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/lrclock",
       "release": "https://github.com/openbenchwork/lrclock/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/lrclock/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/lrclock/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/lrclock/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "packfence",
+      "title": "Check attention isolation in packed training sequences",
       "tagline": "Check packed-example attention isolation, report cross-example leakage, and verify repairs",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Transformers",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "packed examples influence each other",
+        "attention mask isolation uncertain",
+        "seq_idx and position IDs disagree"
+      ],
+      "context": [
+        "Show which tokens in a packed training sequence can attend to each other under the attention/mask configuration actually selected — before an example silently influences another.",
+        "Packed training concatenates multiple examples into one sequence. Isolation depends on the interaction between the collator's metadata (position ids, seq_idx, attention mask) and the model's attention implementation. PackFence reconstructs the effective attention connectivity for a declared layout using real pinned Transformers masking utilities, verifies it numerically with PyTorch CPU scaled-dot-product attention on…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run packfence analyze --segments 6,6",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/packfence",
       "release": "https://github.com/openbenchwork/packfence/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/packfence/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/packfence/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/packfence/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "prunereplay",
+      "title": "Measure Optuna pruning savings versus regret",
       "tagline": "Replay Optuna pruning policies on recorded LCBench curves: compute saved vs final-score regret",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "Optuna",
+        "LCBench"
+      ],
+      "symptoms": [
+        "early stopping saved time but hurt accuracy",
+        "choose a pruning policy under a regret budget",
+        "pruning policy behaves differently on replay"
+      ],
+      "context": [
+        "Replay real Optuna pruning policies (MedianPruner, PercentilePruner, ThresholdPruner, NopPruner) over recorded LCBench learning curves and Optuna SQLite studies. PruneReplay measures how much measured training time a policy saves against the final-validation-accuracy regret it causes, recommends policies constrained by an explicit regret budget on held-out trial orders, and explicitly flags censored histories where…",
+        "No model training is performed and no model weights are downloaded. The experiment replays recorded scalar curves on CPU."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run prunereplay version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/prunereplay",
       "release": "https://github.com/openbenchwork/prunereplay/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/prunereplay/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/prunereplay/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/prunereplay/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "qdq-atlas",
+      "title": "Map quantization disagreement on CPU",
       "tagline": "Exact CPU quantization disagreement maps for ONNX Runtime and OpenVINO",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "ONNX Runtime",
+        "OpenVINO"
+      ],
+      "symptoms": [
+        "quantized model disagrees between runtimes",
+        "QDQ outputs diverge on CPU",
+        "find exact layers where quantization differs"
+      ],
+      "context": [
+        "Exact CPU quantization disagreement maps for weight-free QDQ Add/Mul graphs.",
+        "QDQ Atlas builds tiny ONNX dequantize–Add/Mul–quantize graphs with exactly-representable power-of-two scales, runs every ordered input pair through an exact integer/rational round-to-nearest-even reference and real CPU runtimes (ONNX Runtime at four optimization levels, OpenVINO CPU), and publishes the complete input-domain maps and every differing cell."
+      ],
+      "quickstart": "uv sync --extra dev --extra runtimes\nuv run qdq-atlas list",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/qdq-atlas",
       "release": "https://github.com/openbenchwork/qdq-atlas/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/qdq-atlas/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/qdq-atlas/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/qdq-atlas/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "recomputeguard",
+      "title": "Check activation checkpointing preserves training",
       "tagline": "Prove PyTorch activation checkpointing preserves outputs, gradients, RNG and buffers; localize unsafe regions and verify safe alternatives",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "gradient checkpointing changed outputs or RNG",
+        "recomputation breaks buffers",
+        "locate unsafe checkpointed regions"
+      ],
+      "context": [
+        "RecomputeGuard is a small, CPU-only diagnostic library, CLI and pytest helper. It compares ordinary execution against torch.utils.checkpoint execution for parameter-free synthetic blocks and reports value-level parity across:",
+        "It never relies on shape or metadata equality alone. For a failing multi-region graph it localizes the likely unsafe checkpoint region by single-region and leave-one-out ablation, then searches a bounded set of alternative checkpoint configurations and recommends only alternatives that pass forward, gradient and buffer parity over five fresh seeds against the ordinary reference."
+      ],
+      "quickstart": "uv sync --frozen\nuv run recomputeguard check --scenario dropout --seed 0",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/recomputeguard",
       "release": "https://github.com/openbenchwork/recomputeguard/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/recomputeguard/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/recomputeguard/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/recomputeguard/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "resetledger",
+      "title": "Audit final observations across RL environment resets",
       "tagline": "Audit RL collectors' final observations and bootstrap targets across vector-environment resets",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "Gymnasium",
+        "Stable-Baselines3"
+      ],
+      "symptoms": [
+        "bootstrap target uses wrong final observation",
+        "vectorized env autoreset drops terminal state",
+        "episode boundary value is off"
+      ],
+      "context": [
+        "A vectorized environment can return the next episode's initial observation on the step an episode ends. Depending on the autoreset mode, the collector must take the final observation from the returned observation, info[\"final_obs\"], info[\"terminal_observation\"], or its own copied observation. Time-limit truncation must bootstrap from the terminal observation; true termination must not bootstrap. Getting this wrong produces…",
+        "resetledger provides deterministic Gymnasium probe environments whose int64 observations uniquely encode (env_id, episode_id, timestep, tag), framework adapters for native Gymnasium SyncVectorEnv (all three autoreset modes) and Stable-Baselines3 DummyVecEnv / ReplayBuffer, a callback/record adapter for custom collectors, a deterministic arithmetic value function for reference TD targets, and a pytest plugin that reports the…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run resetledger demo             # audit a correct and a faulty collector",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/resetledger",
       "release": "https://github.com/openbenchwork/resetledger/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/resetledger/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/resetledger/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/resetledger/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "reshardscope",
+      "title": "Plan distributed checkpoint restores and estimate cost",
       "tagline": "Preflight planner and cost estimator for PyTorch distributed checkpoint restores",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "plan"
+      ],
+      "ecosystem": [
+        "PyTorch Distributed Checkpoint"
+      ],
+      "symptoms": [
+        "restore plan needs a different world size",
+        "checkpoint resharding cost is unclear",
+        "preflight distributed checkpoint restore"
+      ],
+      "context": [
+        "Metadata-only preflight for PyTorch distributed checkpoint restores: see what each destination rank will copy, discard, convert and materialise — and choose a cheaper layout before running the restore.",
+        "Given a source checkpoint manifest and a destination layout manifest, reshardscope independently computes DCP-style read intersections per rank, logical destination bytes, materialised source bytes, amplification, dtype conversions and key-policy violations. It matches PyTorch's real DefaultLoadPlanner read items exactly on the frozen 180-layout matrix, measures real FileSystemReader materialisation on 48 instrumented CPU…"
+      ],
+      "quickstart": "uv sync --locked\nuv run reshardscope plan --source examples/source.json --dest examples/destination.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/reshardscope",
       "release": "https://github.com/openbenchwork/reshardscope/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/reshardscope/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/reshardscope/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/reshardscope/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "serveclock",
+      "title": "Detect train/serve skew from feature-store schedules",
       "tagline": "Replay feature-store materialisation schedules against real Feast online snapshots to detect training-serving availability skew",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "Feast",
+        "DuckDB"
+      ],
+      "symptoms": [
+        "online features differ from training values",
+        "materialization schedule missed an interval",
+        "training-serving availability skew"
+      ],
+      "context": [
+        "Replay feature-store materialisation schedules to find when offline training data contains values production could never have served.",
+        "ServeClock is a standalone DuckDB analytical simulator plus a real Feast reference harness. It models explicit materialize(start, end) schedules over a local Parquet source and SQLite online store, compares replayed online snapshots with default and availability-cutoff historical retrieval, and emits row-level discrepancy reports and schedule comparisons."
+      ],
+      "quickstart": "uv sync\nuv run serveclock replay --spec history.json --output replay.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/serveclock",
       "release": "https://github.com/openbenchwork/serveclock/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/serveclock/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/serveclock/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/serveclock/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "slotguard",
+      "title": "Catch optimizer state bound to the wrong parameters",
       "tagline": "Metadata-only preflight detection and verified repair of PyTorch optimizer-state misassignment after model refactoring",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "optimizer state attached to wrong parameter after refactor",
+        "training resumes without error but behaves differently",
+        "load_state_dict accepted a mismatched layout"
+      ],
+      "context": [
+        "A model refactor can reorder identically shaped parameters, rebuild optimizer parameter groups, or reorganize modules. Model weights may load correctly while saved optimizer state (exp_avg, exp_avg_sq, momentum buffers, step counters) attaches to the wrong parameters. PyTorch's native Optimizer.load_state_dict() zips saved and current flattened parameter lists by position without checking parameter identity, so training can…",
+        "SlotGuard compares metadata-only manifests (names, aliases, shapes, dtypes, parameter-group membership, optimizer-state layout) before training resumes. It reports whether a layout is UNSAFE_RESUME, SAFE, or AMBIGUOUS, and emits a verified slot permutation or an explicit abstention. It never reads model weights in the inspect, compare, or plan CLI paths."
+      ],
+      "quickstart": "uv sync\nuv run slotguard inspect examples/swap/saved.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/slotguard",
       "release": "https://github.com/openbenchwork/slotguard/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/slotguard/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/slotguard/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/slotguard/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "squeezebatch",
+      "title": "Catch silent batch or axis removal in squeeze",
       "tagline": "Detect silent batch/semantic axis removal by PyTorch squeeze and provide explicit-axis safe squeeze",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "squeeze removed the batch dimension unexpectedly",
+        "tensor shape collapsed by one axis",
+        "downstream code broadcasts the wrong way"
+      ],
+      "context": [
+        "torch.squeeze(x) with no dim removes every size-1 dimension, including a batch dimension of 1, a singleton channel/sequence axis, spatial singleton axes, or several axes at once. A pipeline that calls squeeze() on a batch of one silently returns an unbatched tensor with no error or warning. squeezebatch executes real CPU PyTorch squeeze calls, compares expected removed axes/shapes with an independent oracle, detects…",
+        "Python 3.12 package pinned to torch==2.9.1+cpu from the PyTorch CPU index, CPU-only, deterministic, no runtime network, no model weights, no GPU."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run squeezebatch version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/squeezebatch",
       "release": "https://github.com/openbenchwork/squeezebatch/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/squeezebatch/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/squeezebatch/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/squeezebatch/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "stalemap",
+      "title": "Catch stale Hugging Face datasets map caches",
       "tagline": "Runtime guard and pytest plugin that catch stale Hugging Face datasets .map() cache reuse",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Datasets",
+        "pytest"
+      ],
+      "symptoms": [
+        "dataset map reused cached output after code change",
+        "preprocessing function changed but results did not",
+        "stale Arrow cache"
+      ],
+      "context": [
+        "Catch Hugging Face datasets training runs that silently reuse stale .map() cache results after preprocessing code changes.",
+        "datasets fingerprints a .map() callable with dill. A callable imported from your own module is serialised by reference (module + qualified name), so editing its body, a helper it calls, a class/method or a module constant does not change the fingerprint, and the previous Arrow cache is loaded without a warning (issues #3297, #9213). stalemap computes a second fingerprint over project-local code, callable state and the map…"
+      ],
+      "quickstart": "uv sync --extra dev\nimport stalemap\nguard = stalemap.install()   # patch Dataset.map before your first map call\nfrom datasets import load_from_disk\nimport preprocess            # your project-local preprocessing module\nds = load_from_disk(\"data/my_dataset\")\nprocessed = ds.map(preprocess.transform, batched=True)",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/stalemap",
       "release": "https://github.com/openbenchwork/stalemap/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/stalemap/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/stalemap/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/stalemap/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "warmset",
+      "title": "Find minimal torch.compile warmup shapes",
       "tagline": "Minimal, independently verified PyTorch torch.compile warmup shape sequences for a declared workload",
+      "problem": "training",
       "category": "training",
+      "capabilities": [
+        "plan",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "torch.compile recompiles during production traffic",
+        "need a small warmup shape set",
+        "compile cache misses on new input sizes"
+      ],
+      "context": [
+        "WarmSet takes a weightless functional PyTorch workload plus discovery inputs, finds the small set of ordered representative inputs that covers the workload's real TorchDynamo guard classes, minimizes the sequence by fresh replay, emits an executable Python warmup function, and verifies it on 30 held-out validation inputs in a fresh process. Validation counts every backend compilation and every invocation with fullgraph=True…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run warmset list",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/warmset",
       "release": "https://github.com/openbenchwork/warmset/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/warmset/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/warmset/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/warmset/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "augtwin",
+      "title": "Catch duplicate augmentation draws across workers",
       "tagline": "Detect duplicated DataLoader augmentation draws across workers/epochs/ranks and verify seeding fixes",
+      "problem": "training",
       "category": "loaders",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch",
+        "Albumentations"
+      ],
+      "symptoms": [
+        "DataLoader workers draw identical augmentations",
+        "same random crop repeats every epoch",
+        "different ranks see the same examples"
+      ],
+      "context": [
+        "Find DataLoader workers, epochs or ranks drawing the same \"random\" augmentations — and generate/verify the seeding fix.",
+        "augtwin fingerprints reachable RNG objects/states per rank/worker/epoch, probes real PyTorch DataLoader pipelines with fixed inputs, detects duplicate augmentation draws across workers/epochs/ranks, reports the effective distinct draw count and responsible RNG object, generates a deterministic seeding fix, and verifies duplicates disappear with sample order unchanged and same-seed reproducibility."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run pytest -q  # real DataLoader and RNG probes",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/augtwin",
       "release": "https://github.com/openbenchwork/augtwin/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/augtwin/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/augtwin/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/augtwin/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "collatecast",
+      "title": "Catch numeric precision loss in batch collation",
       "tagline": "Detect numeric precision loss in PyTorch default_collate and provide a value-preserving typed collator",
+      "problem": "training",
       "category": "loaders",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "large IDs lose precision in batches",
+        "default_collate turns floats into float32",
+        "mixed int and float batch corrupts values"
+      ],
+      "context": [
+        "torch.utils.data.default_collate chooses the output dtype of a Python scalar batch from the first element's type. If the first sample is a Python int and a later sample is a Python float, the collated tensor is torch.float32 rather than torch.float64:",
+        "Python float carries IEEE-754 binary64 precision and large Python ints exceed float32's 24-bit significand. A DataLoader can therefore silently change features or labels before the training step, with no error or warning, and the hazard depends on batch composition and sample order."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run collatecast scan batch.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/collatecast",
       "release": "https://github.com/openbenchwork/collatecast/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/collatecast/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/collatecast/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/collatecast/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "keymute",
+      "title": "Catch silent state-dict key loss",
       "tagline": "Audit silent PyTorch load_state_dict key loss; provenance-checked exact loader",
+      "problem": "training",
       "category": "loaders",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "load_state_dict ignored unexpected or missing keys",
+        "pretrained weights partially failed to load",
+        "model silently kept random parameters"
+      ],
+      "context": [
+        "keymute runs real CPU PyTorch load_state_dict semantics on tiny deterministic nn.Module models and state dicts, compares every target tensor against an independent key/value oracle, audits key/shape/dtype/rename compatibility, and offers checked_load_state_dict with explicit optional rename maps that either restores every expected tensor exactly or raises structured StateKeyError with zero target mutation before touching the…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run keymute audit package.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/keymute",
       "release": "https://github.com/openbenchwork/keymute/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/keymute/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/keymute/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/keymute/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "optorder",
+      "title": "Find optimizer state bound by position, not name",
       "tagline": "Audit and repair positional PyTorch optimizer-state misbinding with explicit parameter-name provenance",
+      "problem": "training",
       "category": "loaders",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "optimizer state attached to the wrong parameter",
+        "parameter order changed after refactor",
+        "resume loads state without an error"
+      ],
+      "context": [
+        "PyTorch optimizer state_dict() stores per-parameter state by positional indices, and Optimizer.load_state_dict() restores by position — not by model parameter name. Reordering, renaming, or reconstructing a model while shapes still match can silently attach Adam/AdamW/SGD step, exp-average, or momentum tensors to the wrong named parameters without raising an error.",
+        "OptOrder audits explicit [name per optimizer parameter] provenance against saved provenance and current model names, reports per-parameter expected vs actual identity, and aligns state dictionaries exactly by unique names. It rejects/abstains when provenance is missing/ambiguous or shapes conflict."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nfrom optorder import (\n    TinyLinearStack,\n    align_manifest,\n    audit_manifest,\n    build_manifest,\n    load_optimizer_state,\n    make_optimizer,\n    model_provenance,",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/optorder",
       "release": "https://github.com/openbenchwork/optorder/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/optorder/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/optorder/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/optorder/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "shard-tally",
+      "title": "Preflight distributed DataLoader shard loss",
       "tagline": "Preflight checker for silent distributed DataLoader shard and batch loss",
+      "problem": "training",
       "category": "loaders",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "distributed sampler drops samples",
+        "shards overlap or disagree in size",
+        "batch count changes between world sizes"
+      ],
+      "context": [
+        "Preflight checker for silent training-data loss in Hugging Face / PyTorch iterable pipelines.",
+        "Shard Tally reads Parquet footer row counts and predicts, before allocating GPUs, exactly which row offsets disappear under a distributed datasets.IterableDataset + torch.utils.data.DataLoader pipeline. It identifies unequal rank step counts and recommends safer shard orderings, worker counts, batch/window settings, or explicit drop-last changes."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run shard-tally inspect data/*.parquet",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/shard-tally",
       "release": "https://github.com/openbenchwork/shard-tally/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/shard-tally/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/shard-tally/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/shard-tally/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "tornsave",
+      "title": "Crash-test checkpoint saves and resumes",
       "tagline": "Crash-point testing for trainer checkpoint save/resume safety",
+      "problem": "training",
       "category": "loaders",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch",
+        "PyTorch Lightning",
+        "Hugging Face Transformers",
+        "Accelerate"
+      ],
+      "symptoms": [
+        "process killed during checkpoint save",
+        "resume loaded mixed or stale state",
+        "save is not atomic"
+      ],
+      "context": [
+        "Kill real CPU training jobs during checkpoint saves, then check what they actually resume from.",
+        "tornsave builds a tiny deterministic model whose weights, optimizer state and trainer state all encode the step number. It runs real pinned stack adapters (PyTorch Lightning, Hugging Face Transformers Trainer, Accelerate, and torch.distributed.checkpoint), discovers every file-changing syscall in a save window with strace, kills the process at each save system call, and classifies whether a restart resumes the newest complete…"
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run pytest -q  # includes real crash-point tests",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/tornsave",
       "release": "https://github.com/openbenchwork/tornsave/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/tornsave/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/tornsave/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/tornsave/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "workerbloat",
+      "title": "Diagnose per-worker DataLoader memory bloat",
       "tagline": "Diagnose and fix per-worker memory bloat in PyTorch DataLoader datasets",
+      "problem": "training",
       "category": "loaders",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "each DataLoader worker copies a large dataset",
+        "memory grows with worker count",
+        "dataset object duplicated across workers"
+      ],
+      "context": [
+        "Python lists and dicts held by a dataset can be copied into every DataLoader worker by reference-count copy-on-write (fork) or dataset pickling (forkserver/spawn), until Linux kills the job (PyTorch #13246). workerbloat:",
+        "1. measures real worker private/shared/PSS memory from /proc/<pid>/smaps_rollup at 2 and 4 workers and predicts 8-worker (or any target) memory with a calibrated model; 2. attributes the culprit field by swapping fields to shared representations one at a time and measuring the private-memory saving; 3. generates a shared-memory / structured-array fix and verifies both the private-growth reduction and byte-identical samples…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run workerbloat version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/workerbloat",
       "release": "https://github.com/openbenchwork/workerbloat/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/workerbloat/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/workerbloat/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/workerbloat/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "argmaxnan",
+      "title": "Find NaN-selecting argmax in NumPy and PyTorch",
       "tagline": "Detect and repair NaN-selecting NumPy/PyTorch argmax on CPU",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "NumPy",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "argmax returned the wrong index when NaNs exist",
+        "NaN wins silently on CPU",
+        "tie or missing value handling differs"
+      ],
+      "context": [
+        "Both pinned NumPy 2.5.5 and PyTorch 2.9.1+cpu argmax treat NaN as a winner: on [1.0, NaN, 2.0] they return index 1 (the NaN), not index 2 (the maximum non-NaN/finite value). A single NaN logit or metric row can therefore make a predicted class or selected row arbitrary with no warning. argmaxnan runs the real default APIs on deterministic CPU arrays, compares them against an independent double oracle, reports exact affected…",
+        "CPU-only, synthetic arrays, no model weights, GPUs, paid APIs, secrets, or runtime network."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run argmaxnan scan '[1.0, \"NaN\", 2.0]' --library numpy",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/argmaxnan",
       "release": "https://github.com/openbenchwork/argmaxnan/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/argmaxnan/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/argmaxnan/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/argmaxnan/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "boolcast",
+      "title": "Catch truthy string casting in astype(bool)",
       "tagline": "Detect NumPy/Pandas astype(bool) truthiness hazards and provide strict validated Boolean parsing",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "NumPy",
+        "pandas"
+      ],
+      "symptoms": [
+        "string \"False\" cast to True",
+        "astype(bool) treats any non-empty text as true",
+        "boolean column parsed incorrectly"
+      ],
+      "context": [
+        "NumPy/Pandas truthiness is not semantic parsing. NaN becomes True, non-empty strings such as \"False\", \"0\", and \"no\" become True, None/missing cells can become False or True depending on container/coercion, and non-finite or non-binary numbers silently collapse to a Boolean. boolcast audits the real pinned casts with exact cell paths/reasons and offers a strict converter that accepts only actual booleans, finite numeric 0/1…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run boolcast scan data.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/boolcast",
       "release": "https://github.com/openbenchwork/boolcast/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/boolcast/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/boolcast/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/boolcast/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "clipbounds",
+      "title": "Catch inverted or NaN clip bounds",
       "tagline": "Detect inverted/NaN clip bounds in NumPy/PyTorch and provide bounds-validated safe_clip",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "NumPy",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "clip bounds swapped silently",
+        "NaN bounds erase values",
+        "min larger than max was accepted"
+      ],
+      "context": [
+        "np.clip(x, min, max) and torch.clamp(x, min=..., max=...) do not require min <= max and do not reject NaN bounds. A swapped calibration or misconfigured percentile silently collapses an entire tensor to the upper bound (or all NaN) while shapes and training continue. clipbounds audits real NumPy/PyTorch clipping paths against an independent bounds/clipping oracle, detects invalid-bound collapse, and provides safe_clip for…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run clipbounds scan examples/valid.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/clipbounds",
       "release": "https://github.com/openbenchwork/clipbounds/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/clipbounds/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/clipbounds/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/clipbounds/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "ddofgap",
+      "title": "Expose ddof and correction differences between libraries",
       "tagline": "Detect default ddof/correction differences across NumPy, PyTorch and Pandas std/var and provide verified explicit-ddof wrappers",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "NumPy",
+        "pandas",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "std or var changes after moving between NumPy, pandas and PyTorch",
+        "default ddof differs across libraries",
+        "uncertainty looks smaller than it is"
+      ],
+      "context": [
+        "For the same numeric array, NumPy np.std/np.var default to population ddof=0, Pandas DataFrame.std/var default to sample ddof=1, and PyTorch torch.std/var default to correction=1 (ddof=1). Code ported between libraries or mixing them in metrics can silently change scales and uncertainty, especially for small batches. ddofgap executes all three real implementations on deterministic arrays, compares them with an independent…"
+      ],
+      "quickstart": "uv sync --extra dev\nimport numpy as np\nimport pandas as pd\nimport torch\nfrom ddofgap import AbstentionError, consistent_std, consistent_var, oracle_reduce\nx = np.array([[1.0, 2.0, 4.0], [3.0, 5.0, 8.0]], dtype=np.float64)\nconsistent_std(x, ddof=0, axis=0)          # oracle-exact ndarray, float64\nconsistent_var(x, ddof=1, axis=1)          # oracle-exact ndarray, float64\nconsistent_std(torch.tensor(x), ddof=1, axis=0)   # CPU tensor, same dtype",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/ddofgap",
       "release": "https://github.com/openbenchwork/ddofgap/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/ddofgap/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/ddofgap/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/ddofgap/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "dropany",
+      "title": "Catch pandas dropna deleting rows it should not",
       "tagline": "Detect pandas dropna defaults deleting rows over missing non-required columns and guard explicit required-column policy",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "pandas"
+      ],
+      "symptoms": [
+        "rows disappear after dropna",
+        "optional columns delete required records",
+        "missing values silently drop rows"
+      ],
+      "context": [
+        "DataFrame.dropna() defaults to how=\"any\" across every column. A pipeline that only requires key/label columns can silently lose many rows because an optional feature or payload column is missing; conversely how=\"all\" can keep rows with no required key. dropany executes real pandas dropna paths on deterministic CPU tables, compares against an independent pure-Python row-mask oracle, attributes excess deletions to columns, and…",
+        "CPU-only, synthetic tables, no model weights, GPUs, paid APIs, secrets, or runtime network. Pinned Python 3.12, pandas==3.1.2, numpy==2.5.5."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run dropany scan '{\"columns\":[\"key\",\"label\",\"feature\"],\"rows\":[[\"a\",1,null],[\"b\",2,3.0]]}' \\\n  --required key,label --policy any",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/dropany",
       "release": "https://github.com/openbenchwork/dropany/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/dropany/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/dropany/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/dropany/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "groupdrop",
+      "title": "Catch pandas groupby dropping NaN keys",
       "tagline": "Audit pandas groupby default dropna silent row loss and provide a policy-explicit grouped aggregation guard",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "pandas"
+      ],
+      "symptoms": [
+        "rows disappear after groupby",
+        "NaN keys missing from aggregates",
+        "grouped sums lose records silently"
+      ],
+      "context": [
+        "DataFrame.groupby(...) defaults to dropna=True, so rows and entire groups whose key is NaN, None, or NaT disappear from sums, counts, means, sizes, and evaluation slices without warning. groupdrop executes real pinned pandas groupby/agg operations, compares them with an independent grouped-row oracle, reports exact dropped keys/rows/groups and aggregate differences, and provides checked_groupby, which requires an explicit…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run groupdrop scan table.json --keys user --agg sum",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/groupdrop",
       "release": "https://github.com/openbenchwork/groupdrop/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/groupdrop/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/groupdrop/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/groupdrop/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "idfloat",
+      "title": "Catch large IDs corrupted by pandas floats",
       "tagline": "Detect pandas float64 coercion and large-ID corruption with a lossless loader",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "pandas"
+      ],
+      "symptoms": [
+        "large integer IDs changed when loaded into pandas",
+        "IDs lose precision in a float column",
+        "database keys no longer match after read_csv"
+      ],
+      "context": [
+        "Detect integer columns silently coerced to float64 by pandas CSV/JSON schema inference, report corrupted large IDs, and provide a lossless schema-preserving loader.",
+        "Pandas infers float64 for an integer column that contains a missing cell. Large identifiers above 2^53 then round to nearby representable floats and can collide—even though the input contained exact integers. A join or train/validation split keyed by such an ID can silently merge or misassign records. idfloat loads the same CSV/JSON tables with real pinned pandas and an independent exact-token oracle, reports every coerced…"
+      ],
+      "quickstart": "uv sync --locked\nuv run idfloat scan table.csv",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/idfloat",
       "release": "https://github.com/openbenchwork/idfloat/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/idfloat/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/idfloat/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/idfloat/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "indexleak",
+      "title": "Catch pandas index loss on CSV round-trips",
       "tagline": "Detect pandas CSV index loss and emit policy-explicit lossless CSV",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "pandas"
+      ],
+      "symptoms": [
+        "DataFrame index vanished after to_csv and read_csv",
+        "row labels changed after saving",
+        "CSV round-trip lost index semantics"
+      ],
+      "context": [
+        "Pandas DataFrame.to_csv() writes the index by default. With an unnamed index this injects a leading empty header that default read_csv() exposes as Unnamed: 0; with a named index default read_csv() turns it into a data column and resets the index to RangeIndex; index=False drops a meaningful index. indexleak audits real pandas write/read pairs with an independent frame + CSV-token oracle and provides an explicit-policy…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run indexleak scan /tmp/frame.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/indexleak",
       "release": "https://github.com/openbenchwork/indexleak/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/indexleak/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/indexleak/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/indexleak/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "jsonfinite",
+      "title": "Reject NaN and Infinity in JSON payloads",
       "tagline": "Detect non-RFC8259 NaN/Infinity in Python/NumPy JSON payloads and emit strict finite JSON",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Python json",
+        "NumPy"
+      ],
+      "symptoms": [
+        "JSON contains non-standard NaN or Infinity",
+        "Python json emits values other parsers reject",
+        "strict finite JSON needed"
+      ],
+      "context": [
+        "Python's default json.dumps emits bare NaN, Infinity and -Infinity, which Python's default json.loads accepts but strict RFC 8259 consumers reject. jsonfinite audits Python/NumPy payloads, reports the exact paths of non-finite values, and produces strict JSON that preserves every finite number and the nested structure/order exactly."
+      ],
+      "quickstart": "uv sync --extra dev\nfrom jsonfinite import audit_payload, parse_strict, strict_dumps\npayload = {\"loss\": float(\"nan\"), \"metrics\": [1.5, float(\"inf\")]}\naudit = audit_payload(payload)\nassert audit.status == \"nonfinite\"\nassert audit.nonfinite_paths == [\"/loss\", \"/metrics/1\"]\ntext = strict_dumps(payload)              # sentinel mode (default)\nassert parse_strict(text) == {\n    \"loss\": {\"$nonfinite\": \"NaN\"},",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/jsonfinite",
       "release": "https://github.com/openbenchwork/jsonfinite/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/jsonfinite/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/jsonfinite/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/jsonfinite/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "naguard",
+      "title": "Catch CSV values silently turned into missing data",
       "tagline": "Audit pandas CSV/TSV default NA-token coercion and read lossless token-explicit tables",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "pandas"
+      ],
+      "symptoms": [
+        "NA, null or empty strings parsed as missing values",
+        "legitimate code strings disappear during CSV read",
+        "control pandas missing-value tokens"
+      ],
+      "context": [
+        "pandas read_csv / read_table default options treat many ordinary strings (NA, NaN, null, None, N/A, -nan, case variants and more) as missing values, including in string/category columns and even when quoted. naguard parses the same input with an independent raw-token oracle, executes the real pinned pandas readers (default and explicit safe options), reports every literal non-empty token coerced to NaN at cell level, counts…"
+      ],
+      "quickstart": "uv sync --frozen\nuv run naguard scan data.csv",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/naguard",
       "release": "https://github.com/openbenchwork/naguard/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/naguard/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/naguard/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/naguard/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "nanreduce",
+      "title": "Catch all-NaN reductions returning NaN",
       "tagline": "Detect silent all-NaN NumPy reductions and provide all-NaN-aware safe reductions",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "NumPy"
+      ],
+      "symptoms": [
+        "mean or sum of all-NaN slice returned NaN without warning",
+        "reduction silently lost a column",
+        "all-missing groups disappear or poison results"
+      ],
+      "context": [
+        "NumPy reductions over an all-NaN slice return NaN without flagging that no values contributed. nanreduce detects these silent all-NaN reductions and supplies explicit all-NaN-aware wrappers."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run nanreduce scan fixtures/example.json --format json   # exit 1 if silent findings, 0 if none",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/nanreduce",
       "release": "https://github.com/openbenchwork/nanreduce/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/nanreduce/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/nanreduce/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/nanreduce/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "pivotmean",
+      "title": "Catch duplicate keys averaged by pivot_table",
       "tagline": "Detect silent duplicate-key averaging in pandas pivot_table and provide an explicit-policy pivot guard",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "pandas"
+      ],
+      "symptoms": [
+        "pivot_table quietly averaged duplicate rows",
+        "same key appears more than once",
+        "aggregation silently changed data meaning"
+      ],
+      "context": [
+        "pandas.pivot_table(..., aggfunc='mean') is the default. When (index, column) key pairs are not unique, it silently averages multiple rows into one cell, dropping individual observations and blending unintended duplicates with no error or warning:",
+        "pivotmean executes real pandas pivot operations, independently groups source rows to compute expected counts/means/values and report exact duplicate group keys/sizes/values, detects implicit default-mean averaging, and provides checked_pivot_table requiring an explicit aggfunc policy or a require_unique=True duplicate-forbidding declaration. The guard raises a structured DuplicateKeyError on ambiguous duplicate groups…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run pivotmean scan table.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/pivotmean",
       "release": "https://github.com/openbenchwork/pivotmean/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/pivotmean/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/pivotmean/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/pivotmean/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "roundbank",
+      "title": "Compare rounding modes across Python, NumPy and PyTorch",
       "tagline": "Detect halfway-tie rounding differences across Python, NumPy, and PyTorch with explicit rounding-mode wrappers",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Python",
+        "NumPy",
+        "PyTorch"
+      ],
+      "symptoms": [
+        "halfway values round differently across libraries",
+        "bank rounding caused off-by-one totals",
+        "need explicit rounding mode"
+      ],
+      "context": [
+        "Python round, NumPy np.round, and PyTorch torch.round default to round-half-to-even (banker's rounding). ML preprocessing, quantization, binning, label rounding, and metric formatting often assume half-up or half-away-from-zero; exact ties such as 2.5, 0.5, and -2.5 silently round to the nearest even value instead of away/up, shifting bin indices or quantized labels. RoundBank exposes explicit modes (half_even, half_up…",
+        "CPU-only, deterministic, tiny synthetic arrays: no model weights, GPU, paid APIs, or network at runtime."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nimport numpy as np\nimport torch\nfrom roundbank import RoundingRefused, explicit_round, oracle_round_scalar, scan_rounding_case\noracle_round_scalar(2.5, \"half_even\")   # 2\noracle_round_scalar(2.5, \"half_up\")     # 3 (ties toward +infinity)\noracle_round_scalar(-2.5, \"half_away\")  # -3 (ties away from zero)\na = np.array([[2.5, -2.5], [0.25, 0.75]], dtype=np.float32)\nexplicit_round(a, \"half_away\")           # dtype/shape preserved, [[3, -3], [0, 1]]",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/roundbank",
       "release": "https://github.com/openbenchwork/roundbank/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/roundbank/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/roundbank/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/roundbank/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "rowbloom",
+      "title": "Catch many-to-many pandas merge explosion",
       "tagline": "Cardinality-checked pandas merge/join guard and accidental many-to-many row-explosion detector",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "pandas"
+      ],
+      "symptoms": [
+        "merge duplicated rows unexpectedly",
+        "row count exploded after join",
+        "duplicate join keys caused silent fan-out"
+      ],
+      "context": [
+        "rowbloom targets silent row multiplication when feature tables join with duplicate keys on both sides. It predicts amplification from key multiplicities, reports offending keys/counts, and provides checked_merge / checked_join guards that validate a declared relationship before materializing rows."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run python -m rowbloom.benchmark --out reports/evidence.json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/rowbloom",
       "release": "https://github.com/openbenchwork/rowbloom/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/rowbloom/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/rowbloom/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/rowbloom/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "strtrunc",
+      "title": "Catch fixed-width NumPy string truncation",
       "tagline": "Detect NumPy fixed-width string truncation and verify lossless string-array conversion",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "NumPy"
+      ],
+      "symptoms": [
+        "strings cut off at fixed width",
+        "NumPy array silently truncated identifiers",
+        "Unicode text lost characters in storage"
+      ],
+      "context": [
+        "NumPy fixed-width string arrays silently trim text to their dtype width. strtrunc detects truncation on assignment and verifies lossless conversion to variable-width strings."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run strtrunc version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/strtrunc",
       "release": "https://github.com/openbenchwork/strtrunc/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/strtrunc/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/strtrunc/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/strtrunc/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "tierank",
+      "title": "Find unstable ranking ties in top-k",
       "tagline": "Detect NumPy ranking tie instability and return deterministic lexicographic top-k/order with tie reports",
+      "problem": "data",
       "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "NumPy"
+      ],
+      "symptoms": [
+        "top-k ranking changes between runs",
+        "ties sorted arbitrarily",
+        "need deterministic order with a tie report"
+      ],
+      "context": [
+        "Ranking and evaluation code frequently calls numpy.argsort (default quicksort, unstable) or numpy.argpartition on scores with ties. Equal scores can come back in algorithm-dependent order, and a top-k cut through a tied score group can select different candidate identities depending on the sorting or partitioning path. tierank audits real NumPy paths against an independent descending-score / original-index oracle, classifies…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run tierank scan examples/tied_scores.json --k 3",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/tierank",
       "release": "https://github.com/openbenchwork/tierank/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/tierank/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/tierank/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/tierank/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "alphadrop",
+      "title": "Catch Pillow RGB conversion dropping alpha",
       "tagline": "Detect Pillow RGB conversions that drop alpha and provide verified decode/composite",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Pillow"
+      ],
+      "symptoms": [
+        "transparent PNG became black or white",
+        "alpha channel lost during convert(\"RGB\")",
+        "compositing background ignored"
+      ],
+      "context": [
+        "Detect Pillow convert(\"RGB\") alpha loss on RGBA/LA/PA images and provide verified alpha-preserving decode and explicit background compositing.",
+        "PIL.Image.convert(\"RGB\") on RGBA/LA/PA images drops the alpha channel: transparent and semitransparent pixels become opaque colors (often hidden RGB under zero alpha). alphadrop inspects raw alpha bands, measures default RGB conversion changes against an explicit background composite, preserves original mode/channels/raw values/shapes losslessly, and abstains on unsupported/animated/multipage/ambiguous inputs."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run alphadrop inspect image.png",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/alphadrop",
       "release": "https://github.com/openbenchwork/alphadrop/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/alphadrop/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/alphadrop/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/alphadrop/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "cropdebt",
+      "title": "Audit unlabelled object fragments left by crops",
       "tagline": "Audit object-detection augmentation pipelines for visible unlabelled object fragments and tune crop filtering thresholds offline",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "COCO",
+        "Albumentations",
+        "torchvision"
+      ],
+      "symptoms": [
+        "object detection sees unlabelled fragments after augmentation",
+        "crop removed label but left visible object",
+        "tune crop filtering thresholds"
+      ],
+      "context": [
+        "CropDebt tracks an independent geometric record of every original COCO instance polygon through each crop, measures how much of the original mask remains visible after the augmentation backend discards its label, aggregates the debt by class and COCO size bucket, and searches filtering thresholds on a tuning split before evaluating on a held-out split with identical crop seeds. It uses annotation polygons and blank canvases…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run cropdebt summary",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/cropdebt",
       "release": "https://github.com/openbenchwork/cropdebt/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/cropdebt/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/cropdebt/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/cropdebt/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "frameledger",
+      "title": "Migrate boxes when EXIF orientation changes",
       "tagline": "Migrate CV annotations across image-decoder EXIF orientation changes without silent box drift",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "Pillow",
+        "Ultralytics"
+      ],
+      "symptoms": [
+        "bounding boxes shifted after decoder upgrade",
+        "EXIF auto-orient moved coordinates",
+        "annotations no longer align with pixels"
+      ],
+      "context": [
+        "Migrate existing computer-vision annotations across image-decoder EXIF orientation changes without silently moving bounding boxes away from their objects.",
+        "Camera images may encode display rotation/reflection in EXIF metadata. Decoder upgrades (for example Ultralytics 8.4.214 adding EXIF upright handling for WebP and IMREAD_UNCHANGED) can change the coordinate frame of decoded pixels while old annotations, cached .npy arrays, and old datasets remain in the previous frame. Incorrect boxes can stay inside image bounds and pass ordinary validation. frameledger inspects image EXIF…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run frameledger version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/frameledger",
       "release": "https://github.com/openbenchwork/frameledger/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/frameledger/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/frameledger/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/frameledger/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "gainalign",
+      "title": "Check Ultra HDR gain maps survive image edits",
       "tagline": "Measure whether Ultra HDR gain maps stay aligned with the base image after crop, rotate, flip, resize, auto-orient and thumbnail edits",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "Pillow",
+        "Ultra HDR"
+      ],
+      "symptoms": [
+        "HDR gain map misaligned after crop or resize",
+        "highlights look wrong after editing",
+        "verify gain map alignment after transforms"
+      ],
+      "context": [
+        "Is the Ultra HDR gain map still aligned with the base image after an edit?"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run gainalign scan bundles/libvips-8.18.7-rotate90/fixture.jpg",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/gainalign",
       "release": "https://github.com/openbenchwork/gainalign/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/gainalign/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/gainalign/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/gainalign/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "imagebindcheck",
+      "title": "Catch image-prompt mixups in multimodal pipelines",
       "tagline": "Catch silent image-prompt association corruption in multimodal pipelines using unique synthetic markers and integer provenance",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "Qwen2-VL",
+        "Qwen3-VL",
+        "Hugging Face Transformers"
+      ],
+      "symptoms": [
+        "image paired with wrong prompt or generated sequence",
+        "batch reordering mixed multimodal inputs",
+        "tensors have valid shapes but wrong pairing"
+      ],
+      "context": [
+        "Catch multimodal pipelines that silently associate an image with the wrong prompt, document or generated sequence even when every tensor shape is valid.",
+        "imagebindcheck tags each logical image with a unique synthetic marker, carries integer provenance markers through flattening, batching, padding, feature grouping, expansion and reordering, and reports the first faulty stage when associations diverge. It includes a bindcheck CLI, an assertion library, Qwen2-VL/Qwen3-VL-style grouping and Transformers generation-helper adapters, a custom collator audit protocol, HTML…"
+      ],
+      "quickstart": "uv sync --extra dev\nfrom imagebindcheck import assert_identity, audit_case, run_pipeline, CaseSpec, RowSpec, ImageSpec\nfrom imagebindcheck.adapters import QwenVLGroupingAdapter, TransformersGenerationAdapter\n# Expected vs observed marker groups\nassert_identity(expected=[[101, 202], [101, 202]], observed=[[101, 202], [101, 202]])\n# A correct batch [A, B] expanded by 2 produces complete groups ABAB\nfrom imagebindcheck.models import CaseSpec, RowSpec, ImageSpec\nspec = CaseSpec(\n    case_id=\"demo\",",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/imagebindcheck",
       "release": "https://github.com/openbenchwork/imagebindcheck/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/imagebindcheck/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/imagebindcheck/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/imagebindcheck/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "maskroute",
+      "title": "Trace segmentation classes through preprocessing and loss",
       "tagline": "Trace segmentation classes through preprocessing, loss and evaluation; detect silent remapping/deletion and verify mapping repairs",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyTorch"
+      ],
+      "symptoms": [
+        "segmentation class disappeared before loss",
+        "mask remapping deleted a category",
+        "ignore index mismatch changed evaluation"
+      ],
+      "context": [
+        "MaskRoute is a small, CPU-only Python library and CLI. It never guesses what a raw pixel value means: every trace and repair requires an explicit class declaration. Synthetic 64×64 / 128×128 masks and tiny tensors are enough to verify a real pipeline; no model weights or pretrained processor downloads are used."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run maskroute diagnostic-png \\\n  --declaration examples/cityscapes_train_ids_declaration.json \\\n  --out /tmp/diag.png --mode P",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/maskroute",
       "release": "https://github.com/openbenchwork/maskroute/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/maskroute/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/maskroute/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/maskroute/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "pixdepth",
+      "title": "Catch bit-depth loss in Pillow conversions",
       "tagline": "Audit Pillow high-bit-depth image conversion loss; lossless decode + explicit normalization",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Pillow"
+      ],
+      "symptoms": [
+        "16-bit image lost precision in conversion",
+        "pixel values clipped when normalized",
+        "high-bit-depth PNG corrupted after Pillow round-trip"
+      ],
+      "context": [
+        "pixdepth audits PNG/TIFF images across I;16, I, F, L, and RGB modes with pinned Pillow + NumPy (CPU-only). It measures pixel-level clipping, fractional zeroing, and distinct-level collapse from Image.convert(\"RGB\") against an independent raw-array oracle, decodes supported images losslessly without rescaling, normalizes to float32 with explicit range metadata and round-trip verification, and abstains on unsupported…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run pixdepth inspect image.png",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/pixdepth",
       "release": "https://github.com/openbenchwork/pixdepth/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/pixdepth/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/pixdepth/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/pixdepth/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "unknownrows",
+      "title": "Repair collapsed unknown rows in one-hot pipelines",
       "tagline": "Audit collapsed all-zero unknown-category one-hot rows in fitted sklearn pipelines and repair them with explicit sparse unknown buckets",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "scikit-learn"
+      ],
+      "symptoms": [
+        "unknown categories became all-zero rows",
+        "one-hot encoder collapsed unknowns",
+        "sparse unknown bucket needed"
+      ],
+      "context": [
+        "Detect inference rows collapsed to all-zero one-hot blocks by scikit-learn handle_unknown=\"ignore\", and repair them with an explicit sparse unknown bucket without changing known encodings."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run unknownrows version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/unknownrows",
       "release": "https://github.com/openbenchwork/unknownrows/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/unknownrows/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/unknownrows/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/unknownrows/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "zeroerase",
+      "title": "Preserve numerical zeros through sparse preprocessing",
       "tagline": "Detect numerical zeros lost by sparse preprocessing and repair them without densifying",
+      "problem": "vision",
       "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "scikit-learn",
+        "SciPy",
+        "XGBoost"
+      ],
+      "symptoms": [
+        "legitimate zeros became missing values",
+        "ColumnTransformer sparse matrix lost zeros",
+        "XGBoost treated zeros as absent"
+      ],
+      "context": [
+        "Find the exact rows and features where ML preprocessing turns legitimate numerical zeros into missing values — then repair them with a sparse, metric-neutral transformer that keeps every zero explicit.",
+        "XGBoost interprets absent sparse entries as missing. When scikit-learn's ColumnTransformer converts dense numeric columns with legitimate zeros plus sparse one-hot categorical columns into CSR, those zeros disappear. zeroerase traces every original numeric cell through a fitted preprocessing pipeline to a real xgboost.DMatrix, detects zeros lost as missing, and provides ExplicitZeroStacker: a sparse-preserving repair…"
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run zeroerase version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/zeroerase",
       "release": "https://github.com/openbenchwork/zeroerase/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/zeroerase/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/zeroerase/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/zeroerase/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "anchorshelf",
+      "title": "Check EPUB annotations survive book revisions",
       "tagline": "Cross-edition EPUB CFI annotation survival benchmark: real EPUB.js + foliate-js in headless Chromium, controlled revisions, independent ground truth, minimized repros",
+      "problem": "vision",
       "category": "formats",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "EPUB.js",
+        "foliate-js",
+        "EPUB"
+      ],
+      "symptoms": [
+        "highlight moved to the wrong passage after book update",
+        "saved EPUB CFI resolved to unrelated text",
+        "annotations lost after republishing"
+      ],
+      "context": [
+        "Measure whether saved EPUB highlights (CFIs) still point to the intended passage after a book is revised or rebuilt.",
+        "Publishers correct typos, add forewords, merge paragraphs and regenerate EPUBs. Readers keep annotations as EPUB Canonical Fragment Identifiers (CFIs). An old CFI can fail to resolve — or, worse, resolve successfully to *unrelated text*. AnchorShelf builds controlled original/revised EPUB pairs with known passage identity, runs the real CFI implementations of EPUB.js and foliate-js in headless Chromium, and classifies every…"
+      ],
+      "quickstart": "npm ci\nnpm run experiment  # regenerate the EPUB.js / foliate-js matrix",
       "language": "HTML",
       "repo": "https://github.com/openbenchwork/anchorshelf",
       "release": "https://github.com/openbenchwork/anchorshelf/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/anchorshelf/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/anchorshelf/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/anchorshelf/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "cellcarry",
+      "title": "Keep table values under the right header after conversion",
       "tagline": "Check that table values stay under the right header through merged-cell HTML/DOCX/XLSX to Markdown conversion, and repair tables",
+      "problem": "vision",
       "category": "formats",
+      "capabilities": [
+        "verify",
+        "repair"
+      ],
+      "ecosystem": [
+        "HTML",
+        "DOCX",
+        "XLSX",
+        "Markdown"
+      ],
+      "symptoms": [
+        "markdown table shifted values into wrong columns",
+        "merged cells broke conversion",
+        "rowspan or colspan changed cell meaning"
+      ],
+      "context": [
+        "Markdown tables cannot express rowspan or colspan. Converters that ignore spans can emit a row one cell short, silently moving values under the wrong header. cellcarry parses the source table into an expanded grid, reads the converter's Markdown (or embedded HTML fallback table), reports each value with its expected and actual header, and can emit a well-formed repair."
+      ],
+      "quickstart": "uv sync --locked --dev\nuv run cellcarry --version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/cellcarry",
       "release": "https://github.com/openbenchwork/cellcarry/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/cellcarry/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/cellcarry/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/cellcarry/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "glyphseam",
+      "title": "Find broken text across webfont unicode subsets",
       "tagline": "Find text that shapes or renders incorrectly when a webfont is split across CSS unicode-range subsets",
+      "problem": "vision",
       "category": "formats",
+      "capabilities": [
+        "audit",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "CSS",
+        "Webfonts"
+      ],
+      "symptoms": [
+        "kerning or marks break after font subsetting",
+        "unicode-range split caused wrong glyph shaping",
+        "text renders incorrectly only for some characters"
+      ],
+      "context": [
+        "Webfont optimization commonly splits one font into several subset files served through @font-face rules with unicode-range. Every character can remain available while the *relationships* between characters disappear: kerning pairs, mark attachment and ligatures only exist inside one font file. GlyphSeam parses the CSS and subset cmap tables, derives candidate sequences from the original font's GPOS/GSUB tables and CSS…",
+        "Everything ran locally on CPU with pinned open-source dependencies and pinned open-licensed static fonts. No paid APIs, GPUs, remote font fetching, or services/ports are used."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run glyphseam fonts fetch           # download + SHA-256 verify pinned fonts into .runtime/fonts",
       "language": "HTML",
       "repo": "https://github.com/openbenchwork/glyphseam",
       "release": "https://github.com/openbenchwork/glyphseam/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/glyphseam/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/glyphseam/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/glyphseam/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "inkprobe",
+      "title": "Verify PDF form fields survive fill and render",
       "tagline": "Field-level PDF AcroForm visibility verification across real fill, flatten and render pipelines",
+      "problem": "vision",
       "category": "formats",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "PDF AcroForm"
+      ],
+      "symptoms": [
+        "filled PDF field disappeared after flattening",
+        "form value invisible in render",
+        "PDF fill pipeline changed visibility"
+      ],
+      "context": [
+        "Verify that every filled PDF AcroForm field actually produces visible ink through real fill, flatten and render pipelines.",
+        "A PDF's underlying AcroForm value can be correct even when the associated text or checkbox is invisible in a viewer or absent from flattened output. inkprobe generates deterministic synthetic AcroForm PDFs, fills each form with paired baseline/changed values through two real pipelines (pypdf and PyMuPDF), rasterizes outputs with two independent renderers (PyMuPDF and PDFium via pypdfium2), and classifies per-widget visibility…"
+      ],
+      "quickstart": "uv sync --locked\nuv run inkprobe list [--json]",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/inkprobe",
       "release": "https://github.com/openbenchwork/inkprobe/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/inkprobe/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/inkprobe/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/inkprobe/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "manyartists",
+      "title": "Check music taggers keep the second artist",
       "tagline": "Deterministic multi-value music tag compatibility matrix and check CLI",
+      "problem": "vision",
       "category": "formats",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "MP3",
+        "FLAC",
+        "M4A",
+        "Opus",
+        "APE"
+      ],
+      "symptoms": [
+        "multi-value artist tag lost on rewrite",
+        "second artist disappeared in music metadata",
+        "tag tools disagree across formats"
+      ],
+      "context": [
+        "Multi-value tags such as artist, album_artist and genre often survive one format and vanish in another. manyartists writes deterministic tagged audio with real tag tools, reads it back with real readers and publishes the compatibility matrix."
+      ],
+      "quickstart": "uv run manyartists check --profile mutagen-mp3-v24 --format mp3 --reader ffprobe",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/manyartists",
       "release": "https://github.com/openbenchwork/manyartists/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/manyartists/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/manyartists/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/manyartists/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "aliasgate",
+      "title": "Test spoofed identity headers through proxies",
       "tagline": "Local proxy-to-backend harness for spoofed identity header aliases",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "Traefik",
+        "nginx",
+        "Caddy",
+        "HAProxy"
+      ],
+      "symptoms": [
+        "proxy passed an alternate identity header spelling",
+        "underscore header bypassed auth stripping",
+        "spoofed user header reached backend"
+      ],
+      "context": [
+        "aliasgate runs real proxies and real backends on loopback only, sends harmless canary values, and records two verdicts per case:",
+        "1. spoof blocked: a client-supplied alias of a protected header does not reach the backend under the trusted identity/group field; 2. legitimate underscore passes: a benign underscore header (X_Legit_Trace) still reaches the backend (this catches overcorrection such as silently dropping every underscore header)."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run aliasgate probe --url http://127.0.0.1:8080/ \\\n  --spoof-header Remote_Groups --spoof-canary spoof-canary \\\n  --legit-header X_Legit_Trace --legit-canary legit-canary",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/aliasgate",
       "release": "https://github.com/openbenchwork/aliasgate/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/aliasgate/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/aliasgate/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/aliasgate/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "bagcut",
+      "title": "Check ROS 2 bag clips retain TF history",
       "tagline": "Check whether isolated ROS 2 bag clips retain enough TF history and compute minimal supplemental static/dynamic history (real rosbag2/tf2)",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "ROS 2",
+        "rosbag2",
+        "tf2"
+      ],
+      "symptoms": [
+        "extracted rosbag cannot resolve transforms",
+        "clip lacks needed TF history",
+        "compute minimal supplemental static or dynamic history"
+      ],
+      "context": [
+        "Does an independently opened ROS 2 recording fragment contain enough TF history to process its sensor messages correctly? bagcut answers this per sensor message with real ROS 2 tooling: it compares timestamp-specific tf2 lookups in the full recording against lookups made with only the messages inside an isolated clip, classifies every difference, computes the smallest supplemental /tf_static and dynamic /tf history needed…"
+      ],
+      "quickstart": "uv sync\nuv run bagcut doctor                      # verifies pinned digest + ROS package versions",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/bagcut",
       "release": "https://github.com/openbenchwork/bagcut/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/bagcut/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/bagcut/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/bagcut/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "dmarc-walk-vectors",
+      "title": "Test DMARC DNS tree-walk implementations",
       "tagline": "RFC 9989 (DMARCbis) DNS tree-walk conformance vectors, reference oracle, local DNS responder and cross-implementation divergence matrix",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "DMARCbis",
+        "DNS"
+      ],
+      "symptoms": [
+        "DMARC tree walk returns different domain",
+        "DNS library disagrees on policy discovery",
+        "DMARCbis conformance vectors needed"
+      ],
+      "context": [
+        "DMARC policy discovery walks a domain tree, and implementations can disagree on which domain supplies the policy. dmarc-walk-vectors provides RFC 9989 conformance vectors and a local DNS responder to compare them."
+      ],
+      "quickstart": "uv sync --frozen\nuv run dmarc-walk-vectors validate",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/dmarc-walk-vectors",
       "release": "https://github.com/openbenchwork/dmarc-walk-vectors/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/dmarc-walk-vectors/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/dmarc-walk-vectors/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/dmarc-walk-vectors/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "gridabsent",
+      "title": "Measure coordinate errors when PROJ grids are missing",
       "tagline": "Measure coordinate displacement when individual PROJ transformation grids are missing from isolated PROJ_DATA deployments",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "audit"
+      ],
+      "ecosystem": [
+        "PROJ"
+      ],
+      "symptoms": [
+        "coordinates shifted in a minimal container",
+        "PROJ_DATA missing transformation grids",
+        "geospatial outputs differ between deployments"
+      ],
+      "context": [
+        "Measure how far geographic coordinates move when a deployment is missing individual PROJ transformation grids.",
+        "gridabsent copies pyproj's bundled PROJ data directory, installs pinned official PROJ grids, removes one grid at a time, samples deterministic points inside regional bounding boxes, and records the selected PROJ operations, warnings, exceptions and horizontal displacement in metres. It produces a deployment-oriented dependency manifest, JSON/CSV reports, GeoJSON and a self-contained offline HTML displacement map, with…"
+      ],
+      "quickstart": "uv sync --frozen\nuv run gridabsent download",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/gridabsent",
       "release": "https://github.com/openbenchwork/gridabsent/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/gridabsent/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/gridabsent/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/gridabsent/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "keywake",
+      "title": "Catch Kafka key changes across producer migrations",
       "tagline": "Offline Kafka producer-migration checker: serialized key bytes, partition routing and compacted tombstone outcomes across pinned real client partitioners",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "Kafka"
+      ],
+      "symptoms": [
+        "messages landed in a different partition after migration",
+        "tombstone behaviour changed with new producer",
+        "serialized key bytes differ"
+      ],
+      "context": [
+        "Migrating a Kafka producer between Java, Node.js (KafkaJS), librdkafka-based clients or kafka-python can change three things independently:",
+        "1. Serialized key bytes — a serializer, schema ID, integer width or endianness change produces different bytes for the same business key. 2. Partition routing — the same bytes land in a different partition after a partitioner or partition-count change. 3. Tombstone supersession — a delete written after the migration no longer matches the old record, so the old value survives log compaction (a *stranded* record), or a later…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run keywake check fixtures/migrations/avro-schema-id-bump.json --format markdown",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/keywake",
       "release": "https://github.com/openbenchwork/keywake/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/keywake/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/keywake/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/keywake/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "linkrestore",
+      "title": "Check backup restores keep hard links and contents",
       "tagline": "Test whether restoring backups onto populated directories preserves file contents and hard-link relationships",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "audit",
+        "verify"
+      ],
+      "ecosystem": [
+        "Linux",
+        "Backups"
+      ],
+      "symptoms": [
+        "restoring backup over existing directory changed file contents",
+        "hard-link relationships not preserved",
+        "timestamps or lengths wrong after restore"
+      ],
+      "context": [
+        "Does restoring a backup onto a populated directory preserve file contents and hard-link relationships?",
+        "A backup restored into an empty directory can succeed while the same backup restored over an existing filesystem produces wrong bytes, wrong lengths, wrong timestamps or the wrong inode-sharing structure. LinkRestore generates 100 deterministic combinations of source and pre-existing destination hard-link relationships, runs real tools locally in disposable directories, and verifies both restoration results."
+      ],
+      "quickstart": "uv sync --frozen\nuv run linkrestore run --fixtures partial_change-08 \\\n  --adapters restic-0.19.1-if-changed,restic-0.20.0-if-changed \\\n  --out-dir .runtime/one",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/linkrestore",
       "release": "https://github.com/openbenchwork/linkrestore/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/linkrestore/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/linkrestore/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/linkrestore/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "nextgit-fixtures",
+      "title": "Test Git libraries against Git 3.0 repositories",
       "tagline": "Deterministic SHA-256/reftable Git 3.0 fixture matrix with a real-Git oracle, five library adapters, and an automated gate",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "Git",
+        "Dulwich",
+        "pygit2",
+        "go-git",
+        "JGit"
+      ],
+      "symptoms": [
+        "library cannot read SHA-256 Git repos",
+        "reftable backend unsupported",
+        "Git library write-back disagrees with real Git"
+      ],
+      "context": [
+        "Can your Git library read — and safely write — the repositories Git 3.0 plans to create by default?",
+        "Git 3.0 is planned to make SHA-256 object IDs and the reftable reference backend the defaults for new repositories (Git BreakingChanges, no release date announced). nextgit-fixtures generates 60 tiny deterministic Git repositories covering the four combinations of {sha1, sha256} × {files, reftable} and 15 repository states, records what real Git 2.53.0 reads from them, then runs pinned Git libraries against those repositories…"
+      ],
+      "quickstart": "uv sync\nuv run python experiments/generate_fixtures.py --check",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/nextgit-fixtures",
       "release": "https://github.com/openbenchwork/nextgit-fixtures/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/nextgit-fixtures/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/nextgit-fixtures/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/nextgit-fixtures/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "pauseproof",
+      "title": "Check G-code pauses do not change downstream prints",
       "tagline": "Offline semantic equivalence checker for G-code pause/filament-change insertions in a documented Marlin 2.1.x dialect",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "verify"
+      ],
+      "ecosystem": [
+        "Marlin",
+        "G-code",
+        "Cura"
+      ],
+      "symptoms": [
+        "pause block changed extrusion mode",
+        "filament change altered later motion",
+        "inserted G-code left modal state behind"
+      ],
+      "context": [
+        "Verify that a slicer's inserted pause or filament-change G-code block preserves how the unchanged downstream print is interpreted.",
+        "A short insertion can leave persistent printer-interpreter state changed (extrusion mode, positioning mode, E origin, feedrate, flow, speed factor, active tool, units). Thousands of unchanged lines after the pause can then be interpreted differently. PauseProof is a streaming, offline Python interpreter and equivalence checker for a documented subset of Marlin G-code that aligns the unchanged original commands across inserted…"
+      ],
+      "quickstart": "uv sync\nuv run pauseproof check fixtures/regressions/cura_5130_state_left_absolute/before.gcode \\\n  fixtures/regressions/cura_5130_state_left_absolute/after.gcode \\\n  --allow-pause-extrusion-mm 5",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/pauseproof",
       "release": "https://github.com/openbenchwork/pauseproof/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/pauseproof/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/pauseproof/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/pauseproof/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "policytwin",
+      "title": "Compare Kyverno policy behaviour after migration",
       "tagline": "Differential boundary-resource tester for Kyverno legacy ClusterPolicy vs CEL ValidatingPolicy",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "Kyverno",
+        "Kubernetes"
+      ],
+      "symptoms": [
+        "legacy ClusterPolicy and CEL ValidatingPolicy decide differently",
+        "admission boundary changed after migration",
+        "Kubernetes policy parity test"
+      ],
+      "context": [
+        "Find resources that Kyverno's legacy ClusterPolicy and its CEL ValidatingPolicy replacement judge differently — offline, with pinned real CLIs.",
+        "Kyverno 1.20 removes legacy ClusterPolicy; CEL rewrites can silently allow resources that the old policy denied (or vice-versa). policytwin generates boundary resources from policy match blocks and field paths, evaluates both policy forms locally with pinned Kyverno CLIs, minimizes each difference to a small YAML repro, and exports kyverno test-compatible cases."
+      ],
+      "quickstart": "uv sync --dev\nuv run policytwin versions",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/policytwin",
       "release": "https://github.com/openbenchwork/policytwin/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/policytwin/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/policytwin/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/policytwin/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "renewal-rehearsal",
+      "title": "Rehearse certificate renewal against shorter lifetimes",
       "tagline": "Rehearse certificate renewal configs against future Let's Encrypt lifetimes (90/64/45/6 days) with timer, hook, and outage failures",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "Let's Encrypt",
+        "TLS"
+      ],
+      "symptoms": [
+        "certificate renewal timer misses shorter lifetime",
+        "hook fails during outage window",
+        "plan renewal for 64, 45 or 6 day certs"
+      ],
+      "context": [
+        "Rehearse certificate renewal configurations against 90, 64, 45 and 6-day certificate lifetimes before Let's Encrypt's default lifetime drops to 64 days (2027-02-10) and 45 days (2028-02-16).",
+        "renewal-rehearsal parses real renewal configuration, command lines, systemd timers and crontab entries for certbot, acme.sh, lego and Caddy, then runs a deterministic calendar simulation that tracks the disk certificate (what the client renewed) separately from the served certificate (what nginx/Caddy actually presents). It models timer cadence, randomized timer delay, persistence after missed checks, deploy/reload hooks, CA…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run renewal-rehearsal version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/renewal-rehearsal",
       "release": "https://github.com/openbenchwork/renewal-rehearsal/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/renewal-rehearsal/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/renewal-rehearsal/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/renewal-rehearsal/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "rootkeep",
+      "title": "Compare sudo and sudo-rs decisions",
       "tagline": "Differential sudoers decision oracle: compare real classic sudo and sudo-rs in pinned containers (61 fixtures, gate passed)",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "sudo",
+        "sudo-rs"
+      ],
+      "symptoms": [
+        "sudo-rs allows or denies a different command",
+        "sudoers rule behaves differently after migration",
+        "differential sudo policy check"
+      ],
+      "context": [
+        "Differential sudoers decision oracle for the Ubuntu 26.04 classic-sudo → sudo-rs migration.",
+        "rootkeep takes a copy of a sudoers tree, parses aliases/Defaults/tags/includes, generates boundary probes for each user/host/runas/command rule, and runs the probes against real classic sudo and real sudo-rs inside digest-pinned disposable Docker containers. It reports who loses or gains access, whose password requirement/credential changes, and what environment the executed command sees. Every probe runs a root-owned stub…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run rootkeep check fixtures/01-discourse-not-authenticate/tree --out-dir .runtime/one",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/rootkeep",
       "release": "https://github.com/openbenchwork/rootkeep/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/rootkeep/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/rootkeep/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/rootkeep/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "sshconf-vectors",
+      "title": "Test ssh_config implementations against OpenSSH",
       "tagline": "Shared ssh_config conformance corpus judged by real OpenSSH ssh -G across five SSH libraries",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "OpenSSH",
+        "SSH"
+      ],
+      "symptoms": [
+        "SSH library resolves config differently from OpenSSH",
+        "matched host or option differs",
+        "ssh -G conformance check"
+      ],
+      "context": [
+        "ssh -G is the oracle. sshconf-vectors materializes each fixture in an isolated home directory, asks pinned upstream OpenSSH to print the effective configuration for a queried host, then asks each library adapter for the same options. Every mismatch is classified against a checked-in prior-art manifest and published as a reproducible fixture, divergence matrix, and minimized reproducer.",
+        "Everything is CPU-only and local: real OpenSSH binaries, pinned open-source libraries, Docker with --network none, and tiny text fixtures. No model weights, GPUs, paid APIs, or secrets are involved. The methodology deliberately echoes ignore-vectors (shared fixtures judged by the real reference tool), applied to a different domain: ssh_config parsing instead of .gitignore matching."
+      ],
+      "quickstart": "uv sync\nuv run sshconf-vectors versions",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/sshconf-vectors",
       "release": "https://github.com/openbenchwork/sshconf-vectors/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/sshconf-vectors/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/sshconf-vectors/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/sshconf-vectors/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "tailwindow",
+      "title": "Find trace loss in OpenTelemetry tail sampling",
       "tagline": "Search and minimize span-arrival schedules that make OpenTelemetry tail sampling drop intended traces (real pinned tailsamplingprocessor, virtual clock, real-time verification)",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "audit",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "OpenTelemetry Collector"
+      ],
+      "symptoms": [
+        "tail sampling drops traces it should keep",
+        "span arrival delay or buffer pressure breaks policy",
+        "minimal failing telemetry schedule"
+      ],
+      "context": [
+        "Find the smallest span-arrival delay or buffer-pressure condition that makes an OpenTelemetry tail-sampling configuration lose a trace it was intended to retain, then minimize the failing schedule.",
+        "tailwindow embeds the real, unmodified pinned OpenTelemetry Collector Contrib tail sampling processor (processor/tailsamplingprocessor v0.167.0), feeds it synthetic OTLP traces through an in-memory downstream consumer, searches arrival schedules and pressure conditions, locates the first failing boundary, and greedily shrinks failing schedules while keeping the policy intent intact."
+      ],
+      "quickstart": "go test ./...\n# see README for real-time and live scenario commands",
       "language": "Go",
       "repo": "https://github.com/openbenchwork/tailwindow",
       "release": "https://github.com/openbenchwork/tailwindow/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/tailwindow/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/tailwindow/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/tailwindow/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "tripswap",
+      "title": "Catch transit updates that retarget the wrong trip",
       "tagline": "Detect GTFS-Realtime updates that silently retarget a different journey after a static GTFS timetable publication",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "audit",
+        "verify"
+      ],
+      "ecosystem": [
+        "GTFS",
+        "GTFS-Realtime"
+      ],
+      "symptoms": [
+        "real-time update attached to a different journey",
+        "trip ID changed after timetable republish",
+        "transit prediction applied to wrong route"
+      ],
+      "context": [
+        "Detect when a valid GTFS-Realtime update silently refers to a different train or bus trip after a static GTFS timetable publication.",
+        "Transit agencies republish static GTFS schedules; trip IDs are only unique within one publication. If a realtime producer and a consumer hold different schedule versions, a cancellation or stop-time update can pass referential validation against *both* schedules while applying to a different passenger journey. TripSwap builds semantic trip signatures from two static GTFS ZIPs, matches trips across them (marking ambiguous…"
+      ],
+      "quickstart": "uv sync --extra dev\nuv run tripswap materialize-fixture swap_cancel_t1 --out-dir demo",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/tripswap",
       "release": "https://github.com/openbenchwork/tripswap/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/tripswap/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/tripswap/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/tripswap/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "wrapprune",
+      "title": "Test GeoParquet spatial pruning against brute force",
       "tagline": "Tiny GeoParquet spatial-query fixtures with independently brute-forced expected row IDs for testing spatial engine pruning",
+      "problem": "systems",
       "category": "systems",
+      "capabilities": [
+        "fixtures",
+        "verify"
+      ],
+      "ecosystem": [
+        "GeoParquet",
+        "Parquet"
+      ],
+      "symptoms": [
+        "spatial query returns different rows than expected",
+        "GeoParquet row-group pruning wrong",
+        "bounding-box predicate test fixtures"
+      ],
+      "context": [
+        "Tiny GeoParquet files with paired spatial queries and independently computed expected row IDs. wrapprune exercises real spatial engines with metadata-based row-group/file pruning and records where pruning is silently wrong for antimeridian-crossing bounding boxes, 6/8-value XYZ/XYZM bboxes, NaN column chunk bounds, and other GeoParquet edge cases.",
+        "cases. that never calls a spatial engine and never reads GeoParquet metadata bounds. and Apache Sedona 1.9.1 on Spark 4.1.4 (PySpark 4.1.4). no kill trigger."
+      ],
+      "quickstart": "uv sync --extra dev --extra sedona\nuv run wrapprune oracle --file fixtures/corpus/baseline_00.parquet --kind intersects \\\n  --box 1.9 -4.1 3.1 -2.9",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/wrapprune",
       "release": "https://github.com/openbenchwork/wrapprune/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/wrapprune/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/wrapprune/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/wrapprune/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "archreach",
+      "title": "Check GPU architecture support without a GPU",
       "tagline": "Determine which NVIDIA GPU architectures a wheel, venv, directory or OCI image supports without a GPU",
+      "problem": "systems",
       "category": "packaging",
+      "capabilities": [
+        "audit",
+        "verify"
+      ],
+      "ecosystem": [
+        "NVIDIA",
+        "CUDA",
+        "OCI"
+      ],
+      "symptoms": [
+        "wheel does not support the target GPU architecture",
+        "virtualenv or image includes incompatible kernels",
+        "check CUDA capability before deploy"
+      ],
+      "context": [
+        "archreach reads persisted CUDA code containers directly with bounded streaming I/O and reports per-library and whole-target verdicts for 22 NVIDIA GPUs:",
+        "The shipped package is CPU-only Python (lz4 + zstandard) and never invokes cuobjdump or any CUDA runtime. NVIDIA cuobjdump (nvidia-cuda-cuobjdump==13.5.76) is used only as an independent test oracle in experiments/tests."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run archreach --version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/archreach",
       "release": "https://github.com/openbenchwork/archreach/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/archreach/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/archreach/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/archreach/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "cooldown-proof",
+      "title": "Verify package-manager release-age cooldowns",
       "tagline": "Conformance harness for package-manager release-age cooldowns, using a local synthetic registry",
+      "problem": "systems",
       "category": "packaging",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "npm",
+        "pnpm",
+        "Yarn",
+        "Bun",
+        "uv",
+        "pip"
+      ],
+      "symptoms": [
+        "package manager installed a release inside cooldown",
+        "dependency age policy differs per tool",
+        "verify release-age enforcement"
+      ],
+      "context": [
+        "A deterministic conformance harness for release-age cooldowns (also called dependency cooldowns or minimum release age) in six package managers: npm, pnpm, Yarn, Bun, uv, and pip.",
+        "It serves synthetic npm/PyPI registries on loopback with controlled publish timestamps, then runs real package-manager clients in disposable Docker containers. There is no paid API, model weight, GPU, or outside registry access during an install under test. Every case is isolated, stored transactionally in SQLite, resumable after interruption, and safe to run while other low-priority work shares the machine."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run cooldown-proof list",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/cooldown-proof",
       "release": "https://github.com/openbenchwork/cooldown-proof/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/cooldown-proof/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/cooldown-proof/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/cooldown-proof/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "pinreach",
+      "title": "Lock Hugging Face remote-code dependencies",
       "tagline": "Lock and enforce the full Hugging Face trust_remote_code dependency chain, including cross-repo auto_map code",
+      "problem": "systems",
       "category": "packaging",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Transformers",
+        "Hugging Face Hub"
+      ],
+      "symptoms": [
+        "trust_remote_code pulls code from another repository",
+        "model revision pin does not pin auto_map code",
+        "lock full remote-code chain"
+      ],
+      "context": [
+        "Lock and enforce everything a Hugging Face trust_remote_code model load pulls in — including code that lives in another repository.",
+        "Pinning revision=\"<sha>\" on AutoModel.from_pretrained(...) pins the model repository, not code referenced from a second repository through auto_map (org/code-repo--modeling_x.Class). Transformers applies the model's revision to code only when the code lives in the same repository (transformers/dynamic_module_utils.py, get_class_from_dynamic_module); for a cross-repo auto_map the code revision is None and resolves to the…"
+      ],
+      "quickstart": "uv sync --frozen\nuv run pinreach lock nomic-ai/nomic-embed-text-v1.5 --output pinreach.lock",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/pinreach",
       "release": "https://github.com/openbenchwork/pinreach/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/pinreach/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/pinreach/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/pinreach/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "pylock-witness",
+      "title": "Compare what Python installers install from a lockfile",
       "tagline": "Shared package-selection conformance vectors for PEP 751 pylock.toml across Python installers",
+      "problem": "systems",
       "category": "packaging",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "pip",
+        "uv",
+        "PEP 751"
+      ],
+      "symptoms": [
+        "lockfile installs different packages in different tools",
+        "pylock.toml selection disagrees",
+        "verify environment, extras and dependency groups"
+      ],
+      "context": [
+        "This project only tests package selection. It does not test release-age cooldowns (cooldown-proof) or filesystem ownership across upgrades (Wheel Survivor), and it shares no code with them."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run --no-sync pylock-witness verify",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/pylock-witness",
       "release": "https://github.com/openbenchwork/pylock-witness/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/pylock-witness/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/pylock-witness/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/pylock-witness/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "sigcarry",
+      "title": "Compare OCI signatures and attestations after mirroring",
       "tagline": "Read-only comparison of OCI signatures, SBOMs, attestations and referrers across registry copies, with a reproducible local mirroring/cleanup lab",
+      "problem": "systems",
       "category": "packaging",
+      "capabilities": [
+        "audit",
+        "verify"
+      ],
+      "ecosystem": [
+        "OCI",
+        "cosign",
+        "Registries"
+      ],
+      "symptoms": [
+        "signature or SBOM lost after registry copy",
+        "attestations missing on mirror",
+        "registry cleanup removed referrers"
+      ],
+      "context": [
+        "Show which OCI signatures, SBOMs, attestations and referrers survive registry mirroring and cleanup.",
+        "The checked-in reports are a snapshot of one real run on the pinned versions below. No number here is hand-written into the generated matrix."
+      ],
+      "quickstart": "uv sync --extra dev\nuv run sigcarry --version",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/sigcarry",
       "release": "https://github.com/openbenchwork/sigcarry/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/sigcarry/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/sigcarry/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/sigcarry/blob/v0.1.0/reports/gate.json"
     },
     {
       "slug": "wheel-survivor",
+      "title": "Test wheel ownership across pip and uv upgrades",
       "tagline": "Upgrade-path equivalence tests for Python wheel ownership across pip and uv",
+      "problem": "systems",
       "category": "packaging",
+      "capabilities": [
+        "verify",
+        "fixtures"
+      ],
+      "ecosystem": [
+        "pip",
+        "uv"
+      ],
+      "symptoms": [
+        "upgrade leaves files from the old wheel",
+        "pip and uv disagree on ownership",
+        "installed package files change ownership semantics"
+      ],
+      "context": [
+        "A valid dependency lock does not guarantee that an environment updated from lock A to lock B matches a fresh install of lock B. Wheel uninstallers trust each distribution's RECORD; when distributions share files, generated scripts, or malformed/phantom RECORD rows, an incremental sync can delete another package's file or leave stale state behind while leaving metadata that looks valid.",
+        "Wheel Survivor compares, for each fixture and installer, two canonical virtualenv snapshots at the exact same path:"
+      ],
+      "quickstart": "uv sync --extra dev --extra installers\nfrom wheel_survivor.analysis import run_curated\nfrom wheel_survivor.reporting import export_reports\nfrom wheel_survivor.matrix import run_matrix\nsuite = run_curated(real_mode=\"none\")   # or \"small\"/\"all\"\nassert suite[\"results\"][\"criteria\"][\"success\"] is True\nmatrix = run_matrix(scenarios=60)\nexport_reports(suite, \"reports\", matrix=matrix)",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/wheel-survivor",
       "release": "https://github.com/openbenchwork/wheel-survivor/releases/tag/v0.1.0",
-      "gate": "https://github.com/openbenchwork/wheel-survivor/blob/v0.1.0/GATE.md"
+      "gate": "https://github.com/openbenchwork/wheel-survivor/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/wheel-survivor/blob/v0.1.0/reports/gate.json"
     }
   ]
 }

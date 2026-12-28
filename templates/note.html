@@ -1,0 +1,36 @@
+    <article class="note-page" data-problem="[[NOTE_PROBLEM]]">
+      <div class="container note-container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/notes/">← Field notes</a>
+          <span aria-hidden="true">/</span>
+          <a href="/checks/?problem=[[NOTE_PROBLEM]]">[[PROBLEM_TITLE]]</a>
+        </nav>
+
+        <header class="note-header">
+          <p class="section-kicker">Field note [[NOTE_NUMBER]] <span class="sep">·</span> [[PROBLEM_TITLE]] <span class="sep">·</span> [[NOTE_READING_TIME]]</p>
+          <h1>[[NOTE_TITLE]]</h1>
+          <p class="note-deck">[[NOTE_DECK]]</p>
+        </header>
+
+        <dl class="note-figures">
+[[NOTE_FIGURES_HTML]]
+        </dl>
+
+        <div class="note-body">
+[[NOTE_SECTIONS_HTML]]
+        </div>
+
+        <aside class="note-cta" aria-label="Try the check">
+          <div>
+            <p class="section-kicker">Try the check</p>
+            <h2><a href="/tools/[[TOOL_SLUG]]/">[[TOOL_TITLE]] <span aria-hidden="true">→</span></a></h2>
+            <p><code>[[TOOL_SLUG]]</code> — [[TOOL_TAGLINE]]</p>
+          </div>
+          <a class="btn btn-primary" href="/tools/[[TOOL_SLUG]]/">Open the check <span aria-hidden="true">→</span></a>
+        </aside>
+
+        <nav class="note-pager" aria-label="More field notes">
+[[NOTE_PAGER_HTML]]
+        </nav>
+      </div>
+    </article>

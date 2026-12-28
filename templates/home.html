@@ -1,0 +1,86 @@
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-mark" aria-hidden="true"></span>Open-source checks for machine-learning systems</p>
+          <h1 id="hero-title">Find the failures your ML stack <em>won’t report.</em></h1>
+          <p class="lede">Small, focused diagnostics for silent data loss, broken upgrades, missing retrieval results and model bugs that pass every test. Search by symptom, library or tool.</p>
+          <form class="hero-search" action="/checks/" method="get" role="search">
+            <label class="sr-only" for="hero-q">Search checks by symptom, library or name</label>
+            <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="hero-q" name="q" type="search" placeholder="Search checks — symptom, library or name" autocomplete="off" spellcheck="false">
+            <button type="submit">Search checks <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="hero-try"><span>Try:</span> <a href="/checks/?q=pandas+lost+rows">pandas lost rows</a> <span aria-hidden="true">·</span> <a href="/checks/?q=missing+retrieval">missing retrieval</a> <span aria-hidden="true">·</span> <a href="/checks/?q=vllm+upgrade">vLLM upgrade</a> <span aria-hidden="true">·</span> <a href="/checks/?q=optimizer+wrong+parameters">optimizer wrong parameters</a></p>
+        </div>
+
+        <aside class="hero-art" aria-label="Example quiet failure from the collatecast check">
+          <div class="signal-card">
+            <div class="signal-head">
+              <span class="signal-label">Exhibit · quiet failure</span>
+              <span class="signal-tag">PyTorch data loading</span>
+            </div>
+            <pre class="signal-code"><code><span class="code-dim">default_collate([7, 2.5])</span>
+  <span class="code-comment"># float32 — narrowed</span>
+<span class="code-dim">default_collate([2.5, 7])</span>
+  <span class="code-comment"># float64 — order-dependent</span>
+<span class="code-dim">default_collate([16777217, 2.5])</span>
+  <span class="code-comment"># 16777217 → 16777216.0</span></code></pre>
+            <div class="signal-foot">
+              <p>No exception. No warning. Batch order decides which dtype arrives at the training step.</p>
+              <div class="signal-links">
+                <a href="/tools/collatecast/">See the check <span aria-hidden="true">→</span></a>
+                <a href="/notes/the-batch-that-rewrote-a-number/">Read the field note <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="notes-preview section" id="notes" aria-labelledby="notes-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Field notes</p>
+            <h2 id="notes-title">Three quiet failures, reproduced.</h2>
+          </div>
+          <p class="section-lede">Concrete things that went wrong while everything still looked green — and the checks that make them visible. <a class="inline-link" href="/notes/">All field notes <span aria-hidden="true">→</span></a></p>
+        </div>
+        <div class="note-grid">
+[[NOTE_CARDS_HTML]]
+        </div>
+      </div>
+    </section>
+
+    <section class="problems section" id="problems" aria-labelledby="problems-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Start with a symptom</p>
+            <h2 id="problems-title">What broke?</h2>
+          </div>
+          <p class="section-lede">Browse the collection by the problem you are chasing. Subject areas stay available as a secondary filter inside the catalogue.</p>
+        </div>
+        <div class="problem-grid">
+[[PROBLEM_CARDS_HTML]]
+        </div>
+      </div>
+    </section>
+
+    <section class="about-band" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <p class="section-kicker">About Open Benchwork</p>
+          <h2 id="about-title">Built to answer one question: <em>is this result lying to me?</em></h2>
+        </div>
+        <div class="about-copy">
+          <p>Open Benchwork is an independent, open-source lab. We publish small, reproducible checks for the places where machine-learning systems quietly stop doing what they claim — a batch dtype narrows, a restore keeps the wrong state, a retrieval tail never reaches the index, an approval runs twice.</p>
+          <p>Each check isolates one failure, runs against real pinned dependencies and local fixtures, and is meant to be read, rerun and used in your own pipeline. The code and the evidence stay public.</p>
+          <div class="about-links">
+            <a class="btn btn-primary" href="/checks/">Browse all [[TOOL_COUNT]] checks <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/notes/">Read the field notes <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://github.com/openbenchwork" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
