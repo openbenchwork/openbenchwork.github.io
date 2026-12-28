@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 139,
+  "tool_count": 140,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4129,6 +4129,37 @@
       "release": "https://github.com/openbenchwork/deltafold/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/deltafold/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/deltafold/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "nullcargo",
+      "title": "Find sensitive values hidden beneath null Arrow records",
+      "tagline": "Audit Arrow IPC artifacts for hidden leaf values under null parent records, attribute exact rows and nested fields, and verify clean logical rebuilds",
+      "problem": "data",
+      "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "PyArrow",
+        "Hugging Face Datasets",
+        "NumPy"
+      ],
+      "symptoms": [
+        "nulled conversation record still serialized readable child text",
+        "masked struct shows null in table but leaks values in IPC file",
+        "redacted Arrow dataset retains hidden strings in nested fields"
+      ],
+      "context": [
+        "Arrow allows a null struct parent to have valid child elements. A dataset publisher can mask a parent record to null while the underlying child buffers still hold the original text and remain readable in serialized Arrow IPC files or streams.",
+        "nullcargo inspects validity bitmaps, list offsets and child buffers in real PyArrow IPC artifacts, attributes hidden values to exact rows and nested field paths without printing payloads, rejects unsupported layouts, and verifies a rebuilt artifact with unchanged logical rows and schema but no residual hidden values."
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run nullcargo gate\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/nullcargo",
+      "release": "https://github.com/openbenchwork/nullcargo/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/nullcargo/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/nullcargo/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
