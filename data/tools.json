@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 147,
+  "tool_count": 150,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4376,6 +4376,98 @@
       "release": "https://github.com/openbenchwork/maskbridge/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/maskbridge/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/maskbridge/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "padwinner",
+      "title": "Find retrieval winners created by zero-padded MaxSim embeddings",
+      "tagline": "Detect MaxSim rank reversals caused by zero padding, attribute negative-token gains, and compute verified score-preserving batch schedules",
+      "problem": "retrieval",
+      "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Transformers",
+        "PyTorch",
+        "NumPy"
+      ],
+      "symptoms": [
+        "batching a longer document changed the retrieval winner",
+        "padded document score rose without changing embeddings",
+        "same corpus ranked differently with singleton batches"
+      ],
+      "context": [
+        "MaxSim scorers such as ColPali and ColQwen2 pad variable-length document embeddings with zeros before taking maximum token similarity. When every genuine similarity for a query token is negative, an artificial zero can win, so batch composition changes scores and can flip retrieval winners.",
+        "padwinner replays real Transformers scoring methods on saved ragged embeddings, attributes score gains to specific negative token maxima, and uses subset dynamic programming to plan score-preserving batch schedules without re-embedding documents or loading model weights."
+      ],
+      "quickstart": "uv sync --frozen\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/padwinner",
+      "release": "https://github.com/openbenchwork/padwinner/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/padwinner/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/padwinner/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "donorproof",
+      "title": "Prove which training rows supplied a KNN-imputed value",
+      "tagline": "Audit scikit-learn KNNImputer at cell level, expose mean fallbacks and partial donor support, and plan minimum-cost feature restoration",
+      "problem": "data",
+      "category": "data",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "scikit-learn",
+        "NumPy",
+        "SciPy"
+      ],
+      "symptoms": [
+        "KNNImputer returned the column mean instead of neighbours",
+        "five requested neighbours collapsed to one comparable donor",
+        "feature outage silently degraded imputation support"
+      ],
+      "context": [
+        "KNNImputer with five requested neighbours does not guarantee five comparable donors. Depending on missing-feature overlap a cell may use one record or fall back to the training-column mean, so an inference outage can look identical in output while losing local support.",
+        "donorproof recovers actual per-cell contribution weights with basis probes, distinguishes comparable donors from mean-fallback contributors, and enumerates feature subsets to find minimum-cost restorations that reach the declared donor count, without claiming accuracy improvements."
+      ],
+      "quickstart": "uv sync --locked --python 3.12.13\nuv run python experiments/check_gate.py --report reports/report.json --out reports/gate.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/donorproof",
+      "release": "https://github.com/openbenchwork/donorproof/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/donorproof/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/donorproof/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "finaleffects",
+      "title": "Find agent side effects activated by a framework upgrade",
+      "tagline": "Replay mixed final-answer and function-tool responses across Pydantic AI versions to detect changed side effects and verify effect-policy repairs",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Pydantic AI",
+        "PyYAML"
+      ],
+      "symptoms": [
+        "same final answer after upgrade but new tool side effects ran",
+        "Pydantic AI V2 executed record or dispatch calls V1 skipped",
+        "no end_strategy configuration satisfies mandatory and forbidden effects"
+      ],
+      "context": [
+        "Pydantic AI V2 changed its default end_strategy from early to graceful. A response mixing a successful structured-output call with ordinary function calls can return the identical final answer while newly executing bookkeeping or externally consequential tools.",
+        "finaleffects replays deterministic model responses through real pinned V1 and V2 runtimes, compares executed effects against a YAML policy manifest, searches all V2 end strategies for verified repairs or proves impossibility, and minimizes failing responses by deleting tool-call parts."
+      ],
+      "quickstart": "uv sync --frozen\n./experiments/setup_envs.sh\n./experiments/regenerate_reports.sh",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/finaleffects",
+      "release": "https://github.com/openbenchwork/finaleffects/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/finaleffects/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/finaleffects/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
