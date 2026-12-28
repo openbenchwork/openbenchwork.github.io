@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 123,
+  "tool_count": 124,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3639,6 +3639,35 @@
       "release": "https://github.com/openbenchwork/rankballast/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/rankballast/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/rankballast/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "chunkoccurrence",
+      "title": "Find RAG chunks pointing to the wrong source occurrence",
+      "tagline": "Audit and repair RAG chunk citations with positional replay against the pinned LangChain text splitter",
+      "problem": "retrieval",
+      "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangChain"
+      ],
+      "symptoms": [
+        "citation matches the source text but wrong section",
+        "repeated paragraph chunks share an earlier offset",
+        "start_index points at a duplicate occurrence"
+      ],
+      "context": [
+        "Repeated warnings, headings and contract clauses can make a chunker assign a chunk to an earlier identical occurrence while source[start:end] == chunk_text still passes. The citation looks valid but points to the wrong place in the document.",
+        "chunkoccurrence replays the real LangChain splitter over position-encoded source text, recovers the intended intervals for supported artifacts, abstains on ambiguous or unsupported inputs, and emits corrected metadata without changing chunk text or ordering."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python -m chunkoccurrence gate --suite fixtures/occurrences.json\nuv run pytest -q",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/chunkoccurrence",
+      "release": "https://github.com/openbenchwork/chunkoccurrence/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/chunkoccurrence/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/chunkoccurrence/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
