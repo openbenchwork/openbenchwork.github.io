@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 131,
+  "tool_count": 132,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3882,6 +3882,36 @@
       "release": "https://github.com/openbenchwork/pqmerge/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/pqmerge/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/pqmerge/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "stopdrift",
+      "title": "Catch agent termination rules that drift after config export",
+      "tagline": "Detect AutoGen termination-policy drift across declarative configuration round trips with minimal witnesses and verified repair",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "AutoGen",
+        "Pydantic"
+      ],
+      "symptoms": [
+        "user message can terminate a reviewer-only team",
+        "termination source restriction lost after config round trip",
+        "exported agent config stops earlier than original"
+      ],
+      "context": [
+        "Agent teams can restrict termination to a reviewer or named source, but declarative configuration export may drop that restriction. After loading the exported config, an unrelated user or worker message can stop the team while the policy looks identical.",
+        "stopdrift runs real AutoGen component dump/load round trips, replays deterministic conversation traces against an independent policy oracle, minimizes early-stop witnesses, and verifies a serializable condition that preserves source-restricted termination."
+      ],
+      "quickstart": "uv sync --frozen\nuv run stopdrift verify-suite --report reports/report.json\nuv run python experiments/check_gate.py",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/stopdrift",
+      "release": "https://github.com/openbenchwork/stopdrift/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/stopdrift/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/stopdrift/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
