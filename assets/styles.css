@@ -56,7 +56,7 @@
   --ink: #17231d;
   --ink-2: #34443b;
   --ink-3: #5d6a61;
-  --muted: #747d74;
+  --muted: #5b685f;
   --rule: rgba(23, 35, 29, 0.14);
   --rule-strong: rgba(23, 35, 29, 0.26);
   --accent: #cf4c2c;
@@ -103,7 +103,7 @@
 }
 
 [data-problem="agents"] {
-  --problem-color: #a8641a;
+  --problem-color: #945716;
   --problem-wash: #f5eadb;
 }
 
@@ -119,7 +119,7 @@
 
 [data-category="retrieval"] { --cat-color: #4f5f9e; }
 [data-category="serving"] { --cat-color: #23787a; }
-[data-category="agents"] { --cat-color: #a8641a; }
+[data-category="agents"] { --cat-color: #945716; }
 [data-category="training"] { --cat-color: #a8425c; }
 [data-category="loaders"] { --cat-color: #6f5196; }
 [data-category="data"] { --cat-color: #316b9c; }
@@ -1522,6 +1522,11 @@ main[id] {
   box-shadow: 0 0 0 3px rgba(207, 76, 44, 0.2), 0 14px 30px rgba(23, 35, 29, 0.09);
 }
 
+.tool-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(207, 76, 44, 0.2);
+}
+
 .card-top {
   display: flex;
   flex-wrap: wrap;
@@ -1531,7 +1536,7 @@ main[id] {
   margin-bottom: 13px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1.35;
@@ -1575,6 +1580,12 @@ main[id] {
   transition: color 160ms ease;
 }
 
+.card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .card-title a:hover {
   color: var(--problem-color);
 }
@@ -1583,16 +1594,16 @@ main[id] {
   margin: 0 0 11px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.02em;
 }
 
-.card-repo a {
+.card-repo-name {
   color: var(--ink-3);
-  text-decoration: none;
+  transition: color 160ms ease;
 }
 
-.card-repo a:hover {
+.tool-card:hover .card-repo-name {
   color: var(--problem-color);
 }
 
@@ -1617,7 +1628,7 @@ main[id] {
 .card-eco {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   line-height: 1.4;
 }
@@ -1630,7 +1641,7 @@ main[id] {
   white-space: nowrap;
 }
 
-.card-open:hover {
+.tool-card:hover .card-open {
   color: var(--problem-color);
 }
 

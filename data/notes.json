@@ -5,12 +5,12 @@
       "number": "01",
       "tool": "collatecast",
       "problem": "training",
-      "title": "180 batches ran clean. 78 values were already corrupted.",
+      "title": "180 batches ran without errors. 78 contained corrupted values.",
       "deck": "PyTorch picks a batch dtype from the first scalar it sees. Mix an int and a float, and later values can quietly lose precision before the training step.",
       "reading_time": "4 min read",
       "figures": [
         {"value": "180", "label": "real batches run, 0 errors"},
-        {"value": "78", "label": "values actually corrupted"},
+        {"value": "78", "label": "batches with corrupted values"},
         {"value": "100%", "label": "detector recall"}
       ],
       "sections": [
@@ -38,7 +38,7 @@
         {
           "heading": "What the evidence shows",
           "paragraphs": [
-            "In the v0.1.0 check, 180 real batches ran with zero execution errors and full oracle agreement. The audit found 100 risky collations, 78 of them with actual corrupted values. Detection caught 100% of risky cases with zero false positives across 80 safe controls, and the typed repair preserved values and order on all 100 risky cases while abstaining on 30 unsupported cases."
+            "In the v0.1.0 check, 180 real batches ran with zero execution errors and full oracle agreement. The audit found 100 risky collations, 78 of which contained corrupted values. Detection caught 100% of risky cases with zero false positives across 80 safe controls, and the typed repair preserved values and order on all 100 risky cases while abstaining on 30 unsupported cases."
           ]
         }
       ]

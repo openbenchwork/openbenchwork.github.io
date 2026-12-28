@@ -397,11 +397,11 @@ def render_check_card(tool: dict[str, Any], data: dict[str, Any]) -> str:
         f'    <span class="card-caps">{escape(" · ".join(cap_labels))}</span>\n'
         f'  </div>\n'
         f'  <h3 class="card-title"><a href="{url}">{escape(tool["title"])}</a></h3>\n'
-        f'  <p class="card-repo"><a href="{url}">{escape(tool["slug"])}</a> <span aria-hidden="true">·</span> {escape(tool["language"])}</p>\n'
+        f'  <p class="card-repo"><span class="card-repo-name">{escape(tool["slug"])}</span> <span aria-hidden="true">·</span> {escape(tool["language"])}</p>\n'
         f'  <p class="card-desc">{escape(tool["tagline"])}</p>\n'
         f'  <div class="card-foot">\n'
         f'    <span class="card-eco" data-problem="{escape(problem["slug"])}">{escape(eco_display)}</span>\n'
-        f'    <a class="card-open" href="{url}" aria-label="Open check: {escape(tool["title"])}">Open check <span aria-hidden="true">→</span></a>\n'
+        f'    <span class="card-open" aria-hidden="true">Open check <span aria-hidden="true">→</span></span>\n'
         f'  </div>\n'
         f'</article>'
     )
@@ -481,7 +481,7 @@ def render_problem_sections(data: dict[str, Any]) -> str:
     <div class="problem-head-copy">
       <div class="problem-title-row">
         <h2 id="problem-title-{escape(slug)}">{escape(problem['title'])}</h2>
-        <span class="problem-count">{plural(len(problem_tools), "check")}</span>
+        <span class="problem-count" data-total="{len(problem_tools)}">{plural(len(problem_tools), "check")}</span>
       </div>
       <p>{escape(problem['blurb'])}</p>
     </div>
@@ -567,6 +567,27 @@ def _checks_body(data: dict[str, Any]) -> str:
     )
 
 
+def _nearby_tools(tool: dict[str, Any], data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Rank nearby checks deterministically by problem, shared stack, subject and capabilities."""
+
+    tool_ecosystem = set(tool["ecosystem"])
+    tool_capabilities = set(tool["capabilities"])
+
+    def rank(item: dict[str, Any]) -> tuple[int, int, int, int, str]:
+        shared_ecosystem = len(tool_ecosystem & set(item["ecosystem"]))
+        shared_capabilities = len(tool_capabilities & set(item["capabilities"]))
+        return (
+            0 if item["problem"] == tool["problem"] else 1,
+            -shared_ecosystem,
+            0 if item["category"] == tool["category"] else 1,
+            -shared_capabilities,
+            str(item["slug"]),
+        )
+
+    candidates = [item for item in data["tools"] if item["slug"] != tool["slug"]]
+    return sorted(candidates, key=rank)[:3]
+
+
 def _tool_body(tool: dict[str, Any], data: dict[str, Any]) -> str:
     template = _template("tool.html")
     problem = data["problem_by_slug"][tool["problem"]]
@@ -588,16 +609,15 @@ def _tool_body(tool: dict[str, Any], data: dict[str, Any]) -> str:
     else:
         context_html = f'                <p>{escape(tool["tagline"])}.</p>'
 
-    nearby = [item for item in data["tools"] if item["category"] == tool["category"] and item["slug"] != tool["slug"]]
-    for item in data["tools"]:
-        if len(nearby) >= 3:
-            break
-        if item["slug"] != tool["slug"] and item["problem"] == tool["problem"] and item not in nearby:
-            nearby.append(item)
-    nearby = nearby[:3]
+    nearby = _nearby_tools(tool, data)
     nearby_html = "\n".join(
         f'                <li><a href="/tools/{escape(item["slug"])}/"><span class="nearby-title">{escape(item["title"])}</span><span class="nearby-repo">{escape(item["slug"])}</span></a></li>'
         for item in nearby
+    )
+    note_link_html = "\n            ".join(
+        f'<a class="text-link" href="/notes/{escape(note["slug"])}/">Read the field note <span aria-hidden="true">→</span></a>'
+        for note in data["notes"]
+        if note["tool"] == tool["slug"]
     )
     return _fill(
         template,
@@ -611,7 +631,8 @@ def _tool_body(tool: dict[str, Any], data: dict[str, Any]) -> str:
             "[[CAPABILITY_TAGS_HTML]]": cap_tags,
             "[[ECOSYSTEM_TAGS_HTML]]": eco_tags,
             "[[REPO_URL]]": escape(tool["repo"]),
-            "[[README_URL]]": escape(f"{tool['repo']}#readme"),
+            "[[README_URL]]": escape(f"{tool['repo']}/blob/v0.1.0/README.md"),
+            "[[NOTE_LINK_HTML]]": note_link_html,
             "[[TOOL_REPO_NAME]]": escape(tool["slug"]),
             "[[LANGUAGE]]": escape(tool["language"]),
             "[[SYMPTOMS_HTML]]": symptoms,

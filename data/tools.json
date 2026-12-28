@@ -57,7 +57,7 @@
       ],
       "context": [
         "File-level evidence that deleted RAG records left disk, with tested purge recipes for five local vector stores.",
-        "erasecheck plants uniquely identifiable text markers and exact float32 vectors in real local stores, deletes them through the store API, and scans every file under the instance root (data files, WAL/segments, logs, snapshots) for residual bytes. Every hit carries the file path, byte offset, encoding and a readback verification flag. A purge search then finds a short recipe that removes residue while preserving 100% of live…"
+        "erasecheck plants uniquely identifiable text markers and exact float32 vectors in real local stores, deletes them through the store API, and scans every file under the instance root (data files, WAL/segments, logs, snapshots) for residual bytes. Every hit carries the file path, byte offset, encoding and a readback verification flag. A purge search then finds a short recipe that removes residue while preserving all live records."
       ],
       "quickstart": "uv sync --locked --extra dev --extra engines\nuv run erasecheck stores",
       "language": "Python",
@@ -87,7 +87,7 @@
       ],
       "context": [
         "Counterexample checker for Chroma ↔ Qdrant metadata filter translations.",
-        "When an application moves from Chroma to Qdrant, metadata filters are rewritten into a different filter language. A translation can look reasonable yet select a different set of documents. Filter Witness accepts a paired native Chroma where object and Qdrant filter, generates minimal metadata records ordered by simplicity, and checks eligibility against real Chroma and Qdrant engines until it finds a distinguishing record —…"
+        "When an application moves from Chroma to Qdrant, metadata filters are rewritten into a different filter language. A translation can look reasonable yet select a different set of documents. Filter Witness accepts a paired native Chroma where object and Qdrant filter, generates minimal metadata records ordered by simplicity, and checks eligibility against real Chroma and Qdrant engines until it finds a distinguishing record."
       ],
       "quickstart": "uv sync --extra dev --extra engines --extra adapters\nuv run filter-witness list",
       "language": "Python",
@@ -116,8 +116,8 @@
         "RRF rank provenance is unclear"
       ],
       "context": [
-        "Replay hybrid RAG retrieval fusion (RRF) over JSONL traces with the real offline LangChain Classic EnsembleRetriever and LlamaIndex Core QueryFusionRetriever adapters. fuseledger produces:",
-        "terms built each fused score and which representative record a framework emitted; merging, false splitting, and representative-source substitution, relative to an explicitly declared chunk-level or document-level policy; a complete provenance manifest, verified against an independent reference;"
+        "Replay hybrid RAG retrieval fusion (RRF) over JSONL traces with the real offline LangChain Classic EnsembleRetriever and LlamaIndex Core QueryFusionRetriever adapters. fuseledger produces a per-result rank-contribution ledger showing which branch and rank terms built each fused score, and which representative record a framework emitted.",
+        "It detects four identity-policy violations (repeated votes, false merging, false splitting and representative-source substitution) against a declared chunk-level or document-level policy, measures top-k evidence exposure, and provides a drop-in identity canonicalization adapter with a provenance manifest verified against an independent reference."
       ],
       "quickstart": "uv sync --frozen\nuv run fuseledger audit examples/sample_traces.jsonl --native --out audit.json",
       "language": "Python",
@@ -293,7 +293,7 @@
         "retrieval misses document tails"
       ],
       "context": [
-        "tailblind opens existing vector stores without writing to them, computes the effective embedding limit as the smallest declared client / server / model / store limit, tokenizes every stored chunk with the real Hugging Face tokenizer (tokenizer/config JSON only, no weights), and reports:"
+        "tailblind opens existing vector stores without writing to them, computes the effective embedding limit as the smallest declared client / server / model / store limit, tokenizes every stored chunk with the real Hugging Face tokenizer (tokenizer/config JSON only, no weights), and reports lost text spans, shared vectors, configuration mismatches and the chunks that need re-embedding, without loading model weights."
       ],
       "quickstart": "uv sync --locked --dev\nuv run tailblind scan --store chroma --path /path/to/chroma_dir --collection chunks \\\n  --config pipeline.json --out report.json --chunks-out chunks.jsonl --summary",
       "language": "Python",
@@ -326,7 +326,7 @@
       ],
       "context": [
         "Find stored text your keyword search can never match — then rebuild a copy with settings that reach it.",
-        "Hybrid RAG relies on keyword/full-text search for names, codes and exact terms. Default tokenizers can silently make Chinese, Japanese, Thai or dotted/code text unmatchable while vector search still returns something. termreach audits fitted keyword indexes across SQLite FTS5, PostgreSQL, LanceDB 0.42.1, Qdrant and Weaviate over a reproducible multilingual corpus (18 vendored Universal Declaration of Human Rights translations…"
+        "Hybrid RAG relies on keyword/full-text search for names, codes and exact terms. Default tokenizers can silently make Chinese, Japanese, Thai or dotted/code text unmatchable while vector search still returns something. termreach audits fitted keyword indexes across SQLite FTS5, PostgreSQL, LanceDB 0.42.1, Qdrant and Weaviate over a reproducible multilingual corpus of 18 vendored Universal Declaration of Human Rights translations."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run termreach version",
       "language": "Python",
@@ -354,7 +354,7 @@
         "delete and reconstruct lost provenance"
       ],
       "context": [
-        "Vector stores pair a FAISS index (vectors → integer IDs) with a map (integer IDs → document IDs). Some FAISS index types retain explicit stored IDs after deletion (IndexIDMap2), while widely used LangChain deletion code renumbers its document map consecutively. Searching can then silently return the wrong document. vectorpassport scans saved indexes read-only with JSON mappings/manifests, reports exact identity mismatches…"
+        "Vector stores pair a FAISS index (vectors → integer IDs) with a map (integer IDs → document IDs). Some FAISS index types retain explicit stored IDs after deletion (IndexIDMap2), while widely used LangChain deletion code renumbers its document map consecutively. Searching can then silently return the wrong document. vectorpassport scans saved indexes read-only with JSON mappings/manifests, reports exact identity mismatches and produces verified repair mappings."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run vectorpassport version",
       "language": "Python",
@@ -411,7 +411,7 @@
         "reduce eval memory without changing metrics"
       ],
       "context": [
-        "Long training runs can finish and then fail during their first evaluation because Trainer accumulates full logits of shape [examples, sequence_length, vocabulary_size] — the published support report attempted a 149 GiB allocation for (22162, 36, 50265) float32. evalfootprint gives a configuration-specific retained-prediction timeline across every EvalLoopContainer accumulation boundary, reproduces the published allocation…"
+        "Long training runs can finish and then fail during their first evaluation because Trainer accumulates full logits of shape [examples, sequence_length, vocabulary_size] — the published support report attempted a 149 GiB allocation for (22162, 36, 50265) float32. evalfootprint gives a configuration-specific retained-prediction timeline across every EvalLoopContainer accumulation boundary, reproduces the published allocation failure and verifies metric-preserving memory reductions."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run evalfootprint version",
       "language": "Python",
@@ -593,7 +593,7 @@
         "promptshift captures the rendered requests an lm-evaluation-harness release would send to a model (prompts, few-shot picks, stop strings, generation settings) with a dummy capture harness — no inference and no model weights — and replays deterministic canned answers through each release's own task filters and scorer. It then emits per-task verdicts and a browsable static atlas containing hashes and short diffs, never datasets."
       ],
       "quickstart": "uv sync --extra dev\nuv run promptshift compare \\\n  --version-a 0.4.12 --version-b 0.4.13 \\\n  --tasks tasks/quickstart_tasks.txt \\\n  --out report.json --atlas-dir atlas_out",
-      "language": "HTML",
+      "language": "Python",
       "repo": "https://github.com/openbenchwork/promptshift",
       "release": "https://github.com/openbenchwork/promptshift/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/promptshift/blob/v0.1.0/GATE.md",
@@ -622,7 +622,7 @@
       ],
       "context": [
         "Prove the maximum request amplification of an AI application and generate a smaller verified retry policy.",
-        "RetryCeiling executes real nested retry stacks — OpenAI and Anthropic SDK clients, LangChain RunnableRetry, Tenacity, and an application retry layer — against deterministic synthetic HTTP failure scripts over in-memory httpx2.MockTransport transports. It attributes every physical HTTP attempt to the retry layer that caused it, measures amplification (for example 27 requests from 3 layers × 3 attempts), verifies the claimed…"
+        "RetryCeiling executes real nested retry stacks — OpenAI and Anthropic SDK clients, LangChain RunnableRetry, Tenacity, and an application retry layer — against deterministic synthetic HTTP failure scripts over in-memory httpx2.MockTransport transports. It attributes every physical HTTP attempt to the retry layer that caused it, measures amplification (for example 27 requests from 3 layers × 3 attempts), verifies the claimed maximum with a bounded state-machine oracle, and searches for a smaller verified retry policy."
       ],
       "quickstart": "uv sync\nuv run retryceiling demo --sdk openai --sdk-attempts 3 --framework langchain --framework-attempts 3 --app-attempts 3 --script persistent_429 --json",
       "language": "Python",
@@ -650,7 +650,7 @@
         "same sampling config produces different outputs"
       ],
       "context": [
-        "samplerbridge runs identical synthetic logits/config pairs through both real native paths:",
+        "samplerbridge runs identical synthetic logits/config pairs through both real native paths.",
         "It quantifies where distributions disagree, verifies both implementations against independent float64 numerical references, searches all 24 core-sampler orders to translate Transformers configs into verified llama.cpp settings, and refuses to claim equivalence for tie-boundary or unsupported policies."
       ],
       "quickstart": "uv sync --locked\nuv run samplerbridge version",
@@ -737,7 +737,7 @@
       ],
       "context": [
         "Determine whether a Ray Serve deployment can start its surge replacements before stopping existing replicas on a frozen cluster inventory — and compute the minimum-cost temporary capacity needed to unblock the rollout.",
-        "Ray 2.60 introduced max_surge_percent for start-before-stop rolling upgrades. A cluster can fit the old deployment and fit the new deployment after old replicas stop, yet lack a compatible placement for the first replacement replica while old replicas are still occupying resources (for example, due to STRICT_PACK/STRICT_SPREAD bundles, fragmentation, or explicit custom resources). surgefit validates deployment YAML/JSON with…"
+        "Ray 2.60 introduced max_surge_percent for start-before-stop rolling upgrades. A cluster can fit the old deployment and fit the new deployment after old replicas stop, yet lack a compatible placement for the first replacement replica while old replicas are still occupying resources (for example, due to STRICT_PACK/STRICT_SPREAD bundles, fragmentation, or explicit custom resources). surgefit validates deployment YAML/JSON and plans least-cost temporary capacity for a safe start-before-stop rollout."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run surgefit version",
       "language": "Python",
@@ -749,7 +749,7 @@
     {
       "slug": "approveonce",
       "title": "Stop duplicate tool runs after one approval",
-      "tagline": "Offline approval-gate fault-injection tests and at-most-once guard for six agent frameworks",
+      "tagline": "Test whether retries and failed saves can execute an approved action twice across six agent frameworks",
       "problem": "agents",
       "category": "agents",
       "capabilities": [
@@ -770,7 +770,7 @@
       "context": [
         "One approval, one action — offline fault-injection tests for agent human-in-the-loop approval gates."
       ],
-      "quickstart": "uv sync --extra dev --extra frameworks\nuv run pytest -q  # drives the six framework adapters offline",
+      "quickstart": "uv sync --extra dev --extra frameworks\nnpm ci\nuv run pytest -q",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/approveonce",
       "release": "https://github.com/openbenchwork/approveonce/releases/tag/v0.1.0",
@@ -826,7 +826,7 @@
         "history attached a result to another call"
       ],
       "context": [
-        "When parallel tool calls share response-local IDs, get repeated arguments, or complete out of order, AI SDKs and UIs can silently associate a call with another execution's result. calllineage records an independent execution identity at tool invocation time, extracts content-based claims from four representations (sdk, prompt, history, ui), detects association faults without relying on provider-supplied ID equality, localizes…"
+        "When parallel tool calls share response-local IDs, get repeated arguments, or complete out of order, AI SDKs and UIs can silently associate a call with another execution's result. calllineage records an independent execution identity at tool invocation time, extracts content-based claims from four representations (sdk, prompt, history, ui), detects association faults without relying on provider-supplied ID equality, localizes the failing representation, and verifies repaired lineage."
       ],
       "quickstart": "npm ci\nnode bin/calllineage.mjs version  # CLI; see README for verify/repair input JSON",
       "language": "JavaScript",
@@ -945,7 +945,7 @@
         "migrate serialized LangGraph checkpoints"
       ],
       "context": [
-        "Long-running agents store paused threads as serialized LangGraph checkpoints. Upgrading LangGraph, its checkpoint serializer, or the graph schema can make a paused thread fail to resume — or silently turn a typed Pydantic state object into a plain dict that breaks the next node. threadferry scans checkpoint databases read-only, statically classifies each thread as SAFE, REPAIRABLE, or BROKEN against a target graph/serializer…"
+        "Long-running agents store paused threads as serialized LangGraph checkpoints. Upgrading LangGraph, its checkpoint serializer, or the graph schema can make a paused thread fail to resume — or silently turn a typed Pydantic state object into a plain dict that breaks the next node. threadferry scans checkpoint databases read-only, statically classifies each thread as SAFE, REPAIRABLE, or BROKEN against a target graph/serializer and produces copy-only repair plans."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run threadferry version",
       "language": "Python",
@@ -973,7 +973,7 @@
         "need compliant but useful agent traces"
       ],
       "context": [
-        "AI applications want traces with latency, model identity, token usage, tool execution and errors, while privacy policies often prohibit prompts, model outputs, tool arguments, tool schemas, retrieval documents or invocation parameters. OpenInference's masking controls interact and duplicate data across span attributes. TraceTrim measures those interactions with real instrumentation, emits the environment-variable…"
+        "AI applications want traces with latency, model identity, token usage, tool execution and errors, while privacy policies often prohibit prompts, model outputs, tool arguments, tool schemas, retrieval documents or invocation parameters. OpenInference's masking controls interact and duplicate data across span attributes. TraceTrim measures those interactions with real instrumentation, emits the environment-variable configuration that satisfies a privacy policy with the most diagnostics retained, and reports when native masking cannot satisfy it."
       ],
       "quickstart": "uv sync --extra dev\nuv run tracetrim solve policies/satisfiable/sat-a1.yaml",
       "language": "Python",
@@ -1003,7 +1003,7 @@
         "restore did not recover the prior state"
       ],
       "context": [
-        "undoproof drives real coding-agent CLIs (OpenCode, Gemini CLI, Cline) with a scripted local mock model against disposable git repositories, invokes each agent's real undo entry point, and compares the repository before and after undo (existence, type, content SHA-256, mode, symlink target). It reports lost paths, restores failures, and protected-path violations, and separates cited reproductions, candidate bugs, documented…"
+        "undoproof drives real coding-agent CLIs (OpenCode, Gemini CLI, Cline) with a scripted local mock model against disposable git repositories, invokes each agent's real undo entry point, and compares the repository before and after undo (existence, type, content SHA-256, mode, symlink target). It reports lost paths, restores failures, and protected-path violations, and separates cited reproductions, candidate bugs, documented behavior and unsupported cases."
       ],
       "quickstart": "uv sync --locked\nuv run undoproof scan /path/to/repo",
       "language": "Python",
@@ -1118,7 +1118,7 @@
         "training batch mixes unrelated examples"
       ],
       "context": [
-        "Packed training rows can silently share attention masks, caches, or recurrent/SSM states across document boundaries. docbleed runs deterministic probes with tiny random-init Transformers models (config-only, no downloaded weights), compares packed/padded document outputs against isolated document outputs, and returns LEAK, SAFE, or UNKNOWN (fail-closed for unsupported/CUDA-only paths). It includes reproductions of four cited…"
+        "Packed training rows can silently share attention masks, caches, or recurrent/SSM states across document boundaries. docbleed runs deterministic probes with tiny random-init Transformers models (config-only, no downloaded weights), compares packed/padded document outputs against isolated document outputs, and returns LEAK, SAFE, or UNKNOWN (fail-closed for unsupported/CUDA-only paths). It includes reproductions of four cited issues and a boundary-safe loss fix verified in fresh containers."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run docbleed version",
       "language": "Python",
@@ -1147,7 +1147,7 @@
         "out-of-fold features computed on full data"
       ],
       "context": [
-        "Target encoding creates one numeric feature per categorical column using the target. A common pipeline computes out-of-fold target encodings once across the whole dataset and then slices those features inside a different outer cross-validation loop. Every row may look “out-of-fold” for itself, yet outer-training rows can still have encodings computed from outer-validation labels. FoldFence exposes that dependency with…"
+        "Target encoding creates one numeric feature per categorical column using the target. A common pipeline computes out-of-fold target encodings once across the whole dataset and then slices those features inside a different outer cross-validation loop. Every row may look “out-of-fold” for itself, yet outer-training rows can still have encodings computed from outer-validation labels. FoldFence exposes that dependency with cell-level witnesses and verified fold-local repairs."
       ],
       "quickstart": "uv sync --all-extras\nuv run foldfence list-datasets",
       "language": "Python",
@@ -1232,7 +1232,7 @@
       ],
       "context": [
         "Verify the learning-rate schedule distributed training actually uses.",
-        "LRClock replays a small YAML training configuration through the real pinned PyTorch scheduler and Hugging Face Accelerate AcceleratedScheduler implementations in-process, records the learning rate after every optimizer update event, and checks when warmup peaks and the minimum learning rate is first reached in applied optimizer-update units. It detects schedules whose constructor arguments do not realize the declared intent…"
+        "LRClock replays a small YAML training configuration through the real pinned PyTorch scheduler and Hugging Face Accelerate AcceleratedScheduler implementations in-process, records the learning rate after every optimizer update event, and checks when warmup peaks and the minimum learning rate is first reached in applied optimizer-update units. It detects schedules whose constructor arguments do not realize the declared intent, and reports where warmup or minimum learning rate diverges."
       ],
       "quickstart": "uv sync --extra dev\nuv run lrclock simulate examples/cosine_world4_unscaled_faulty.yaml \\\n  --csv /tmp/timeline.csv --html /tmp/timeline.html",
       "language": "Python",
@@ -1262,7 +1262,7 @@
       ],
       "context": [
         "Show which tokens in a packed training sequence can attend to each other under the attention/mask configuration actually selected — before an example silently influences another.",
-        "Packed training concatenates multiple examples into one sequence. Isolation depends on the interaction between the collator's metadata (position ids, seq_idx, attention mask) and the model's attention implementation. PackFence reconstructs the effective attention connectivity for a declared layout using real pinned Transformers masking utilities, verifies it numerically with PyTorch CPU scaled-dot-product attention on…"
+        "Packed training concatenates multiple examples into one sequence. Isolation depends on the interaction between the collator's metadata (position ids, seq_idx, attention mask) and the model's attention implementation. PackFence reconstructs the effective attention connectivity for a declared layout using real pinned Transformers masking utilities, verifies it numerically with PyTorch CPU scaled-dot-product attention on synthetic batches and verifies repairs that isolate examples."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run packfence analyze --segments 6,6",
       "language": "Python",
@@ -1291,7 +1291,7 @@
         "pruning policy behaves differently on replay"
       ],
       "context": [
-        "Replay real Optuna pruning policies (MedianPruner, PercentilePruner, ThresholdPruner, NopPruner) over recorded LCBench learning curves and Optuna SQLite studies. PruneReplay measures how much measured training time a policy saves against the final-validation-accuracy regret it causes, recommends policies constrained by an explicit regret budget on held-out trial orders, and explicitly flags censored histories where…",
+        "Replay real Optuna pruning policies (MedianPruner, PercentilePruner, ThresholdPruner, NopPruner) over recorded LCBench learning curves and Optuna SQLite studies. PruneReplay measures how much measured training time a policy saves against the final-validation-accuracy regret it causes, recommends policies constrained by an explicit regret budget on held-out trial orders, and explicitly flags censored histories where counterfactual outcomes are unknown.",
         "No model training is performed and no model weights are downloaded. The experiment replays recorded scalar curves on CPU."
       ],
       "quickstart": "uv sync --extra dev\nuv run prunereplay version",
@@ -1349,7 +1349,7 @@
         "locate unsafe checkpointed regions"
       ],
       "context": [
-        "RecomputeGuard is a small, CPU-only diagnostic library, CLI and pytest helper. It compares ordinary execution against torch.utils.checkpoint execution for parameter-free synthetic blocks and reports value-level parity across:",
+        "RecomputeGuard is a small, CPU-only diagnostic library, CLI and pytest helper. It compares ordinary execution against torch.utils.checkpoint execution for parameter-free synthetic blocks and reports value-level parity across forward outputs, gradients, buffers, RNG state, mutable module state and input tensors.",
         "It never relies on shape or metadata equality alone. For a failing multi-region graph it localizes the likely unsafe checkpoint region by single-region and leave-one-out ablation, then searches a bounded set of alternative checkpoint configurations and recommends only alternatives that pass forward, gradient and buffer parity over five fresh seeds against the ordinary reference."
       ],
       "quickstart": "uv sync --frozen\nuv run recomputeguard check --scenario dropout --seed 0",
@@ -1378,8 +1378,8 @@
         "episode boundary value is off"
       ],
       "context": [
-        "A vectorized environment can return the next episode's initial observation on the step an episode ends. Depending on the autoreset mode, the collector must take the final observation from the returned observation, info[\"final_obs\"], info[\"terminal_observation\"], or its own copied observation. Time-limit truncation must bootstrap from the terminal observation; true termination must not bootstrap. Getting this wrong produces…",
-        "resetledger provides deterministic Gymnasium probe environments whose int64 observations uniquely encode (env_id, episode_id, timestep, tag), framework adapters for native Gymnasium SyncVectorEnv (all three autoreset modes) and Stable-Baselines3 DummyVecEnv / ReplayBuffer, a callback/record adapter for custom collectors, a deterministic arithmetic value function for reference TD targets, and a pytest plugin that reports the…"
+        "A vectorized environment can return the next episode's initial observation on the step an episode ends. Depending on the autoreset mode, the collector must take the final observation from the returned observation, info[\"final_obs\"], info[\"terminal_observation\"], or its own copied observation. Time-limit truncation must bootstrap from the terminal observation; true termination must not bootstrap. Getting this wrong produces plausible-looking arrays and silently wrong TD targets.",
+        "resetledger provides deterministic Gymnasium probe environments whose int64 observations uniquely encode (env_id, episode_id, timestep, tag), framework adapters for native Gymnasium SyncVectorEnv (all three autoreset modes) and Stable-Baselines3 DummyVecEnv / ReplayBuffer, a callback/record adapter for custom collectors, a deterministic arithmetic value function for reference TD targets, and a pytest plugin that reports the first corrupted transition and the expected correction."
       ],
       "quickstart": "uv sync --extra dev\nuv run resetledger demo             # audit a correct and a faulty collector",
       "language": "Python",
@@ -1407,7 +1407,7 @@
       ],
       "context": [
         "Metadata-only preflight for PyTorch distributed checkpoint restores: see what each destination rank will copy, discard, convert and materialise — and choose a cheaper layout before running the restore.",
-        "Given a source checkpoint manifest and a destination layout manifest, reshardscope independently computes DCP-style read intersections per rank, logical destination bytes, materialised source bytes, amplification, dtype conversions and key-policy violations. It matches PyTorch's real DefaultLoadPlanner read items exactly on the frozen 180-layout matrix, measures real FileSystemReader materialisation on 48 instrumented CPU…"
+        "Given a source checkpoint manifest and a destination layout manifest, reshardscope independently computes DCP-style read intersections per rank, logical destination bytes, materialised source bytes, amplification, dtype conversions and key-policy violations. It matches PyTorch's real DefaultLoadPlanner read items exactly on the frozen 180-layout matrix, measures real FileSystemReader materialisation on 48 instrumented CPU runs and emits preflight plans with cost estimates."
       ],
       "quickstart": "uv sync --locked\nuv run reshardscope plan --source examples/source.json --dest examples/destination.json",
       "language": "Python",
@@ -1464,7 +1464,7 @@
         "load_state_dict accepted a mismatched layout"
       ],
       "context": [
-        "A model refactor can reorder identically shaped parameters, rebuild optimizer parameter groups, or reorganize modules. Model weights may load correctly while saved optimizer state (exp_avg, exp_avg_sq, momentum buffers, step counters) attaches to the wrong parameters. PyTorch's native Optimizer.load_state_dict() zips saved and current flattened parameter lists by position without checking parameter identity, so training can…",
+        "A model refactor can reorder identically shaped parameters, rebuild optimizer parameter groups, or reorganize modules. Model weights may load correctly while saved optimizer state (exp_avg, exp_avg_sq, momentum buffers, step counters) attaches to the wrong parameters. PyTorch's native Optimizer.load_state_dict() zips saved and current flattened parameter lists by position without checking parameter identity, so training can silently continue with the wrong optimizer state.",
         "SlotGuard compares metadata-only manifests (names, aliases, shapes, dtypes, parameter-group membership, optimizer-state layout) before training resumes. It reports whether a layout is UNSAFE_RESUME, SAFE, or AMBIGUOUS, and emits a verified slot permutation or an explicit abstention. It never reads model weights in the inspect, compare, or plan CLI paths."
       ],
       "quickstart": "uv sync\nuv run slotguard inspect examples/swap/saved.json",
@@ -1493,7 +1493,7 @@
         "downstream code broadcasts the wrong way"
       ],
       "context": [
-        "torch.squeeze(x) with no dim removes every size-1 dimension, including a batch dimension of 1, a singleton channel/sequence axis, spatial singleton axes, or several axes at once. A pipeline that calls squeeze() on a batch of one silently returns an unbatched tensor with no error or warning. squeezebatch executes real CPU PyTorch squeeze calls, compares expected removed axes/shapes with an independent oracle, detects…",
+        "torch.squeeze(x) with no dim removes every size-1 dimension, including a batch dimension of 1, a singleton channel/sequence axis, spatial singleton axes, or several axes at once. A pipeline that calls squeeze() on a batch of one silently returns an unbatched tensor with no error or warning. squeezebatch executes real CPU PyTorch squeeze calls, compares expected removed axes/shapes with an independent oracle, detects silent axis removal and provides an explicit-axis safe squeeze.",
         "Python 3.12 package pinned to torch==2.9.1+cpu from the PyTorch CPU index, CPU-only, deterministic, no runtime network, no model weights, no GPU."
       ],
       "quickstart": "uv sync --extra dev\nuv run squeezebatch version",
@@ -1524,9 +1524,9 @@
       ],
       "context": [
         "Catch Hugging Face datasets training runs that silently reuse stale .map() cache results after preprocessing code changes.",
-        "datasets fingerprints a .map() callable with dill. A callable imported from your own module is serialised by reference (module + qualified name), so editing its body, a helper it calls, a class/method or a module constant does not change the fingerprint, and the previous Arrow cache is loaded without a warning (issues #3297, #9213). stalemap computes a second fingerprint over project-local code, callable state and the map…"
+        "datasets fingerprints a .map() callable with dill. A callable imported from your own module is serialised by reference (module + qualified name), so editing its body, a helper it calls, a class/method or a module constant does not change the fingerprint, and the previous Arrow cache is loaded without a warning (issues #3297, #9213). stalemap computes a second fingerprint over project-local code, callable state and the map call contract, then refuses to load a cache whose recorded fingerprint does not match current code."
       ],
-      "quickstart": "uv sync --extra dev\nimport stalemap\nguard = stalemap.install()   # patch Dataset.map before your first map call\nfrom datasets import load_from_disk\nimport preprocess            # your project-local preprocessing module\nds = load_from_disk(\"data/my_dataset\")\nprocessed = ds.map(preprocess.transform, batched=True)",
+      "quickstart": "uv sync --extra dev\nuv run python experiments/check_gate.py --check --require-pass",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/stalemap",
       "release": "https://github.com/openbenchwork/stalemap/releases/tag/v0.1.0",
@@ -1552,7 +1552,7 @@
         "compile cache misses on new input sizes"
       ],
       "context": [
-        "WarmSet takes a weightless functional PyTorch workload plus discovery inputs, finds the small set of ordered representative inputs that covers the workload's real TorchDynamo guard classes, minimizes the sequence by fresh replay, emits an executable Python warmup function, and verifies it on 30 held-out validation inputs in a fresh process. Validation counts every backend compilation and every invocation with fullgraph=True…"
+        "WarmSet takes a weightless functional PyTorch workload plus discovery inputs, finds the small set of ordered representative inputs that covers the workload's real TorchDynamo guard classes, minimizes the sequence by fresh replay, emits an executable Python warmup function, and verifies it on 30 held-out validation inputs in a fresh process. Validation counts every backend compilation and every invocation with fullgraph=True, dynamic=True and an instrumented eager backend on CPU."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run warmset list",
       "language": "Python",
@@ -1610,10 +1610,10 @@
         "mixed int and float batch corrupts values"
       ],
       "context": [
-        "torch.utils.data.default_collate chooses the output dtype of a Python scalar batch from the first element's type. If the first sample is a Python int and a later sample is a Python float, the collated tensor is torch.float32 rather than torch.float64:",
+        "torch.utils.data.default_collate chooses the output dtype of a Python scalar batch from the first element's type. If the first sample is a Python int and a later sample is a Python float, the collated tensor is torch.float32 rather than torch.float64.",
         "Python float carries IEEE-754 binary64 precision and large Python ints exceed float32's 24-bit significand. A DataLoader can therefore silently change features or labels before the training step, with no error or warning, and the hazard depends on batch composition and sample order."
       ],
-      "quickstart": "uv sync --locked --extra dev\nuv run collatecast scan batch.json",
+      "quickstart": "uv sync --locked --extra dev\nprintf '%s\\n' '{\"samples\":[16777217,2.5]}' | uv run collatecast scan -",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/collatecast",
       "release": "https://github.com/openbenchwork/collatecast/releases/tag/v0.1.0",
@@ -1639,7 +1639,7 @@
         "model silently kept random parameters"
       ],
       "context": [
-        "keymute runs real CPU PyTorch load_state_dict semantics on tiny deterministic nn.Module models and state dicts, compares every target tensor against an independent key/value oracle, audits key/shape/dtype/rename compatibility, and offers checked_load_state_dict with explicit optional rename maps that either restores every expected tensor exactly or raises structured StateKeyError with zero target mutation before touching the…"
+        "keymute runs real CPU PyTorch load_state_dict semantics on tiny deterministic nn.Module models and state dicts, compares every target tensor against an independent key/value oracle, audits key/shape/dtype/rename compatibility, and offers checked_load_state_dict with explicit optional rename maps that either restores every expected tensor exactly or raises structured StateKeyError with zero target mutation before touching the model parameters."
       ],
       "quickstart": "uv sync --extra dev\nuv run keymute audit package.json",
       "language": "Python",
@@ -1670,7 +1670,7 @@
         "PyTorch optimizer state_dict() stores per-parameter state by positional indices, and Optimizer.load_state_dict() restores by position — not by model parameter name. Reordering, renaming, or reconstructing a model while shapes still match can silently attach Adam/AdamW/SGD step, exp-average, or momentum tensors to the wrong named parameters without raising an error.",
         "OptOrder audits explicit [name per optimizer parameter] provenance against saved provenance and current model names, reports per-parameter expected vs actual identity, and aligns state dictionaries exactly by unique names. It rejects/abstains when provenance is missing/ambiguous or shapes conflict."
       ],
-      "quickstart": "uv sync --locked --extra dev\nfrom optorder import (\n    TinyLinearStack,\n    align_manifest,\n    audit_manifest,\n    build_manifest,\n    load_optimizer_state,\n    make_optimizer,\n    model_provenance,",
+      "quickstart": "uv sync --locked --extra dev\nuv run python experiments/check_gate.py --check",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/optorder",
       "release": "https://github.com/openbenchwork/optorder/releases/tag/v0.1.0",
@@ -1729,7 +1729,7 @@
       ],
       "context": [
         "Kill real CPU training jobs during checkpoint saves, then check what they actually resume from.",
-        "tornsave builds a tiny deterministic model whose weights, optimizer state and trainer state all encode the step number. It runs real pinned stack adapters (PyTorch Lightning, Hugging Face Transformers Trainer, Accelerate, and torch.distributed.checkpoint), discovers every file-changing syscall in a save window with strace, kills the process at each save system call, and classifies whether a restart resumes the newest complete…"
+        "tornsave builds a tiny deterministic model whose weights, optimizer state and trainer state all encode the step number. It runs real pinned stack adapters (PyTorch Lightning, Hugging Face Transformers Trainer, Accelerate, and torch.distributed.checkpoint), discovers every file-changing syscall in a save window with strace, kills the process at each save system call, and classifies whether a restart resumes the newest complete checkpoint or fails safely."
       ],
       "quickstart": "uv sync --frozen --extra dev\nuv run pytest -q  # includes real crash-point tests",
       "language": "Python",
@@ -1758,7 +1758,7 @@
       ],
       "context": [
         "Python lists and dicts held by a dataset can be copied into every DataLoader worker by reference-count copy-on-write (fork) or dataset pickling (forkserver/spawn), until Linux kills the job (PyTorch #13246). workerbloat:",
-        "1. measures real worker private/shared/PSS memory from /proc/<pid>/smaps_rollup at 2 and 4 workers and predicts 8-worker (or any target) memory with a calibrated model; 2. attributes the culprit field by swapping fields to shared representations one at a time and measuring the private-memory saving; 3. generates a shared-memory / structured-array fix and verifies both the private-growth reduction and byte-identical samples…"
+        "1. measures real worker private/shared/PSS memory from /proc/<pid>/smaps_rollup at 2 and 4 workers and predicts 8-worker (or any target) memory with a calibrated model; 2. attributes the culprit field by swapping fields to shared representations one at a time and measuring the private-memory saving; 3. generates a shared-memory / structured-array fix and verifies both the private-growth reduction and byte-identical samples over a full epoch."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run workerbloat version",
       "language": "Python",
@@ -1787,7 +1787,7 @@
         "tie or missing value handling differs"
       ],
       "context": [
-        "Both pinned NumPy 2.5.5 and PyTorch 2.9.1+cpu argmax treat NaN as a winner: on [1.0, NaN, 2.0] they return index 1 (the NaN), not index 2 (the maximum non-NaN/finite value). A single NaN logit or metric row can therefore make a predicted class or selected row arbitrary with no warning. argmaxnan runs the real default APIs on deterministic CPU arrays, compares them against an independent double oracle, reports exact affected…",
+        "Both pinned NumPy 2.5.5 and PyTorch 2.9.1+cpu argmax treat NaN as a winner: on [1.0, NaN, 2.0] they return index 1 (the NaN), not index 2 (the maximum non-NaN/finite value). A single NaN logit or metric row can therefore make a predicted class or selected row arbitrary with no warning. argmaxnan runs the real default APIs on deterministic CPU arrays, compares them against an independent double oracle, reports exact affected positions and provides a NaN-safe repair.",
         "CPU-only, synthetic arrays, no model weights, GPUs, paid APIs, secrets, or runtime network."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run argmaxnan scan '[1.0, \"NaN\", 2.0]' --library numpy",
@@ -1817,7 +1817,7 @@
         "boolean column parsed incorrectly"
       ],
       "context": [
-        "NumPy/Pandas truthiness is not semantic parsing. NaN becomes True, non-empty strings such as \"False\", \"0\", and \"no\" become True, None/missing cells can become False or True depending on container/coercion, and non-finite or non-binary numbers silently collapse to a Boolean. boolcast audits the real pinned casts with exact cell paths/reasons and offers a strict converter that accepts only actual booleans, finite numeric 0/1…"
+        "NumPy/Pandas truthiness is not semantic parsing. NaN becomes True, non-empty strings such as \"False\", \"0\", and \"no\" become True, None/missing cells can become False or True depending on container/coercion, and non-finite or non-binary numbers silently collapse to a Boolean. boolcast audits the real pinned casts with exact cell paths/reasons and offers a strict converter that accepts only actual booleans, finite numeric 0/1 values, and rejects everything else."
       ],
       "quickstart": "uv sync --extra dev\nuv run boolcast scan data.json",
       "language": "Python",
@@ -1846,7 +1846,7 @@
         "min larger than max was accepted"
       ],
       "context": [
-        "np.clip(x, min, max) and torch.clamp(x, min=..., max=...) do not require min <= max and do not reject NaN bounds. A swapped calibration or misconfigured percentile silently collapses an entire tensor to the upper bound (or all NaN) while shapes and training continue. clipbounds audits real NumPy/PyTorch clipping paths against an independent bounds/clipping oracle, detects invalid-bound collapse, and provides safe_clip for…"
+        "np.clip(x, min, max) and torch.clamp(x, min=..., max=...) do not require min <= max and do not reject NaN bounds. A swapped calibration or misconfigured percentile silently collapses an entire tensor to the upper bound (or all NaN) while shapes and training continue. clipbounds audits real NumPy/PyTorch clipping paths against an independent bounds/clipping oracle, detects invalid-bound collapse, and provides safe_clip for validated bounds."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run clipbounds scan examples/valid.json",
       "language": "Python",
@@ -1876,9 +1876,9 @@
         "uncertainty looks smaller than it is"
       ],
       "context": [
-        "For the same numeric array, NumPy np.std/np.var default to population ddof=0, Pandas DataFrame.std/var default to sample ddof=1, and PyTorch torch.std/var default to correction=1 (ddof=1). Code ported between libraries or mixing them in metrics can silently change scales and uncertainty, especially for small batches. ddofgap executes all three real implementations on deterministic arrays, compares them with an independent…"
+        "For the same numeric array, NumPy np.std/np.var default to population ddof=0, Pandas DataFrame.std/var default to sample ddof=1, and PyTorch torch.std/var default to correction=1 (ddof=1). Code ported between libraries or mixing them in metrics can silently change scales and uncertainty, especially for small batches. ddofgap executes all three real implementations on deterministic arrays, compares them with an independent oracle and provides explicit-ddof wrappers."
       ],
-      "quickstart": "uv sync --extra dev\nimport numpy as np\nimport pandas as pd\nimport torch\nfrom ddofgap import AbstentionError, consistent_std, consistent_var, oracle_reduce\nx = np.array([[1.0, 2.0, 4.0], [3.0, 5.0, 8.0]], dtype=np.float64)\nconsistent_std(x, ddof=0, axis=0)          # oracle-exact ndarray, float64\nconsistent_var(x, ddof=1, axis=1)          # oracle-exact ndarray, float64\nconsistent_std(torch.tensor(x), ddof=1, axis=0)   # CPU tensor, same dtype",
+      "quickstart": "uv sync --extra dev\nuv run python experiments/check_gate.py --check",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/ddofgap",
       "release": "https://github.com/openbenchwork/ddofgap/releases/tag/v0.1.0",
@@ -1904,7 +1904,7 @@
         "missing values silently drop rows"
       ],
       "context": [
-        "DataFrame.dropna() defaults to how=\"any\" across every column. A pipeline that only requires key/label columns can silently lose many rows because an optional feature or payload column is missing; conversely how=\"all\" can keep rows with no required key. dropany executes real pandas dropna paths on deterministic CPU tables, compares against an independent pure-Python row-mask oracle, attributes excess deletions to columns, and…",
+        "DataFrame.dropna() defaults to how=\"any\" across every column. A pipeline that only requires key/label columns can silently lose many rows because an optional feature or payload column is missing; conversely how=\"all\" can keep rows with no required key. dropany executes real pandas dropna paths on deterministic CPU tables, compares against an independent pure-Python row-mask oracle, attributes excess deletions to columns, and provides an explicit required-column guard.",
         "CPU-only, synthetic tables, no model weights, GPUs, paid APIs, secrets, or runtime network. Pinned Python 3.12, pandas==3.1.2, numpy==2.5.5."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run dropany scan '{\"columns\":[\"key\",\"label\",\"feature\"],\"rows\":[[\"a\",1,null],[\"b\",2,3.0]]}' \\\n  --required key,label --policy any",
@@ -1933,7 +1933,7 @@
         "grouped sums lose records silently"
       ],
       "context": [
-        "DataFrame.groupby(...) defaults to dropna=True, so rows and entire groups whose key is NaN, None, or NaT disappear from sums, counts, means, sizes, and evaluation slices without warning. groupdrop executes real pinned pandas groupby/agg operations, compares them with an independent grouped-row oracle, reports exact dropped keys/rows/groups and aggregate differences, and provides checked_groupby, which requires an explicit…"
+        "DataFrame.groupby(...) defaults to dropna=True, so rows and entire groups whose key is NaN, None, or NaT disappear from sums, counts, means, sizes, and evaluation slices without warning. groupdrop executes real pinned pandas groupby/agg operations, compares them with an independent grouped-row oracle, reports exact dropped keys/rows/groups and aggregate differences, and provides checked_groupby, which requires an explicit dropna policy."
       ],
       "quickstart": "uv sync --extra dev\nuv run groupdrop scan table.json --keys user --agg sum",
       "language": "Python",
@@ -1962,7 +1962,7 @@
       ],
       "context": [
         "Detect integer columns silently coerced to float64 by pandas CSV/JSON schema inference, report corrupted large IDs, and provide a lossless schema-preserving loader.",
-        "Pandas infers float64 for an integer column that contains a missing cell. Large identifiers above 2^53 then round to nearby representable floats and can collide—even though the input contained exact integers. A join or train/validation split keyed by such an ID can silently merge or misassign records. idfloat loads the same CSV/JSON tables with real pinned pandas and an independent exact-token oracle, reports every coerced…"
+        "Pandas infers float64 for an integer column that contains a missing cell. Large identifiers above 2^53 then round to nearby representable floats and can collide—even though the input contained exact integers. A join or train/validation split keyed by such an ID can silently merge or misassign records. idfloat loads the same CSV/JSON tables with real pinned pandas and an independent exact-token oracle, reports every coerced cell and provides a lossless loader."
       ],
       "quickstart": "uv sync --locked\nuv run idfloat scan table.csv",
       "language": "Python",
@@ -1990,7 +1990,7 @@
         "CSV round-trip lost index semantics"
       ],
       "context": [
-        "Pandas DataFrame.to_csv() writes the index by default. With an unnamed index this injects a leading empty header that default read_csv() exposes as Unnamed: 0; with a named index default read_csv() turns it into a data column and resets the index to RangeIndex; index=False drops a meaningful index. indexleak audits real pandas write/read pairs with an independent frame + CSV-token oracle and provides an explicit-policy…"
+        "Pandas DataFrame.to_csv() writes the index by default. With an unnamed index this injects a leading empty header that default read_csv() exposes as Unnamed: 0; with a named index default read_csv() turns it into a data column and resets the index to RangeIndex; index=False drops a meaningful index. indexleak audits real pandas write/read pairs with an independent frame + CSV-token oracle and emits policy-explicit lossless CSV."
       ],
       "quickstart": "uv sync --extra dev\nuv run indexleak scan /tmp/frame.json",
       "language": "Python",
@@ -2021,7 +2021,7 @@
       "context": [
         "Python's default json.dumps emits bare NaN, Infinity and -Infinity, which Python's default json.loads accepts but strict RFC 8259 consumers reject. jsonfinite audits Python/NumPy payloads, reports the exact paths of non-finite values, and produces strict JSON that preserves every finite number and the nested structure/order exactly."
       ],
-      "quickstart": "uv sync --extra dev\nfrom jsonfinite import audit_payload, parse_strict, strict_dumps\npayload = {\"loss\": float(\"nan\"), \"metrics\": [1.5, float(\"inf\")]}\naudit = audit_payload(payload)\nassert audit.status == \"nonfinite\"\nassert audit.nonfinite_paths == [\"/loss\", \"/metrics/1\"]\ntext = strict_dumps(payload)              # sentinel mode (default)\nassert parse_strict(text) == {\n    \"loss\": {\"$nonfinite\": \"NaN\"},",
+      "quickstart": "uv sync --extra dev\necho '{\"loss\": NaN, \"step\": 1}' | uv run jsonfinite audit",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/jsonfinite",
       "release": "https://github.com/openbenchwork/jsonfinite/releases/tag/v0.1.0",
@@ -2047,7 +2047,7 @@
         "control pandas missing-value tokens"
       ],
       "context": [
-        "pandas read_csv / read_table default options treat many ordinary strings (NA, NaN, null, None, N/A, -nan, case variants and more) as missing values, including in string/category columns and even when quoted. naguard parses the same input with an independent raw-token oracle, executes the real pinned pandas readers (default and explicit safe options), reports every literal non-empty token coerced to NaN at cell level, counts…"
+        "pandas read_csv / read_table default options treat many ordinary strings (NA, NaN, null, None, N/A, -nan, case variants and more) as missing values, including in string/category columns and even when quoted. naguard parses the same input with an independent raw-token oracle, executes the real pinned pandas readers (default and explicit safe options), reports every literal non-empty token coerced to NaN at cell level, counts lost tokens and categories, and provides a lossless reader with an explicit missing-token policy."
       ],
       "quickstart": "uv sync --frozen\nuv run naguard scan data.csv",
       "language": "Python",
@@ -2103,8 +2103,8 @@
         "aggregation silently changed data meaning"
       ],
       "context": [
-        "pandas.pivot_table(..., aggfunc='mean') is the default. When (index, column) key pairs are not unique, it silently averages multiple rows into one cell, dropping individual observations and blending unintended duplicates with no error or warning:",
-        "pivotmean executes real pandas pivot operations, independently groups source rows to compute expected counts/means/values and report exact duplicate group keys/sizes/values, detects implicit default-mean averaging, and provides checked_pivot_table requiring an explicit aggfunc policy or a require_unique=True duplicate-forbidding declaration. The guard raises a structured DuplicateKeyError on ambiguous duplicate groups…"
+        "pandas.pivot_table(..., aggfunc='mean') is the default. When (index, column) key pairs are not unique, it silently averages multiple rows into one cell, dropping individual observations and blending unintended duplicates with no error or warning.",
+        "pivotmean executes real pandas pivot operations, independently groups source rows to compute expected counts/means/values and report exact duplicate group keys/sizes/values, detects implicit default-mean averaging, and provides checked_pivot_table requiring an explicit aggfunc policy or a require_unique=True duplicate-forbidding declaration. The guard raises a structured DuplicateKeyError on ambiguous duplicate groups instead of silently averaging them."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run pivotmean scan table.json",
       "language": "Python",
@@ -2134,10 +2134,10 @@
         "need explicit rounding mode"
       ],
       "context": [
-        "Python round, NumPy np.round, and PyTorch torch.round default to round-half-to-even (banker's rounding). ML preprocessing, quantization, binning, label rounding, and metric formatting often assume half-up or half-away-from-zero; exact ties such as 2.5, 0.5, and -2.5 silently round to the nearest even value instead of away/up, shifting bin indices or quantized labels. RoundBank exposes explicit modes (half_even, half_up…",
+        "Python round, NumPy np.round, and PyTorch torch.round default to round-half-to-even (banker's rounding). ML preprocessing, quantization, binning, label rounding, and metric formatting often assume half-up or half-away-from-zero; exact ties such as 2.5, 0.5, and -2.5 silently round to the nearest even value instead of away/up, shifting bin indices or quantized labels. RoundBank exposes explicit modes (half_even, half_up, half_away, floor, ceil and trunc) and verifies them against an exact oracle.",
         "CPU-only, deterministic, tiny synthetic arrays: no model weights, GPU, paid APIs, or network at runtime."
       ],
-      "quickstart": "uv sync --locked --extra dev\nimport numpy as np\nimport torch\nfrom roundbank import RoundingRefused, explicit_round, oracle_round_scalar, scan_rounding_case\noracle_round_scalar(2.5, \"half_even\")   # 2\noracle_round_scalar(2.5, \"half_up\")     # 3 (ties toward +infinity)\noracle_round_scalar(-2.5, \"half_away\")  # -3 (ties away from zero)\na = np.array([[2.5, -2.5], [0.25, 0.75]], dtype=np.float32)\nexplicit_round(a, \"half_away\")           # dtype/shape preserved, [[3, -3], [0, 1]]",
+      "quickstart": "uv sync --locked --extra dev\nuv run roundbank round --values-json '[2.5, -2.5, 0.25]' --container numpy --mode half_even",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/roundbank",
       "release": "https://github.com/openbenchwork/roundbank/releases/tag/v0.1.0",
@@ -2218,7 +2218,7 @@
         "need deterministic order with a tie report"
       ],
       "context": [
-        "Ranking and evaluation code frequently calls numpy.argsort (default quicksort, unstable) or numpy.argpartition on scores with ties. Equal scores can come back in algorithm-dependent order, and a top-k cut through a tied score group can select different candidate identities depending on the sorting or partitioning path. tierank audits real NumPy paths against an independent descending-score / original-index oracle, classifies…"
+        "Ranking and evaluation code frequently calls numpy.argsort (default quicksort, unstable) or numpy.argpartition on scores with ties. Equal scores can come back in algorithm-dependent order, and a top-k cut through a tied score group can select different candidate identities depending on the sorting or partitioning path. tierank audits real NumPy paths against an independent descending-score / original-index oracle, classifies tie instability and returns deterministic lexicographic top-k ordering."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run tierank scan examples/tied_scores.json --k 3",
       "language": "Python",
@@ -2269,7 +2269,7 @@
       "ecosystem": [
         "COCO",
         "Albumentations",
-        "torchvision"
+        "TorchVision"
       ],
       "symptoms": [
         "object detection sees unlabelled fragments after augmentation",
@@ -2277,7 +2277,7 @@
         "tune crop filtering thresholds"
       ],
       "context": [
-        "CropDebt tracks an independent geometric record of every original COCO instance polygon through each crop, measures how much of the original mask remains visible after the augmentation backend discards its label, aggregates the debt by class and COCO size bucket, and searches filtering thresholds on a tuning split before evaluating on a held-out split with identical crop seeds. It uses annotation polygons and blank canvases…"
+        "CropDebt tracks an independent geometric record of every original COCO instance polygon through each crop, measures how much of the original mask remains visible after the augmentation backend discards its label, aggregates the debt by class and COCO size bucket, and searches filtering thresholds on a tuning split before evaluating on a held-out split with identical crop seeds. It uses annotation polygons and blank canvases only, with no model weights or predictions."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run cropdebt summary",
       "language": "Python",
@@ -2307,7 +2307,7 @@
       ],
       "context": [
         "Migrate existing computer-vision annotations across image-decoder EXIF orientation changes without silently moving bounding boxes away from their objects.",
-        "Camera images may encode display rotation/reflection in EXIF metadata. Decoder upgrades (for example Ultralytics 8.4.214 adding EXIF upright handling for WebP and IMREAD_UNCHANGED) can change the coordinate frame of decoded pixels while old annotations, cached .npy arrays, and old datasets remain in the previous frame. Incorrect boxes can stay inside image bounds and pass ordinary validation. frameledger inspects image EXIF…"
+        "Camera images may encode display rotation/reflection in EXIF metadata. Decoder upgrades (for example Ultralytics 8.4.214 adding EXIF upright handling for WebP and IMREAD_UNCHANGED) can change the coordinate frame of decoded pixels while old annotations, cached .npy arrays, and old datasets remain in the previous frame. Incorrect boxes can stay inside image bounds and pass ordinary validation. frameledger inspects image EXIF orientation metadata and emits verified annotation migration plans."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run frameledger version",
       "language": "Python",
@@ -2365,9 +2365,9 @@
       ],
       "context": [
         "Catch multimodal pipelines that silently associate an image with the wrong prompt, document or generated sequence even when every tensor shape is valid.",
-        "imagebindcheck tags each logical image with a unique synthetic marker, carries integer provenance markers through flattening, batching, padding, feature grouping, expansion and reordering, and reports the first faulty stage when associations diverge. It includes a bindcheck CLI, an assertion library, Qwen2-VL/Qwen3-VL-style grouping and Transformers generation-helper adapters, a custom collator audit protocol, HTML…"
+        "imagebindcheck tags each logical image with a unique synthetic marker, carries integer provenance markers through flattening, batching, padding, feature grouping, expansion and reordering, and reports the first faulty stage when associations diverge. It includes a bindcheck CLI, an assertion library, Qwen2-VL/Qwen3-VL-style grouping and Transformers generation-helper adapters, a custom collator audit protocol, HTML expected-vs-observed diagrams, and a minimal failing request reducer."
       ],
-      "quickstart": "uv sync --extra dev\nfrom imagebindcheck import assert_identity, audit_case, run_pipeline, CaseSpec, RowSpec, ImageSpec\nfrom imagebindcheck.adapters import QwenVLGroupingAdapter, TransformersGenerationAdapter\n# Expected vs observed marker groups\nassert_identity(expected=[[101, 202], [101, 202]], observed=[[101, 202], [101, 202]])\n# A correct batch [A, B] expanded by 2 produces complete groups ABAB\nfrom imagebindcheck.models import CaseSpec, RowSpec, ImageSpec\nspec = CaseSpec(\n    case_id=\"demo\",",
+      "quickstart": "uv sync --extra dev\nuv run bindcheck matrix --reports-dir reports",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/imagebindcheck",
       "release": "https://github.com/openbenchwork/imagebindcheck/releases/tag/v0.1.0",
@@ -2421,7 +2421,7 @@
         "high-bit-depth PNG corrupted after Pillow round-trip"
       ],
       "context": [
-        "pixdepth audits PNG/TIFF images across I;16, I, F, L, and RGB modes with pinned Pillow + NumPy (CPU-only). It measures pixel-level clipping, fractional zeroing, and distinct-level collapse from Image.convert(\"RGB\") against an independent raw-array oracle, decodes supported images losslessly without rescaling, normalizes to float32 with explicit range metadata and round-trip verification, and abstains on unsupported…"
+        "pixdepth audits PNG/TIFF images across I;16, I, F, L, and RGB modes with pinned Pillow + NumPy (CPU-only). It measures pixel-level clipping, fractional zeroing, and distinct-level collapse from Image.convert(\"RGB\") against an independent raw-array oracle, decodes supported images losslessly without rescaling, normalizes to float32 with explicit range metadata and round-trip verification, and abstains on unsupported modes and inputs."
       ],
       "quickstart": "uv sync --extra dev\nuv run pixdepth inspect image.png",
       "language": "Python",
@@ -2480,7 +2480,7 @@
       ],
       "context": [
         "Find the exact rows and features where ML preprocessing turns legitimate numerical zeros into missing values — then repair them with a sparse, metric-neutral transformer that keeps every zero explicit.",
-        "XGBoost interprets absent sparse entries as missing. When scikit-learn's ColumnTransformer converts dense numeric columns with legitimate zeros plus sparse one-hot categorical columns into CSR, those zeros disappear. zeroerase traces every original numeric cell through a fitted preprocessing pipeline to a real xgboost.DMatrix, detects zeros lost as missing, and provides ExplicitZeroStacker: a sparse-preserving repair…"
+        "XGBoost interprets absent sparse entries as missing. When scikit-learn's ColumnTransformer converts dense numeric columns with legitimate zeros plus sparse one-hot categorical columns into CSR, those zeros disappear. zeroerase traces every original numeric cell through a fitted preprocessing pipeline to a real xgboost.DMatrix, detects zeros lost as missing, and provides ExplicitZeroStacker: a sparse-preserving repair for mixed dense and one-hot pipelines."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run zeroerase version",
       "language": "Python",
@@ -2511,10 +2511,10 @@
       ],
       "context": [
         "Measure whether saved EPUB highlights (CFIs) still point to the intended passage after a book is revised or rebuilt.",
-        "Publishers correct typos, add forewords, merge paragraphs and regenerate EPUBs. Readers keep annotations as EPUB Canonical Fragment Identifiers (CFIs). An old CFI can fail to resolve — or, worse, resolve successfully to *unrelated text*. AnchorShelf builds controlled original/revised EPUB pairs with known passage identity, runs the real CFI implementations of EPUB.js and foliate-js in headless Chromium, and classifies every…"
+        "Publishers correct typos, add forewords, merge paragraphs and regenerate EPUBs. Readers keep annotations as EPUB Canonical Fragment Identifiers (CFIs). An old CFI can fail to resolve — or, worse, resolve successfully to *unrelated text*. AnchorShelf builds controlled original/revised EPUB pairs with known passage identity, runs the real CFI implementations of EPUB.js and foliate-js in headless Chromium, and classifies every resolved selection as Preserved, Shifted, Misattached, Lost or Ambiguous."
       ],
       "quickstart": "npm ci\nnpm run experiment  # regenerate the EPUB.js / foliate-js matrix",
-      "language": "HTML",
+      "language": "JavaScript",
       "repo": "https://github.com/openbenchwork/anchorshelf",
       "release": "https://github.com/openbenchwork/anchorshelf/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/anchorshelf/blob/v0.1.0/GATE.md",
@@ -2571,11 +2571,11 @@
         "text renders incorrectly only for some characters"
       ],
       "context": [
-        "Webfont optimization commonly splits one font into several subset files served through @font-face rules with unicode-range. Every character can remain available while the *relationships* between characters disappear: kerning pairs, mark attachment and ligatures only exist inside one font file. GlyphSeam parses the CSS and subset cmap tables, derives candidate sequences from the original font's GPOS/GSUB tables and CSS…",
+        "Webfont optimization commonly splits one font into several subset files served through @font-face rules with unicode-range. Every character can remain available while the *relationships* between characters disappear: kerning pairs, mark attachment and ligatures only exist inside one font file. GlyphSeam parses the CSS and subset cmap tables, derives candidate sequences from the original font's GPOS/GSUB tables and CSS boundaries, and verifies them with real HarfBuzz shaping.",
         "Everything ran locally on CPU with pinned open-source dependencies and pinned open-licensed static fonts. No paid APIs, GPUs, remote font fetching, or services/ports are used."
       ],
       "quickstart": "uv sync --extra dev\nuv run glyphseam fonts fetch           # download + SHA-256 verify pinned fonts into .runtime/fonts",
-      "language": "HTML",
+      "language": "Python",
       "repo": "https://github.com/openbenchwork/glyphseam",
       "release": "https://github.com/openbenchwork/glyphseam/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/glyphseam/blob/v0.1.0/GATE.md",
@@ -2600,9 +2600,9 @@
       ],
       "context": [
         "Verify that every filled PDF AcroForm field actually produces visible ink through real fill, flatten and render pipelines.",
-        "A PDF's underlying AcroForm value can be correct even when the associated text or checkbox is invisible in a viewer or absent from flattened output. inkprobe generates deterministic synthetic AcroForm PDFs, fills each form with paired baseline/changed values through two real pipelines (pypdf and PyMuPDF), rasterizes outputs with two independent renderers (PyMuPDF and PDFium via pypdfium2), and classifies per-widget visibility…"
+        "A PDF's underlying AcroForm value can be correct even when the associated text or checkbox is invisible in a viewer or absent from flattened output. inkprobe generates deterministic synthetic AcroForm PDFs, fills each form with paired baseline/changed values through two real pipelines (pypdf and PyMuPDF), rasterizes outputs with two independent renderers (PyMuPDF and PDFium via pypdfium2), and classifies per-widget visibility across fill, flatten and render outputs."
       ],
-      "quickstart": "uv sync --locked\nuv run inkprobe list [--json]",
+      "quickstart": "uv sync --locked\nuv run inkprobe list --json",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/inkprobe",
       "release": "https://github.com/openbenchwork/inkprobe/releases/tag/v0.1.0",
@@ -2694,7 +2694,7 @@
         "compute minimal supplemental static or dynamic history"
       ],
       "context": [
-        "Does an independently opened ROS 2 recording fragment contain enough TF history to process its sensor messages correctly? bagcut answers this per sensor message with real ROS 2 tooling: it compares timestamp-specific tf2 lookups in the full recording against lookups made with only the messages inside an isolated clip, classifies every difference, computes the smallest supplemental /tf_static and dynamic /tf history needed…"
+        "Does an independently opened ROS 2 recording fragment contain enough TF history to process its sensor messages correctly? bagcut answers this per sensor message with real ROS 2 tooling: it compares timestamp-specific tf2 lookups in the full recording against lookups made with only the messages inside an isolated clip, classifies every difference, computes the smallest supplemental /tf_static and dynamic /tf history needed to make the clip equivalent to the full recording."
       ],
       "quickstart": "uv sync\nuv run bagcut doctor                      # verifies pinned digest + ROS package versions",
       "language": "Python",
@@ -2751,7 +2751,7 @@
       ],
       "context": [
         "Measure how far geographic coordinates move when a deployment is missing individual PROJ transformation grids.",
-        "gridabsent copies pyproj's bundled PROJ data directory, installs pinned official PROJ grids, removes one grid at a time, samples deterministic points inside regional bounding boxes, and records the selected PROJ operations, warnings, exceptions and horizontal displacement in metres. It produces a deployment-oriented dependency manifest, JSON/CSV reports, GeoJSON and a self-contained offline HTML displacement map, with…"
+        "gridabsent copies pyproj's bundled PROJ data directory, installs pinned official PROJ grids, removes one grid at a time, samples deterministic points inside regional bounding boxes, and records the selected PROJ operations, warnings, exceptions and horizontal displacement in metres. It produces a deployment-oriented dependency manifest, JSON/CSV reports, GeoJSON and a self-contained offline HTML displacement map, with per-grid and aggregate displacement summaries."
       ],
       "quickstart": "uv sync --frozen\nuv run gridabsent download",
       "language": "Python",
@@ -2780,7 +2780,7 @@
       ],
       "context": [
         "Migrating a Kafka producer between Java, Node.js (KafkaJS), librdkafka-based clients or kafka-python can change three things independently:",
-        "1. Serialized key bytes — a serializer, schema ID, integer width or endianness change produces different bytes for the same business key. 2. Partition routing — the same bytes land in a different partition after a partitioner or partition-count change. 3. Tombstone supersession — a delete written after the migration no longer matches the old record, so the old value survives log compaction (a *stranded* record), or a later…"
+        "1. Serialized key bytes — a serializer, schema ID, integer width or endianness change produces different bytes for the same business key. 2. Partition routing — the same bytes land in a different partition after a partitioner or partition-count change. 3. Tombstone supersession — a delete written after the migration no longer matches the old record, so the old value survives log compaction (a *stranded* record), or a later update leaves two live values for one logical key."
       ],
       "quickstart": "uv sync --extra dev\nuv run keywake check fixtures/migrations/avro-schema-id-bump.json --format markdown",
       "language": "Python",
@@ -2822,7 +2822,7 @@
     {
       "slug": "nextgit-fixtures",
       "title": "Test Git libraries against Git 3.0 repositories",
-      "tagline": "Deterministic SHA-256/reftable Git 3.0 fixture matrix with a real-Git oracle, five library adapters, and an automated gate",
+      "tagline": "Test five Git library adapters against deterministic SHA-256 and reftable repositories using real Git as the reference",
       "problem": "systems",
       "category": "systems",
       "capabilities": [
@@ -2843,7 +2843,7 @@
       ],
       "context": [
         "Can your Git library read — and safely write — the repositories Git 3.0 plans to create by default?",
-        "Git 3.0 is planned to make SHA-256 object IDs and the reftable reference backend the defaults for new repositories (Git BreakingChanges, no release date announced). nextgit-fixtures generates 60 tiny deterministic Git repositories covering the four combinations of {sha1, sha256} × {files, reftable} and 15 repository states, records what real Git 2.53.0 reads from them, then runs pinned Git libraries against those repositories…"
+        "Git 3.0 is planned to make SHA-256 object IDs and the reftable reference backend the defaults for new repositories (Git BreakingChanges, no release date announced). nextgit-fixtures generates 60 tiny deterministic Git repositories covering the four combinations of {sha1, sha256} × {files, reftable} and 15 repository states, records what real Git 2.53.0 reads from them, then runs pinned Git libraries against those repositories and reports compatibility evidence."
       ],
       "quickstart": "uv sync\nuv run python experiments/generate_fixtures.py --check",
       "language": "Python",
@@ -2873,7 +2873,7 @@
       ],
       "context": [
         "Verify that a slicer's inserted pause or filament-change G-code block preserves how the unchanged downstream print is interpreted.",
-        "A short insertion can leave persistent printer-interpreter state changed (extrusion mode, positioning mode, E origin, feedrate, flow, speed factor, active tool, units). Thousands of unchanged lines after the pause can then be interpreted differently. PauseProof is a streaming, offline Python interpreter and equivalence checker for a documented subset of Marlin G-code that aligns the unchanged original commands across inserted…"
+        "A short insertion can leave persistent printer-interpreter state changed (extrusion mode, positioning mode, E origin, feedrate, flow, speed factor, active tool, units). Thousands of unchanged lines after the pause can then be interpreted differently. PauseProof is a streaming, offline Python interpreter and equivalence checker for a documented subset of Marlin G-code that aligns the unchanged original commands across inserted pauses and compares semantic effects."
       ],
       "quickstart": "uv sync\nuv run pauseproof check fixtures/regressions/cura_5130_state_left_absolute/before.gcode \\\n  fixtures/regressions/cura_5130_state_left_absolute/after.gcode \\\n  --allow-pause-extrusion-mm 5",
       "language": "Python",
@@ -2933,7 +2933,7 @@
       ],
       "context": [
         "Rehearse certificate renewal configurations against 90, 64, 45 and 6-day certificate lifetimes before Let's Encrypt's default lifetime drops to 64 days (2027-02-10) and 45 days (2028-02-16).",
-        "renewal-rehearsal parses real renewal configuration, command lines, systemd timers and crontab entries for certbot, acme.sh, lego and Caddy, then runs a deterministic calendar simulation that tracks the disk certificate (what the client renewed) separately from the served certificate (what nginx/Caddy actually presents). It models timer cadence, randomized timer delay, persistence after missed checks, deploy/reload hooks, CA…"
+        "renewal-rehearsal parses real renewal configuration, command lines, systemd timers and crontab entries for certbot, acme.sh, lego and Caddy, then runs a deterministic calendar simulation that tracks the disk certificate (what the client renewed) separately from the served certificate (what nginx/Caddy actually presents). It models timer cadence, randomized timer delay, persistence after missed checks, deploy/reload hooks, CA outages, ARI windows and rate-limit risk, then outputs JSON, CSV and Markdown reports."
       ],
       "quickstart": "uv sync --extra dev\nuv run renewal-rehearsal version",
       "language": "Python",
@@ -2945,7 +2945,7 @@
     {
       "slug": "rootkeep",
       "title": "Compare sudo and sudo-rs decisions",
-      "tagline": "Differential sudoers decision oracle: compare real classic sudo and sudo-rs in pinned containers (61 fixtures, gate passed)",
+      "tagline": "Compare classic sudo and sudo-rs policy decisions across 61 fixtures in pinned containers",
       "problem": "systems",
       "category": "systems",
       "capabilities": [
@@ -2963,7 +2963,7 @@
       ],
       "context": [
         "Differential sudoers decision oracle for the Ubuntu 26.04 classic-sudo → sudo-rs migration.",
-        "rootkeep takes a copy of a sudoers tree, parses aliases/Defaults/tags/includes, generates boundary probes for each user/host/runas/command rule, and runs the probes against real classic sudo and real sudo-rs inside digest-pinned disposable Docker containers. It reports who loses or gains access, whose password requirement/credential changes, and what environment the executed command sees. Every probe runs a root-owned stub…"
+        "rootkeep takes a copy of a sudoers tree, parses aliases/Defaults/tags/includes, generates boundary probes for each user/host/runas/command rule, and runs the probes against real classic sudo and real sudo-rs inside digest-pinned disposable Docker containers. It reports who loses or gains access, whose password requirement/credential changes, and what environment the executed command sees. Every probe runs a root-owned stub and records whether the stub actually executed."
       ],
       "quickstart": "uv sync --extra dev\nuv run rootkeep check fixtures/01-discourse-not-authenticate/tree --out-dir .runtime/one",
       "language": "Python",
@@ -3052,7 +3052,7 @@
       ],
       "context": [
         "Detect when a valid GTFS-Realtime update silently refers to a different train or bus trip after a static GTFS timetable publication.",
-        "Transit agencies republish static GTFS schedules; trip IDs are only unique within one publication. If a realtime producer and a consumer hold different schedule versions, a cancellation or stop-time update can pass referential validation against *both* schedules while applying to a different passenger journey. TripSwap builds semantic trip signatures from two static GTFS ZIPs, matches trips across them (marking ambiguous…"
+        "Transit agencies republish static GTFS schedules; trip IDs are only unique within one publication. If a realtime producer and a consumer hold different schedule versions, a cancellation or stop-time update can pass referential validation against *both* schedules while applying to a different passenger journey. TripSwap builds semantic trip signatures from two static GTFS ZIPs, matches trips across them (marking ambiguous matches) and flags realtime updates that retarget another journey."
       ],
       "quickstart": "uv sync --extra dev\nuv run tripswap materialize-fixture swap_cancel_t1 --out-dir demo",
       "language": "Python",
@@ -3112,7 +3112,7 @@
         "check CUDA capability before deploy"
       ],
       "context": [
-        "archreach reads persisted CUDA code containers directly with bounded streaming I/O and reports per-library and whole-target verdicts for 22 NVIDIA GPUs:",
+        "archreach reads persisted CUDA code containers directly with bounded streaming I/O and reports per-library and whole-target verdicts for 22 NVIDIA GPUs.",
         "The shipped package is CPU-only Python (lz4 + zstandard) and never invokes cuobjdump or any CUDA runtime. NVIDIA cuobjdump (nvidia-cuda-cuobjdump==13.5.76) is used only as an independent test oracle in experiments/tests."
       ],
       "quickstart": "uv sync --locked --extra dev\nuv run archreach --version",
@@ -3177,7 +3177,7 @@
       ],
       "context": [
         "Lock and enforce everything a Hugging Face trust_remote_code model load pulls in — including code that lives in another repository.",
-        "Pinning revision=\"<sha>\" on AutoModel.from_pretrained(...) pins the model repository, not code referenced from a second repository through auto_map (org/code-repo--modeling_x.Class). Transformers applies the model's revision to code only when the code lives in the same repository (transformers/dynamic_module_utils.py, get_class_from_dynamic_module); for a cross-repo auto_map the code revision is None and resolves to the…"
+        "Pinning revision=\"<sha>\" on AutoModel.from_pretrained(...) pins the model repository, not code referenced from a second repository through auto_map (org/code-repo--modeling_x.Class). Transformers applies the model's revision to code only when the code lives in the same repository (transformers/dynamic_module_utils.py, get_class_from_dynamic_module); for a cross-repo auto_map the code revision is None and resolves to the dependency repository's moving main branch."
       ],
       "quickstart": "uv sync --frozen\nuv run pinreach lock nomic-ai/nomic-embed-text-v1.5 --output pinreach.lock",
       "language": "Python",
@@ -3268,9 +3268,9 @@
       ],
       "context": [
         "A valid dependency lock does not guarantee that an environment updated from lock A to lock B matches a fresh install of lock B. Wheel uninstallers trust each distribution's RECORD; when distributions share files, generated scripts, or malformed/phantom RECORD rows, an incremental sync can delete another package's file or leave stale state behind while leaving metadata that looks valid.",
-        "Wheel Survivor compares, for each fixture and installer, two canonical virtualenv snapshots at the exact same path:"
+        "Wheel Survivor compares, for each fixture and installer, two canonical virtualenv snapshots at the exact same path: a fresh installation of lock B and an environment upgraded from lock A to lock B. It identifies missing, stale and incorrectly owned files."
       ],
-      "quickstart": "uv sync --extra dev --extra installers\nfrom wheel_survivor.analysis import run_curated\nfrom wheel_survivor.reporting import export_reports\nfrom wheel_survivor.matrix import run_matrix\nsuite = run_curated(real_mode=\"none\")   # or \"small\"/\"all\"\nassert suite[\"results\"][\"criteria\"][\"success\"] is True\nmatrix = run_matrix(scenarios=60)\nexport_reports(suite, \"reports\", matrix=matrix)",
+      "quickstart": "uv sync --extra dev --extra installers\nuv run python experiments/check_gate.py --check",
       "language": "Python",
       "repo": "https://github.com/openbenchwork/wheel-survivor",
       "release": "https://github.com/openbenchwork/wheel-survivor/releases/tag/v0.1.0",
@@ -3501,7 +3501,7 @@
       ],
       "ecosystem": [
         "Hugging Face Datasets",
-        "Torchvision",
+        "TorchVision",
         "scikit-learn"
       ],
       "symptoms": [

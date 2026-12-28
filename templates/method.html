@@ -16,7 +16,7 @@
           <aside class="method-side">
             <h2>Why a gate?</h2>
             <p>Most failures in ML tooling are quiet. A tool can return a plausible answer while measuring the wrong thing, or pass a soft demo and fail on the edge case that matters.</p>
-            <p>A gate is a small, pre-registered contract: <code>GATE.md</code> is written before implementation, fixes the success thresholds and kill criteria, and is copied unchanged into the repository. The automated checker recomputes every criterion from checked-in reports and fails closed on missing or tampered evidence.</p>
+            <p>A gate is a small, written contract. New checks record their success thresholds and kill criteria in <code>GATE.md</code> before implementation; earlier projects were assessed retrospectively against the locally measurable criteria in their original proposals. The automated checker recomputes every criterion from checked-in reports and fails closed on missing or tampered evidence.</p>
             <p>It is a floor for publishing a check, not a guarantee that a tool fits every production system. Every result names its pinned dependencies, fixtures and limits.</p>
             <blockquote>“A failed gate is a result, not a marketing problem.”</blockquote>
             <p>Tools that do not meet their own bar do not ship, and they are not counted in the catalogue.</p>
@@ -27,8 +27,8 @@
               <li class="method-step">
                 <span class="step-num">01</span>
                 <div>
-                  <h2>Pre-register the risk</h2>
-                  <p>Before code, <code>GATE.md</code> fixes the failure being measured, the objective success thresholds and the explicit kill criteria. Adoption, stars and maintainer opinion never count as evidence.</p>
+                  <h2>Write the criteria first</h2>
+                  <p>New checks record the failure being measured, the objective success thresholds and the explicit kill criteria in <code>GATE.md</code> before code. Earlier projects were assessed retrospectively against criteria in their original proposals. Adoption, stars and maintainer opinion never count as evidence.</p>
                 </div>
               </li>
               <li class="method-step">
@@ -57,7 +57,7 @@
               </header>
               <dl class="sheet-metrics">
                 <div><dt>Real batches run</dt><dd>180<small>0 errors</small></dd></div>
-                <div><dt>Risky cases found</dt><dd>100<small>78 corrupted values</small></dd></div>
+                <div><dt>Risky cases found</dt><dd>100<small>78 affected batches</small></dd></div>
                 <div><dt>Detector recall</dt><dd>100%<small>0% false positives</small></dd></div>
                 <div><dt>Repair preserved</dt><dd>100%<small>30/30 abstained safely</small></dd></div>
               </dl>
@@ -70,7 +70,7 @@
 
             <section class="method-report" aria-labelledby="report-title">
               <h2 id="report-title">What a gate means — and what it does not</h2>
-              <p>Passing a gate means the tool met the criteria written down before it was built, under the pinned environment and evidence recorded in its report. It does not mean the tool has been audited on your data, your library versions or your scale. Bounded experiments and synthetic fixtures are labelled as such in the repositories.</p>
+              <p>Passing a gate means the tool met the criteria it was evaluated against, under the pinned environment and evidence recorded in its report. It does not mean the tool has been audited on your data, your library versions or your scale. Bounded experiments and synthetic fixtures are labelled as such in the repositories.</p>
               <p>If a check looks relevant, read its scope and limitations, try the reproduction, and inspect the report. That is the point of keeping the evidence public.</p>
             </section>
           </div>

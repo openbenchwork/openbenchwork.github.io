@@ -168,6 +168,10 @@ class DataTests(unittest.TestCase):
                 self.assertTrue(tool["title"].strip())
                 self.assertTrue(tool["tagline"].strip())
                 self.assertTrue(tool["quickstart"].strip())
+                self.assertIn(tool["language"], {"Python", "JavaScript", "Go"})
+                self.assertNotRegex(tool["quickstart"], r"(^|\n)\s*(from|import|assert)\s")
+                self.assertNotIn("[--", tool["quickstart"])
+                self.assertNotIn("…", tool["quickstart"])
                 self.assertGreaterEqual(len(tool["symptoms"]), 2)
                 self.assertGreaterEqual(len(tool["ecosystem"]), 1)
                 self.assertGreaterEqual(len(tool["capabilities"]), 1)
@@ -178,6 +182,16 @@ class DataTests(unittest.TestCase):
                 self.assertEqual(tool["release"], f"{repo}/releases/tag/v0.1.0")
                 self.assertEqual(tool["gate"], f"{repo}/blob/v0.1.0/GATE.md")
                 self.assertEqual(tool["gate_report"], f"{repo}/blob/v0.1.0/reports/gate.json")
+
+    def test_visible_copy_is_complete(self) -> None:
+        for tool in self.data["tools"]:
+            with self.subTest(slug=tool["slug"]):
+                self.assertTrue(tool["context"])
+                for index, paragraph in enumerate(tool["context"]):
+                    text = paragraph.strip()
+                    self.assertFalse(text.endswith(("…", "...")), index)
+                    if index == len(tool["context"]) - 1:
+                        self.assertFalse(text.endswith(":"), index)
 
     def test_tools_are_sorted_by_problem_then_subject(self) -> None:
         problem_order = {p["slug"]: i for i, p in enumerate(self.data["problems"])}
@@ -252,6 +266,15 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertNotIn("GATE.md", self.home)
         self.assertNotIn("Gate passed", self.home)
         self.assertNotIn("gate-passed", self.home.lower())
+        self.assertNotRegex(
+            self.home,
+            r"(?i)(gate passed|gate-passed|automated gate|pre-registered|preregistered)",
+        )
+        self.assertIn(
+            "https://github.com/openbenchwork/openbenchwork.github.io/blob/main/LICENSE",
+            self.home,
+        )
+        self.assertNotIn("collatecast/blob/v0.1.0/LICENSE", self.home)
 
     def test_homepage_links_every_problem_and_note(self) -> None:
         hrefs = [str(anchor["attrs"].get("href", "")) for anchor in self.home_parser.anchors]
@@ -284,6 +307,14 @@ class GeneratedSiteTests(unittest.TestCase):
                 self.assertIn(build.escape(category_by_slug[tool["category"]]["short"]), self.checks)
         self.assertNotIn("Gate passed", self.checks)
         self.assertNotIn("gate-passed", self.checks.lower())
+        self.assertNotRegex(
+            self.checks,
+            r"(?i)(gate passed|gate-passed|automated gate|pre-registered|preregistered)",
+        )
+        card_blocks = re.findall(r'<article class="tool-card".*?</article>', self.checks, re.S)
+        self.assertEqual(len(card_blocks), self.tool_count)
+        for block in card_blocks:
+            self.assertEqual(block.count("<a "), 1)
 
     def test_checks_page_problem_sections_and_bars(self) -> None:
         sections = self.checks_parser.sections
@@ -298,6 +329,10 @@ class GeneratedSiteTests(unittest.TestCase):
         segments = re.findall(r'class="distribution-seg"[^>]*data-problem="([^"]+)"', self.checks)
         self.assertEqual(segments, [p["slug"] for p in self.data["problems"]])
         self.assertEqual(self.checks.count('class="distribution-seg"'), self.problem_count)
+        self.assertIn('class="distribution-bar" role="group"', self.checks)
+        self.assertNotIn('class="distribution-bar" role="img"', self.checks)
+        totals = re.findall(r'<span class="problem-count" data-total="(\d+)">', self.checks)
+        self.assertEqual(totals, [str(counts[p["slug"]]) for p in self.data["problems"]])
 
     def test_checks_page_filters(self) -> None:
         chips = [
@@ -355,8 +390,15 @@ class GeneratedSiteTests(unittest.TestCase):
             "problem-filter",
             ".problem-section",
             ".tool-card",
+            ".problem-count",
+            "sectionCards",
             "data-copy-target",
             "history.replaceState",
+            "huggingface",
+            "sklearn",
+            "scikit[- ]?learn",
+            'embedding: "embedding"',
+            'torch: "pytorch"',
         ):
             self.assertIn(token, script)
         self.assertNotIn("fetch(", script)
@@ -376,7 +418,7 @@ class GeneratedSiteTests(unittest.TestCase):
                 self.assertIn(f'href="{tool["release"]}"', page)
                 self.assertIn(f'href="{tool["gate"]}"', page)
                 self.assertIn(f'href="{tool["gate_report"]}"', page)
-                self.assertIn(f'href="{tool["repo"]}#readme"', page)
+                self.assertIn(f'href="{tool["repo"]}/blob/v0.1.0/README.md"', page)
                 self.assertIn(f'id="quickstart-code">{build.escape(tool["quickstart"])}</code>', page)
                 for symptom in tool["symptoms"]:
                     self.assertIn(build.escape(symptom), page)
@@ -388,7 +430,32 @@ class GeneratedSiteTests(unittest.TestCase):
                 self.assertNotIn("Gate passed", page)
                 nearby = [item for item in self.data["tools"] if item["slug"] != slug]
                 self.assertTrue(any(f"/tools/{item['slug']}/" in page for item in nearby))
+                notes_for_tool = [note for note in self.data["notes"] if note["tool"] == slug]
+                if notes_for_tool:
+                    self.assertIn(f'/notes/{notes_for_tool[0]["slug"]}/', page)
+                    self.assertIn("Read the field note", page)
                 self.assertIn("/method/", page)
+
+    def test_nearby_checks_are_relevant_and_diverse(self) -> None:
+        destinations: set[str] = set()
+        for tool in self.data["tools"]:
+            nearby = build._nearby_tools(tool, self.data)
+            slugs = [item["slug"] for item in nearby]
+            with self.subTest(slug=tool["slug"]):
+                self.assertEqual(len(nearby), 3)
+                self.assertEqual(len(set(slugs)), 3)
+                self.assertNotIn(tool["slug"], slugs)
+                same_problem = [
+                    item["slug"]
+                    for item in self.data["tools"]
+                    if item["slug"] != tool["slug"] and item["problem"] == tool["problem"]
+                ]
+                if same_problem:
+                    self.assertEqual(nearby[0]["problem"], tool["problem"])
+            destinations.update(slugs)
+        self.assertGreaterEqual(len(destinations), 100)
+        finaleffects = build._nearby_tools(self.data["tool_by_slug"]["finaleffects"], self.data)
+        self.assertEqual(finaleffects[0]["slug"], "approveonce")
 
     def test_note_pages_and_index(self) -> None:
         notes_index = self.pages["notes/index.html"]
@@ -430,6 +497,8 @@ class GeneratedSiteTests(unittest.TestCase):
         self.assertIn("GATE.md", method)
         self.assertIn("collatecast", method)
         self.assertIn("https://github.com/openbenchwork/collatecast/blob/v0.1.0/GATE.md", method)
+        self.assertIn("assessed retrospectively", method)
+        self.assertIn("78 affected batches", method)
         header = self.home.split("</header>", 1)[0]
         self.assertNotIn("/method/", header)
         self.assertIn('href="/method/"', self.home)

@@ -24,15 +24,17 @@ ceremony or a fixed tool count.
 - **`/notes/` — Field notes.** Three full write-ups of controlled
   reproductions (`collatecast`, `tailblind`, `approveonce`) with figures,
   evidence and a path to the check.
-- **`/method/` — How checks are verified.** The detailed pre-registered gate
-  method, specimen report and honest limits live here, linked from tool pages
-  and the footer — not the main navigation or homepage pitch.
+- **`/method/` — How checks are verified.** The detailed evaluation method,
+  specimen report and honest limits live here, linked from tool pages and the
+  footer — not the main navigation or homepage pitch.
 - **`/404.html`, `sitemap.xml`, `robots.txt`** for navigation and discovery.
 - **Self-hosted fonts** (Newsreader, Public Sans, IBM Plex Mono) under the SIL
   Open Font License in `assets/fonts`, with no external requests, trackers or
   cookies.
 
-Only repositories that passed their pre-registered automated gate are included.
+Only repositories that passed their documented automated evaluation are included.
+New checks pre-register their criteria before implementation; earlier projects
+were assessed retrospectively against criteria in their original proposals.
 Archived projects and failed retro-gates are intentionally excluded.
 
 ## Positioning
@@ -97,7 +99,7 @@ or hardcoded totals. `build.py` validates data consistency and renders every
 count from the data.
 
 1. Add the tool to `data/tools.json` with:
-   - `slug`, `title`, `tagline`, `language`;
+   - `slug`, `title`, `tagline`, `language` (the primary implementation language a user runs or integrates);
    - `problem` (from `data/problems.json`) and `category` (from
      `data/categories.json`);
    - `capabilities` (from `data/capabilities.json`), `ecosystem`, `symptoms` and

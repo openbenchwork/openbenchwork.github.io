@@ -34,6 +34,9 @@
     rag: "retrieval",
     retrievals: "retrieval",
     embeddings: "embedding",
+    embedding: "embedding",
+    torch: "pytorch",
+    pytorch: "pytorch",
     vectors: "vector",
     tokenizers: "tokenizer",
     tokens: "token",
@@ -127,7 +130,10 @@
     const normalized = String(value)
       .toLowerCase()
       .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "");
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/scikit[- ]?learn/g, "scikit learn")
+      .replace(/sklearn/g, "scikit learn")
+      .replace(/huggingface/g, "hugging face");
     const words = normalized.match(/[a-z0-9]+/g) || [];
     return words.map(canonicalToken);
   }
@@ -269,10 +275,18 @@
     }
 
     for (const section of sections) {
-      const hasVisible = Array.from(section.querySelectorAll(".tool-card")).some(
-        (card) => !card.hidden,
-      );
-      section.hidden = !hasVisible;
+      const sectionCards = Array.from(section.querySelectorAll(".tool-card"));
+      const visibleInSection = sectionCards.filter((card) => !card.hidden).length;
+      section.hidden = visibleInSection === 0;
+      const count = section.querySelector(".problem-count");
+      if (count) {
+        const total = sectionCards.length;
+        const unit = total === 1 ? "check" : "checks";
+        count.textContent =
+          visibleInSection === total
+            ? `${total} ${unit}`
+            : `${visibleInSection} of ${total} ${unit}`;
+      }
     }
 
     resultCount.textContent = `Showing ${visible} of ${totalChecks} checks`;
