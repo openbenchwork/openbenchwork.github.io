@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>openbenchwork — gate-tested tools for AI/ML systems</title>
+  <meta name="description" content="A catalogue of __TOOL_COUNT__ gate-passed, open-source tools for the silent failures in AI/ML data, training, retrieval, agents and serving.">
+  <meta name="theme-color" content="#101a16">
+  <meta property="og:title" content="openbenchwork — gate-tested tools for AI/ML systems">
+  <meta property="og:description" content="__TOOL_COUNT__ focused tools for the failures AI pipelines hide. Every release is backed by a pre-registered, automated gate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://openbenchwork.github.io/">
+  <meta property="og:image" content="https://openbenchwork.github.io/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://openbenchwork.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalogue">Skip to catalogue</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="openbenchwork home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/>
+          <path d="M9 16.8l4.3 4.2L23 10.8" fill="none" stroke="#101a16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>openbenchwork</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#catalogue">Catalogue</a>
+        <a href="https://github.com/openbenchwork" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Gate-first AI/ML tooling · Apache-2.0</p>
+          <h1 id="hero-title">Tools that prove your ML stack <em>isn’t lying.</em></h1>
+          <p class="lede">OpenBenchwork builds focused, offline-friendly utilities for the failures AI systems hide — corrupted data, stale caches, wrong identities, broken resumes, quiet serving surprises. Every release is backed by a pre-registered, automated gate.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalogue">Browse __TOOL_COUNT__ tools <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="https://github.com/openbenchwork" target="_blank" rel="noopener">View the org on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-stats" aria-label="At a glance">
+            <div class="stat"><strong>__TOOL_COUNT__</strong><span>gate-passed tools</span></div>
+            <div class="stat"><strong>__CATEGORY_COUNT__</strong><span>categories</span></div>
+            <div class="stat"><strong>100%</strong><span>checked in CI</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Example gate result">
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>gate verification</span>
+              <span class="terminal-tag">reports/gate.json</span>
+            </div>
+            <pre class="terminal-body"><span class="prompt">$</span> python experiments/check_gate.py
+
+{
+  <span class="key">"gate_passed"</span>: <span class="ok">true</span>,
+  <span class="key">"all_success_passed"</span>: <span class="ok">true</span>,
+  <span class="key">"kill_triggered"</span>: <span class="ok">false</span>,
+  <span class="key">"source_changed_hashes"</span>: <span class="num">0</span>
+}</pre>
+            <div class="terminal-foot">
+              <span><i class="mini-dot"></i>pre-registered criteria</span>
+              <span><i class="mini-dot"></i>deterministic evidence</span>
+            </div>
+          </div>
+          <p class="panel-caption">No green badge without a checked-in report. A failed gate means no release — and, if a pre-gate repo cannot pass its local measurable criteria, it stays uncounted.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="method" id="how" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-intro">
+          <div>
+            <p class="eyebrow eyebrow-dark">The method</p>
+            <h2 id="method-title">Release only when the gate passes.</h2>
+          </div>
+          <p class="section-lede">The gate is not a badge added after the fact. It is a small, auditable contract written before the code and enforced again in CI.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-num">01</span>
+            <h3>Pre-register the risk</h3>
+            <p>A project starts with <code>GATE.md</code>: objective success thresholds and explicit kill criteria copied into the repo before implementation. External adoption, stars and maintainer acceptance never count.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">02</span>
+            <h3>Measure against reality</h3>
+            <p>The tool runs against real pinned libraries, synthetic fixtures and local services. Outputs go to checked-in, path-free, deterministic reports — not hand-written claims.</p>
+          </article>
+          <article class="step">
+            <span class="step-num">03</span>
+            <h3>Fail closed, then release</h3>
+            <p>An automated checker recomputes every criterion from report rows. Missing or tampered evidence fails. Any triggered kill blocks the release. Only green main and tag CI reaches v0.1.0.</p>
+          </article>
+        </div>
+        <p class="method-note">
+          <span class="note-mark" aria-hidden="true">↳</span>
+          Every card links to its repo, release and <a href="https://github.com/openbenchwork/collatecast/blob/v0.1.0/GATE.md" target="_blank" rel="noopener">an example GATE.md</a>. Browse the whole directory below.
+        </p>
+      </div>
+    </section>
+
+    <section class="catalogue" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="container">
+        <div class="section-intro catalogue-intro">
+          <div>
+            <p class="eyebrow eyebrow-dark">The catalogue</p>
+            <h2 id="catalogue-title">__TOOL_COUNT__ tools, __CATEGORY_COUNT__ categories.</h2>
+          </div>
+          <p class="section-lede">Search by name or description, or narrow the shelf by category. Every tool below passed its own pre-registered gate and has a public v0.1.0 release.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="tool-search" class="search-input" type="search" placeholder="Search tools, e.g. tokenizer, CSV, vector store…" aria-label="Search tools" autocomplete="off" spellcheck="false">
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+          </div>
+          <div class="chips" role="group" aria-label="Filter by category">
+            [[CHIPS_HTML]]
+          </div>
+        </div>
+
+        <div class="result-bar" aria-live="polite">
+          <span id="result-count">Showing __TOOL_COUNT__ of __TOOL_COUNT__ tools</span>
+          <span class="result-hint"><kbd>/</kbd> to search · <kbd>esc</kbd> to clear</span>
+        </div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">No tools match that search.</p>
+          <p>Try a broader keyword, or reset the filters to see the full catalogue.</p>
+          <button id="reset-filters" class="btn btn-small" type="button">Reset filters</button>
+        </div>
+
+        <div id="sections">
+          [[SECTIONS_HTML]]
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand brand-footer" href="#top" aria-label="Back to top">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor"/><path d="M9 16.8l4.3 4.2L23 10.8" fill="none" stroke="#101a16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>openbenchwork</span>
+        </a>
+        <p class="footer-copy">Gate-tested, open-source tools for AI/ML data, training, retrieval, agents and serving. Every counted tool has a public gate report and a v0.1.0 release.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/openbenchwork" target="_blank" rel="noopener">GitHub org ↗</a>
+        <a href="https://github.com/openbenchwork/openbenchwork.github.io" target="_blank" rel="noopener">Website source ↗</a>
+        <a href="data/tools.json" target="_blank" rel="noopener">Catalogue JSON ↗</a>
+        <a href="https://github.com/openbenchwork/collatecast/blob/v0.1.0/LICENSE" target="_blank" rel="noopener">Apache-2.0 ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>openbenchwork.github.io</span>
+      <span>__TOOL_COUNT__ gate-passed tools · __CATEGORY_COUNT__ categories</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

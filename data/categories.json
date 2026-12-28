@@ -1,0 +1,84 @@
+{
+  "categories": [
+    {
+      "slug": "retrieval",
+      "order": 1,
+      "title": "Retrieval & Vector Stores",
+      "short": "Retrieval",
+      "blurb": "Identity, recall, filtering and restore integrity for vector databases, indexes and RAG data.",
+      "color": "#5b5bd6"
+    },
+    {
+      "slug": "serving",
+      "order": 2,
+      "title": "LLM Serving & Evaluation",
+      "short": "Serving & Eval",
+      "blurb": "Tokenizer drift, gateway semantics, sampling, metrics and evaluation memory.",
+      "color": "#0e7c86"
+    },
+    {
+      "slug": "agents",
+      "order": 3,
+      "title": "Agents, Tool Use & Safety",
+      "short": "Agents",
+      "blurb": "Approval-once execution, tool lineages, guardrails, undo and instruction reach.",
+      "color": "#b45309"
+    },
+    {
+      "slug": "training",
+      "order": 4,
+      "title": "Training & Model Internals",
+      "short": "Training",
+      "blurb": "Optimizer, scheduler, gradient, packing, quantization and export correctness.",
+      "color": "#be123c"
+    },
+    {
+      "slug": "loaders",
+      "order": 5,
+      "title": "Loaders, Checkpoints & Resume",
+      "short": "Loaders",
+      "blurb": "Collation precision, worker seeding, state loading, torn saves and checkpoint restore planning.",
+      "color": "#7c3aed"
+    },
+    {
+      "slug": "data",
+      "order": 6,
+      "title": "DataFrames & Numeric Hygiene",
+      "short": "Data",
+      "blurb": "Silent coercion, nulls, rounding, merges, CSV/index loss and NumPy/Pandas/Torch edge cases.",
+      "color": "#0369a1"
+    },
+    {
+      "slug": "preprocessing",
+      "order": 7,
+      "title": "Preprocessing & Vision",
+      "short": "Vision & Prep",
+      "blurb": "Image bit depth, alpha, EXIF frames, crops, masks and one-hot unknown categories.",
+      "color": "#15803d"
+    },
+    {
+      "slug": "formats",
+      "order": 8,
+      "title": "Documents, Media & Formats",
+      "short": "Formats",
+      "blurb": "PDF forms, EPUB annotations, table conversion, fonts and multi-value media tags.",
+      "color": "#a21caf"
+    },
+    {
+      "slug": "systems",
+      "order": 9,
+      "title": "Infrastructure & Systems",
+      "short": "Systems",
+      "blurb": "Networking, Kubernetes, DNS, Git, geospatial grids, telemetry, backups and protocols.",
+      "color": "#475569"
+    },
+    {
+      "slug": "packaging",
+      "order": 10,
+      "title": "Packaging & Supply Chain",
+      "short": "Packaging",
+      "blurb": "Lockfiles, release cooldowns, wheel ownership, OCI attestations and architecture reach.",
+      "color": "#92400e"
+    }
+  ]
+}

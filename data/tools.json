@@ -1,0 +1,1006 @@
+{
+  "generated_for": "openbenchwork.github.io",
+  "tool_count": 111,
+  "category_count": 10,
+  "tools": [
+    {
+      "slug": "embedgap",
+      "tagline": "Trace source text through chunking, metadata and tokenizer truncation to find and repair embedding coverage gaps",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/embedgap",
+      "release": "https://github.com/openbenchwork/embedgap/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/embedgap/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "erasecheck",
+      "tagline": "File-level deletion-residue scanner and verified purge recipes for five local vector stores",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/erasecheck",
+      "release": "https://github.com/openbenchwork/erasecheck/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/erasecheck/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "filter-witness",
+      "tagline": "Vector-database metadata filter migration counterexample checker",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/filter-witness",
+      "release": "https://github.com/openbenchwork/filter-witness/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/filter-witness/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "fuseledger",
+      "tagline": "Replay hybrid RAG retrieval fusion, audit document-identity violations, and repair with provenance",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/fuseledger",
+      "release": "https://github.com/openbenchwork/fuseledger/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/fuseledger/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "indexmend",
+      "tagline": "Diagnose and reconstruct inconsistent LlamaIndex ingestion state after failed document updates",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/indexmend",
+      "release": "https://github.com/openbenchwork/indexmend/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/indexmend/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "mixedspace",
+      "tagline": "Row-level offline detection of mixed embedding models in a vector store",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/mixedspace",
+      "release": "https://github.com/openbenchwork/mixedspace/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/mixedspace/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "recallcliff",
+      "tagline": "Audit PostgreSQL prepared-statement plan cliffs on pgvector filtered recall and verify repairs",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/recallcliff",
+      "release": "https://github.com/openbenchwork/recallcliff/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/recallcliff/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "restoretwin",
+      "tagline": "Offline verifier for vector-database backup/restore state across Qdrant, Weaviate, and Milvus",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/restoretwin",
+      "release": "https://github.com/openbenchwork/restoretwin/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/restoretwin/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "strandscan",
+      "tagline": "Read-only HNSW reachability auditor with copy-only repair for FAISS, hnswlib/Chroma and pgvector",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/strandscan",
+      "release": "https://github.com/openbenchwork/strandscan/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/strandscan/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "tailblind",
+      "tagline": "Read-only audit of populated embedding stores (Chroma, Qdrant, pgvector) for stored chunks whose tail text never reached the vector",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/tailblind",
+      "release": "https://github.com/openbenchwork/tailblind/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/tailblind/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "termreach",
+      "tagline": "Five-engine keyword-search reachability audit: find stored text defaults cannot match, reproduce cited failures, and verify repaired index settings",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/termreach",
+      "release": "https://github.com/openbenchwork/termreach/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/termreach/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "vectorpassport",
+      "tagline": "Verify and repair FAISS document identity mappings after deletion or reconstruction",
+      "category": "retrieval",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/vectorpassport",
+      "release": "https://github.com/openbenchwork/vectorpassport/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/vectorpassport/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "batchverdict",
+      "tagline": "Exact attainable bounds and paired reversal witnesses for batch-dependent TorchMetrics evaluation scores",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/batchverdict",
+      "release": "https://github.com/openbenchwork/batchverdict/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/batchverdict/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "evalfootprint",
+      "tagline": "Predict HF Trainer evaluation prediction retention and generate verified metric-preserving reductions",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/evalfootprint",
+      "release": "https://github.com/openbenchwork/evalfootprint/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/evalfootprint/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "fieldproof",
+      "tagline": "Differential field-preservation harness for LLM gateways using recording mock upstreams",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/fieldproof",
+      "release": "https://github.com/openbenchwork/fieldproof/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/fieldproof/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "hangup",
+      "tagline": "Audit whether LLM gateways cancel upstream generation when clients disconnect (LiteLLM, MLflow, Bifrost, Envoy, nginx, Portkey, Traefik)",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/hangup",
+      "release": "https://github.com/openbenchwork/hangup/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/hangup/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "idshift",
+      "tagline": "Detect Hugging Face tokenizer token-ID drift between Transformers versions and verify config-override fixes",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/idshift",
+      "release": "https://github.com/openbenchwork/idshift/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/idshift/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "keyhole",
+      "tagline": "Find request settings that LLM response caches ignore (wrong, stale, or cross-tenant cached answers)",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/keyhole",
+      "release": "https://github.com/openbenchwork/keyhole/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/keyhole/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "metricshift",
+      "tagline": "Versioned metric catalogs and unit-aware rewriter for vLLM, SGLang and dcgm-exporter alerts, dashboards and autoscalers",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/metricshift",
+      "release": "https://github.com/openbenchwork/metricshift/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/metricshift/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "promptshift",
+      "tagline": "Diff rendered lm-evaluation-harness requests, few-shot picks, stops, generation settings and scorer behavior across releases",
+      "category": "serving",
+      "language": "HTML",
+      "repo": "https://github.com/openbenchwork/promptshift",
+      "release": "https://github.com/openbenchwork/promptshift/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/promptshift/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "retryceiling",
+      "tagline": "Measure and reduce nested AI-application retry amplification across OpenAI/Anthropic SDKs, LangChain, Tenacity and application layers",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/retryceiling",
+      "release": "https://github.com/openbenchwork/retryceiling/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/retryceiling/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "samplerbridge",
+      "tagline": "Compare and translate sampling semantics between Transformers logits processors and llama.cpp samplers",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/samplerbridge",
+      "release": "https://github.com/openbenchwork/samplerbridge/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/samplerbridge/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "schema-witness",
+      "tagline": "Model-free structured-output verification for LLM inference engines: concrete token-level witnesses and deterministic reproducers",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/schema-witness",
+      "release": "https://github.com/openbenchwork/schema-witness/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/schema-witness/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "servedelta",
+      "tagline": "Show what a vLLM or llama-server upgrade does to an exact launch command, Compose service or Kubernetes manifest",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/servedelta",
+      "release": "https://github.com/openbenchwork/servedelta/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/servedelta/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "surgefit",
+      "tagline": "Offline Ray Serve surge-capacity placement planner and least-cost temporary capacity solver",
+      "category": "serving",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/surgefit",
+      "release": "https://github.com/openbenchwork/surgefit/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/surgefit/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "approveonce",
+      "tagline": "Offline approval-gate fault-injection tests and at-most-once guard for six agent frameworks",
+      "category": "agents",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/approveonce",
+      "release": "https://github.com/openbenchwork/approveonce/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/approveonce/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "bytekeep",
+      "tagline": "Byte-preservation conformance tests for coding-agent edit tools",
+      "category": "agents",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/bytekeep",
+      "release": "https://github.com/openbenchwork/bytekeep/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/bytekeep/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "calllineage",
+      "tagline": "Verify every executed agent tool keeps its own result across SDK results, prompts, persisted history and UI",
+      "category": "agents",
+      "language": "JavaScript",
+      "repo": "https://github.com/openbenchwork/calllineage",
+      "release": "https://github.com/openbenchwork/calllineage/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/calllineage/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "nullintent",
+      "tagline": "Detect and migrate absent-vs-null semantic changes in agent tool-call datasets",
+      "category": "agents",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/nullintent",
+      "release": "https://github.com/openbenchwork/nullintent/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/nullintent/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "railreach",
+      "tagline": "Measure which LLM traffic content actually reaches configured guardrails across real gateways",
+      "category": "agents",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/railreach",
+      "release": "https://github.com/openbenchwork/railreach/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/railreach/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "rulereach",
+      "tagline": "Trace which AGENTS.md / instruction-file rules reach coding-agent models, and when they disappear",
+      "category": "agents",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/rulereach",
+      "release": "https://github.com/openbenchwork/rulereach/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/rulereach/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "threadferry",
+      "tagline": "Classify and repair paused LangGraph threads across version upgrades",
+      "category": "agents",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/threadferry",
+      "release": "https://github.com/openbenchwork/threadferry/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/threadferry/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "tracetrim",
+      "tagline": "Find the least destructive OpenInference masking configuration satisfying a declared AI telemetry privacy policy",
+      "category": "agents",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/tracetrim",
+      "release": "https://github.com/openbenchwork/tracetrim/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/tracetrim/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "undoproof",
+      "tagline": "Test which files coding-agent undo/restore/rewind destroys",
+      "category": "agents",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/undoproof",
+      "release": "https://github.com/openbenchwork/undoproof/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/undoproof/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "adapterintent",
+      "tagline": "Compile and verify LoRA targeting, ranks and scaling intent through real PEFT (metadata-only)",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/adapterintent",
+      "release": "https://github.com/openbenchwork/adapterintent/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/adapterintent/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "coldbuffer",
+      "tagline": "Find Hugging Face Hub remote-code models whose non-persistent buffers Transformers 5 silently leaves uninitialized, and generate an _init_weights patch",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/coldbuffer",
+      "release": "https://github.com/openbenchwork/coldbuffer/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/coldbuffer/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "deltaproof",
+      "tagline": "Prove every LoRA adapter module actually changes runtime output in vLLM/llama.cpp",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/deltaproof",
+      "release": "https://github.com/openbenchwork/deltaproof/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/deltaproof/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "docbleed",
+      "tagline": "Detect cross-document leakage in packed or padded training batches",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/docbleed",
+      "release": "https://github.com/openbenchwork/docbleed/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/docbleed/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "foldfence",
+      "tagline": "Detect validation-label leakage into out-of-fold training features, attribute influencing cells, and verify nested fold-local repairs",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/foldfence",
+      "release": "https://github.com/openbenchwork/foldfence/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/foldfence/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "frozenaxis",
+      "tagline": "Catch ONNX exports that bake example shapes or branches while declaring dimensions dynamic",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/frozenaxis",
+      "release": "https://github.com/openbenchwork/frozenaxis/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/frozenaxis/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "gradshare",
+      "tagline": "Measure per-example gradient-accumulation contribution coefficients, diagnose normalization denominators, and apply verified reduction repairs",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/gradshare",
+      "release": "https://github.com/openbenchwork/gradshare/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/gradshare/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "lrclock",
+      "tagline": "Replay training configs through real PyTorch/Accelerate schedulers to verify warmup, decay and minimum LR in optimizer-update units",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/lrclock",
+      "release": "https://github.com/openbenchwork/lrclock/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/lrclock/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "packfence",
+      "tagline": "Check packed-example attention isolation, report cross-example leakage, and verify repairs",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/packfence",
+      "release": "https://github.com/openbenchwork/packfence/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/packfence/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "prunereplay",
+      "tagline": "Replay Optuna pruning policies on recorded LCBench curves: compute saved vs final-score regret",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/prunereplay",
+      "release": "https://github.com/openbenchwork/prunereplay/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/prunereplay/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "qdq-atlas",
+      "tagline": "Exact CPU quantization disagreement maps for ONNX Runtime and OpenVINO",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/qdq-atlas",
+      "release": "https://github.com/openbenchwork/qdq-atlas/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/qdq-atlas/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "recomputeguard",
+      "tagline": "Prove PyTorch activation checkpointing preserves outputs, gradients, RNG and buffers; localize unsafe regions and verify safe alternatives",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/recomputeguard",
+      "release": "https://github.com/openbenchwork/recomputeguard/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/recomputeguard/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "resetledger",
+      "tagline": "Audit RL collectors' final observations and bootstrap targets across vector-environment resets",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/resetledger",
+      "release": "https://github.com/openbenchwork/resetledger/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/resetledger/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "reshardscope",
+      "tagline": "Preflight planner and cost estimator for PyTorch distributed checkpoint restores",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/reshardscope",
+      "release": "https://github.com/openbenchwork/reshardscope/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/reshardscope/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "serveclock",
+      "tagline": "Replay feature-store materialisation schedules against real Feast online snapshots to detect training-serving availability skew",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/serveclock",
+      "release": "https://github.com/openbenchwork/serveclock/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/serveclock/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "slotguard",
+      "tagline": "Metadata-only preflight detection and verified repair of PyTorch optimizer-state misassignment after model refactoring",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/slotguard",
+      "release": "https://github.com/openbenchwork/slotguard/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/slotguard/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "squeezebatch",
+      "tagline": "Detect silent batch/semantic axis removal by PyTorch squeeze and provide explicit-axis safe squeeze",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/squeezebatch",
+      "release": "https://github.com/openbenchwork/squeezebatch/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/squeezebatch/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "stalemap",
+      "tagline": "Runtime guard and pytest plugin that catch stale Hugging Face datasets .map() cache reuse",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/stalemap",
+      "release": "https://github.com/openbenchwork/stalemap/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/stalemap/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "warmset",
+      "tagline": "Minimal, independently verified PyTorch torch.compile warmup shape sequences for a declared workload",
+      "category": "training",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/warmset",
+      "release": "https://github.com/openbenchwork/warmset/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/warmset/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "augtwin",
+      "tagline": "Detect duplicated DataLoader augmentation draws across workers/epochs/ranks and verify seeding fixes",
+      "category": "loaders",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/augtwin",
+      "release": "https://github.com/openbenchwork/augtwin/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/augtwin/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "collatecast",
+      "tagline": "Detect numeric precision loss in PyTorch default_collate and provide a value-preserving typed collator",
+      "category": "loaders",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/collatecast",
+      "release": "https://github.com/openbenchwork/collatecast/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/collatecast/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "keymute",
+      "tagline": "Audit silent PyTorch load_state_dict key loss; provenance-checked exact loader",
+      "category": "loaders",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/keymute",
+      "release": "https://github.com/openbenchwork/keymute/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/keymute/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "optorder",
+      "tagline": "Audit and repair positional PyTorch optimizer-state misbinding with explicit parameter-name provenance",
+      "category": "loaders",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/optorder",
+      "release": "https://github.com/openbenchwork/optorder/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/optorder/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "shard-tally",
+      "tagline": "Preflight checker for silent distributed DataLoader shard and batch loss",
+      "category": "loaders",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/shard-tally",
+      "release": "https://github.com/openbenchwork/shard-tally/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/shard-tally/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "tornsave",
+      "tagline": "Crash-point testing for trainer checkpoint save/resume safety",
+      "category": "loaders",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/tornsave",
+      "release": "https://github.com/openbenchwork/tornsave/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/tornsave/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "workerbloat",
+      "tagline": "Diagnose and fix per-worker memory bloat in PyTorch DataLoader datasets",
+      "category": "loaders",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/workerbloat",
+      "release": "https://github.com/openbenchwork/workerbloat/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/workerbloat/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "argmaxnan",
+      "tagline": "Detect and repair NaN-selecting NumPy/PyTorch argmax on CPU",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/argmaxnan",
+      "release": "https://github.com/openbenchwork/argmaxnan/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/argmaxnan/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "boolcast",
+      "tagline": "Detect NumPy/Pandas astype(bool) truthiness hazards and provide strict validated Boolean parsing",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/boolcast",
+      "release": "https://github.com/openbenchwork/boolcast/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/boolcast/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "clipbounds",
+      "tagline": "Detect inverted/NaN clip bounds in NumPy/PyTorch and provide bounds-validated safe_clip",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/clipbounds",
+      "release": "https://github.com/openbenchwork/clipbounds/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/clipbounds/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "ddofgap",
+      "tagline": "Detect default ddof/correction differences across NumPy, PyTorch and Pandas std/var and provide verified explicit-ddof wrappers",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/ddofgap",
+      "release": "https://github.com/openbenchwork/ddofgap/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/ddofgap/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "dropany",
+      "tagline": "Detect pandas dropna defaults deleting rows over missing non-required columns and guard explicit required-column policy",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/dropany",
+      "release": "https://github.com/openbenchwork/dropany/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/dropany/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "groupdrop",
+      "tagline": "Audit pandas groupby default dropna silent row loss and provide a policy-explicit grouped aggregation guard",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/groupdrop",
+      "release": "https://github.com/openbenchwork/groupdrop/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/groupdrop/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "idfloat",
+      "tagline": "Detect pandas float64 coercion and large-ID corruption with a lossless loader",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/idfloat",
+      "release": "https://github.com/openbenchwork/idfloat/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/idfloat/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "indexleak",
+      "tagline": "Detect pandas CSV index loss and emit policy-explicit lossless CSV",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/indexleak",
+      "release": "https://github.com/openbenchwork/indexleak/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/indexleak/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "jsonfinite",
+      "tagline": "Detect non-RFC8259 NaN/Infinity in Python/NumPy JSON payloads and emit strict finite JSON",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/jsonfinite",
+      "release": "https://github.com/openbenchwork/jsonfinite/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/jsonfinite/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "naguard",
+      "tagline": "Audit pandas CSV/TSV default NA-token coercion and read lossless token-explicit tables",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/naguard",
+      "release": "https://github.com/openbenchwork/naguard/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/naguard/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "nanreduce",
+      "tagline": "Detect silent all-NaN NumPy reductions and provide all-NaN-aware safe reductions",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/nanreduce",
+      "release": "https://github.com/openbenchwork/nanreduce/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/nanreduce/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "pivotmean",
+      "tagline": "Detect silent duplicate-key averaging in pandas pivot_table and provide an explicit-policy pivot guard",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/pivotmean",
+      "release": "https://github.com/openbenchwork/pivotmean/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/pivotmean/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "roundbank",
+      "tagline": "Detect halfway-tie rounding differences across Python, NumPy, and PyTorch with explicit rounding-mode wrappers",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/roundbank",
+      "release": "https://github.com/openbenchwork/roundbank/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/roundbank/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "rowbloom",
+      "tagline": "Cardinality-checked pandas merge/join guard and accidental many-to-many row-explosion detector",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/rowbloom",
+      "release": "https://github.com/openbenchwork/rowbloom/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/rowbloom/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "strtrunc",
+      "tagline": "Detect NumPy fixed-width string truncation and verify lossless string-array conversion",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/strtrunc",
+      "release": "https://github.com/openbenchwork/strtrunc/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/strtrunc/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "tierank",
+      "tagline": "Detect NumPy ranking tie instability and return deterministic lexicographic top-k/order with tie reports",
+      "category": "data",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/tierank",
+      "release": "https://github.com/openbenchwork/tierank/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/tierank/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "alphadrop",
+      "tagline": "Detect Pillow RGB conversions that drop alpha and provide verified decode/composite",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/alphadrop",
+      "release": "https://github.com/openbenchwork/alphadrop/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/alphadrop/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "cropdebt",
+      "tagline": "Audit object-detection augmentation pipelines for visible unlabelled object fragments and tune crop filtering thresholds offline",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/cropdebt",
+      "release": "https://github.com/openbenchwork/cropdebt/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/cropdebt/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "frameledger",
+      "tagline": "Migrate CV annotations across image-decoder EXIF orientation changes without silent box drift",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/frameledger",
+      "release": "https://github.com/openbenchwork/frameledger/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/frameledger/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "gainalign",
+      "tagline": "Measure whether Ultra HDR gain maps stay aligned with the base image after crop, rotate, flip, resize, auto-orient and thumbnail edits",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/gainalign",
+      "release": "https://github.com/openbenchwork/gainalign/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/gainalign/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "imagebindcheck",
+      "tagline": "Catch silent image-prompt association corruption in multimodal pipelines using unique synthetic markers and integer provenance",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/imagebindcheck",
+      "release": "https://github.com/openbenchwork/imagebindcheck/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/imagebindcheck/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "maskroute",
+      "tagline": "Trace segmentation classes through preprocessing, loss and evaluation; detect silent remapping/deletion and verify mapping repairs",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/maskroute",
+      "release": "https://github.com/openbenchwork/maskroute/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/maskroute/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "pixdepth",
+      "tagline": "Audit Pillow high-bit-depth image conversion loss; lossless decode + explicit normalization",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/pixdepth",
+      "release": "https://github.com/openbenchwork/pixdepth/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/pixdepth/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "unknownrows",
+      "tagline": "Audit collapsed all-zero unknown-category one-hot rows in fitted sklearn pipelines and repair them with explicit sparse unknown buckets",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/unknownrows",
+      "release": "https://github.com/openbenchwork/unknownrows/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/unknownrows/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "zeroerase",
+      "tagline": "Detect numerical zeros lost by sparse preprocessing and repair them without densifying",
+      "category": "preprocessing",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/zeroerase",
+      "release": "https://github.com/openbenchwork/zeroerase/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/zeroerase/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "anchorshelf",
+      "tagline": "Cross-edition EPUB CFI annotation survival benchmark: real EPUB.js + foliate-js in headless Chromium, controlled revisions, independent ground truth, minimized repros",
+      "category": "formats",
+      "language": "HTML",
+      "repo": "https://github.com/openbenchwork/anchorshelf",
+      "release": "https://github.com/openbenchwork/anchorshelf/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/anchorshelf/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "cellcarry",
+      "tagline": "Check that table values stay under the right header through merged-cell HTML/DOCX/XLSX to Markdown conversion, and repair tables",
+      "category": "formats",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/cellcarry",
+      "release": "https://github.com/openbenchwork/cellcarry/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/cellcarry/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "glyphseam",
+      "tagline": "Find text that shapes or renders incorrectly when a webfont is split across CSS unicode-range subsets",
+      "category": "formats",
+      "language": "HTML",
+      "repo": "https://github.com/openbenchwork/glyphseam",
+      "release": "https://github.com/openbenchwork/glyphseam/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/glyphseam/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "inkprobe",
+      "tagline": "Field-level PDF AcroForm visibility verification across real fill, flatten and render pipelines",
+      "category": "formats",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/inkprobe",
+      "release": "https://github.com/openbenchwork/inkprobe/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/inkprobe/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "manyartists",
+      "tagline": "Deterministic multi-value music tag compatibility matrix and check CLI",
+      "category": "formats",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/manyartists",
+      "release": "https://github.com/openbenchwork/manyartists/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/manyartists/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "aliasgate",
+      "tagline": "Local proxy-to-backend harness for spoofed identity header aliases",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/aliasgate",
+      "release": "https://github.com/openbenchwork/aliasgate/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/aliasgate/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "bagcut",
+      "tagline": "Check whether isolated ROS 2 bag clips retain enough TF history and compute minimal supplemental static/dynamic history (real rosbag2/tf2)",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/bagcut",
+      "release": "https://github.com/openbenchwork/bagcut/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/bagcut/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "dmarc-walk-vectors",
+      "tagline": "RFC 9989 (DMARCbis) DNS tree-walk conformance vectors, reference oracle, local DNS responder and cross-implementation divergence matrix",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/dmarc-walk-vectors",
+      "release": "https://github.com/openbenchwork/dmarc-walk-vectors/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/dmarc-walk-vectors/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "gridabsent",
+      "tagline": "Measure coordinate displacement when individual PROJ transformation grids are missing from isolated PROJ_DATA deployments",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/gridabsent",
+      "release": "https://github.com/openbenchwork/gridabsent/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/gridabsent/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "keywake",
+      "tagline": "Offline Kafka producer-migration checker: serialized key bytes, partition routing and compacted tombstone outcomes across pinned real client partitioners",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/keywake",
+      "release": "https://github.com/openbenchwork/keywake/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/keywake/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "linkrestore",
+      "tagline": "Test whether restoring backups onto populated directories preserves file contents and hard-link relationships",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/linkrestore",
+      "release": "https://github.com/openbenchwork/linkrestore/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/linkrestore/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "nextgit-fixtures",
+      "tagline": "Deterministic SHA-256/reftable Git 3.0 fixture matrix with a real-Git oracle, five library adapters, and an automated gate",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/nextgit-fixtures",
+      "release": "https://github.com/openbenchwork/nextgit-fixtures/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/nextgit-fixtures/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "pauseproof",
+      "tagline": "Offline semantic equivalence checker for G-code pause/filament-change insertions in a documented Marlin 2.1.x dialect",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/pauseproof",
+      "release": "https://github.com/openbenchwork/pauseproof/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/pauseproof/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "policytwin",
+      "tagline": "Differential boundary-resource tester for Kyverno legacy ClusterPolicy vs CEL ValidatingPolicy",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/policytwin",
+      "release": "https://github.com/openbenchwork/policytwin/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/policytwin/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "renewal-rehearsal",
+      "tagline": "Rehearse certificate renewal configs against future Let's Encrypt lifetimes (90/64/45/6 days) with timer, hook, and outage failures",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/renewal-rehearsal",
+      "release": "https://github.com/openbenchwork/renewal-rehearsal/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/renewal-rehearsal/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "rootkeep",
+      "tagline": "Differential sudoers decision oracle: compare real classic sudo and sudo-rs in pinned containers (61 fixtures, gate passed)",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/rootkeep",
+      "release": "https://github.com/openbenchwork/rootkeep/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/rootkeep/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "sshconf-vectors",
+      "tagline": "Shared ssh_config conformance corpus judged by real OpenSSH ssh -G across five SSH libraries",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/sshconf-vectors",
+      "release": "https://github.com/openbenchwork/sshconf-vectors/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/sshconf-vectors/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "tailwindow",
+      "tagline": "Search and minimize span-arrival schedules that make OpenTelemetry tail sampling drop intended traces (real pinned tailsamplingprocessor, virtual clock, real-time verification)",
+      "category": "systems",
+      "language": "Go",
+      "repo": "https://github.com/openbenchwork/tailwindow",
+      "release": "https://github.com/openbenchwork/tailwindow/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/tailwindow/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "tripswap",
+      "tagline": "Detect GTFS-Realtime updates that silently retarget a different journey after a static GTFS timetable publication",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/tripswap",
+      "release": "https://github.com/openbenchwork/tripswap/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/tripswap/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "wrapprune",
+      "tagline": "Tiny GeoParquet spatial-query fixtures with independently brute-forced expected row IDs for testing spatial engine pruning",
+      "category": "systems",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/wrapprune",
+      "release": "https://github.com/openbenchwork/wrapprune/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/wrapprune/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "archreach",
+      "tagline": "Determine which NVIDIA GPU architectures a wheel, venv, directory or OCI image supports without a GPU",
+      "category": "packaging",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/archreach",
+      "release": "https://github.com/openbenchwork/archreach/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/archreach/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "cooldown-proof",
+      "tagline": "Conformance harness for package-manager release-age cooldowns, using a local synthetic registry",
+      "category": "packaging",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/cooldown-proof",
+      "release": "https://github.com/openbenchwork/cooldown-proof/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/cooldown-proof/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "pinreach",
+      "tagline": "Lock and enforce the full Hugging Face trust_remote_code dependency chain, including cross-repo auto_map code",
+      "category": "packaging",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/pinreach",
+      "release": "https://github.com/openbenchwork/pinreach/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/pinreach/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "pylock-witness",
+      "tagline": "Shared package-selection conformance vectors for PEP 751 pylock.toml across Python installers",
+      "category": "packaging",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/pylock-witness",
+      "release": "https://github.com/openbenchwork/pylock-witness/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/pylock-witness/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "sigcarry",
+      "tagline": "Read-only comparison of OCI signatures, SBOMs, attestations and referrers across registry copies, with a reproducible local mirroring/cleanup lab",
+      "category": "packaging",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/sigcarry",
+      "release": "https://github.com/openbenchwork/sigcarry/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/sigcarry/blob/v0.1.0/GATE.md"
+    },
+    {
+      "slug": "wheel-survivor",
+      "tagline": "Upgrade-path equivalence tests for Python wheel ownership across pip and uv",
+      "category": "packaging",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/wheel-survivor",
+      "release": "https://github.com/openbenchwork/wheel-survivor/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/wheel-survivor/blob/v0.1.0/GATE.md"
+    }
+  ]
+}
