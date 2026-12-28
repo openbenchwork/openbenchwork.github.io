@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 121,
+  "tool_count": 122,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3580,6 +3580,35 @@
       "release": "https://github.com/openbenchwork/slorange/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/slorange/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/slorange/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "spanveto",
+      "title": "Check overlapping PII spans do not weaken redaction policies",
+      "tagline": "Audit per-character PII redaction policy composition with pinned Presidio Anonymizer",
+      "problem": "data",
+      "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Presidio Anonymizer"
+      ],
+      "symptoms": [
+        "overlapping PII spans drop a stricter redaction rule",
+        "contained identifier stays unmasked after anonymization",
+        "privacy pipeline reports success with exposed characters"
+      ],
+      "context": [
+        "PII detectors often return overlapping spans with different masking requirements. An anonymizer that resolves overlaps by confidence or containment can drop a stricter rule while the pipeline reports success.",
+        "spanveto runs real Presidio Anonymizer on known recognizer results, compares output with an independent per-character protection oracle, identifies exposed characters across overlap families, and verifies a minimum-coverage span partition that applies mandatory masks without over-redacting."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python -m spanveto gate --suite fixtures/overlaps.json\nuv run pytest -q",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/spanveto",
+      "release": "https://github.com/openbenchwork/spanveto/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/spanveto/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/spanveto/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
