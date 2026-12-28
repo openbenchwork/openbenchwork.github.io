@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 125,
+  "tool_count": 126,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3697,6 +3697,37 @@
       "release": "https://github.com/openbenchwork/aliasbudget/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/aliasbudget/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/aliasbudget/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "nmscliff",
+      "title": "Find detections that vanish when unrelated boxes enter NMS",
+      "tagline": "Find object detections that disappear when unrelated boxes enter TorchVision batched_nms, and verify a per-class repair against a float64 IoU oracle",
+      "problem": "vision",
+      "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "TorchVision",
+        "PyTorch",
+        "NumPy"
+      ],
+      "symptoms": [
+        "adding an unrelated box removed a detection",
+        "batched_nms and per-class nms disagree",
+        "box survival changes around 1000 boxes"
+      ],
+      "context": [
+        "TorchVision batched NMS offsets box coordinates by class ID and switches implementations based on tensor size. Floating-point rounding in those offsets, and adding an unrelated box, can change which original detections survive suppression.",
+        "nmscliff runs real TorchVision batched_nms against per-class nms and an independent float64 greedy IoU oracle, isolates boundary and dispatch-cliff witnesses, and verifies a numerically safer per-class repair without changing original boxes or scores."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python -m nmscliff gate --suite fixtures/nms.json\nuv run pytest -q",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/nmscliff",
+      "release": "https://github.com/openbenchwork/nmscliff/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/nmscliff/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/nmscliff/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
