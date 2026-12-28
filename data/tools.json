@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 127,
+  "tool_count": 128,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3759,6 +3759,36 @@
       "release": "https://github.com/openbenchwork/errorvoice/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/errorvoice/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/errorvoice/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "handoffecho",
+      "title": "Find filtered agent context that returns in later turns",
+      "tagline": "Detect delayed disclosure of filtered OpenAI Agents SDK handoff context across continuation strategies",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "OpenAI Agents SDK",
+        "SQLite"
+      ],
+      "symptoms": [
+        "private tool output filtered at handoff reappears later",
+        "preserved history leaks into destination agent turns",
+        "shared session bypasses handoff input filter"
+      ],
+      "context": [
+        "Handoff input filters can remove confidential tool output from the first destination prompt while preserved run history or a shared session still retains it. On later turns that retained history can be replayed into the destination agent, exposing content the filter appeared to remove.",
+        "handoffecho runs real OpenAI Agents SDK handoffs and continuation strategies over three turns with synthetic canaries, records actual destination model inputs, identifies delayed disclosures, and verifies a history-preserving isolated sanitized-session repair."
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run handoffecho gate\nuv run handoffecho check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/handoffecho",
+      "release": "https://github.com/openbenchwork/handoffecho/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/handoffecho/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/handoffecho/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
