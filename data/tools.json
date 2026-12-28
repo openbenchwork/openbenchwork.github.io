@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 111,
+  "tool_count": 112,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3276,6 +3276,37 @@
       "release": "https://github.com/openbenchwork/wheel-survivor/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/wheel-survivor/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/wheel-survivor/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "hashalias",
+      "title": "Measure errors forced by feature hashing collisions",
+      "tagline": "Detect distinct labelled examples made indistinguishable by feature hashing, quantify unavoidable classification errors and plan a verified hash width",
+      "problem": "data",
+      "category": "data",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "scikit-learn",
+        "SciPy",
+        "NumPy"
+      ],
+      "symptoms": [
+        "different examples become identical after feature hashing",
+        "signed hashing cancels features inside a row",
+        "changing hash width changed unavoidable classification errors"
+      ],
+      "context": [
+        "FeatureHasher and HashingVectorizer trade interpretability and collision risk for fixed-width sparse representations. Two distinct labelled examples can land on the same hashed vector, and a classifier using only that representation cannot tell them apart.",
+        "hashalias reports conflicting source rows, signed cancellations, the finite-sample minimum classification error forced by the hashed representation, and the smallest tested width meeting an additional-error bound."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run hashalias audit examples/toy.jsonl --label target --width 1024\nuv run hashalias plan examples/toy.jsonl --widths 256,512,1024,2048,4096,8192 \\\n  --max-extra-errors 0",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/hashalias",
+      "release": "https://github.com/openbenchwork/hashalias/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/hashalias/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/hashalias/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
