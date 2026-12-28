@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 116,
+  "tool_count": 117,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3429,6 +3429,36 @@
       "release": "https://github.com/openbenchwork/guardorder/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/guardorder/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/guardorder/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "parentdepth",
+      "title": "Explain why parent-document retrieval loses results",
+      "tagline": "Diagnose parent-document retrieval yield and compute verified minimum child-search depths",
+      "problem": "retrieval",
+      "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "plan"
+      ],
+      "ecosystem": [
+        "LangChain",
+        "NumPy"
+      ],
+      "symptoms": [
+        "ten matching chunks produce only one parent document",
+        "increasing retrieval depth stops finding new results",
+        "parent references missing or dangling after retrieval"
+      ],
+      "context": [
+        "Parent-document retrieval embeds small child chunks but returns their larger parent records. A single parent can dominate the child ranking, some child hits may lack parent identifiers, and dangling references or truncated exports can make increasing search depth look useless.",
+        "parentdepth explains every lost parent opportunity from exported child rankings and parent records, computes the smallest child-search depth for a declared parent count, distinguishes depth shortages from broken relationships, and refuses numeric recommendations when the target is unattainable."
+      ],
+      "quickstart": "uv sync --locked --dev\nuv run parentdepth diagnose workload.json\nuv run parentdepth recommend workload.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/parentdepth",
+      "release": "https://github.com/openbenchwork/parentdepth/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/parentdepth/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/parentdepth/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
