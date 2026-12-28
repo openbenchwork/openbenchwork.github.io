@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 128,
+  "tool_count": 129,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3789,6 +3789,38 @@
       "release": "https://github.com/openbenchwork/handoffecho/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/handoffecho/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/handoffecho/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "previewleak",
+      "title": "Find hidden EXIF previews that reveal redacted regions",
+      "tagline": "Audit hidden EXIF previews inside Hugging Face Parquet image datasets and verify metadata-only repairs",
+      "problem": "vision",
+      "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Datasets",
+        "PyArrow",
+        "Pillow",
+        "piexif"
+      ],
+      "symptoms": [
+        "redacted image still contains an old EXIF thumbnail",
+        "dataset Parquet leaks removed image regions",
+        "thumbnail removal broke dataset schema or pixels"
+      ],
+      "context": [
+        "Dataset images can still contain an embedded EXIF thumbnail from before a region was redacted. The dataset viewer shows the sanitized main image while the serialized Parquet artifact also carries a readable preview of the earlier content.",
+        "previewleak inspects image-feature cells in real Hugging Face Parquet datasets, compares embedded thumbnails with declared opaque-redaction rectangles, distinguishes leaks from safe or ambiguous geometry, and verifies metadata-only removal that preserves JPEG scan data, decoded pixels, labels and schema."
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run previewleak gate\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/previewleak",
+      "release": "https://github.com/openbenchwork/previewleak/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/previewleak/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/previewleak/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
