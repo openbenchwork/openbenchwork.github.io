@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 130,
+  "tool_count": 131,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3852,6 +3852,36 @@
       "release": "https://github.com/openbenchwork/foldcurve/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/foldcurve/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/foldcurve/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "pqmerge",
+      "title": "Catch FAISS shard merges that reinterpret stored vectors",
+      "tagline": "Classify and safely repair FAISS IVFPQ shard merges across incompatible product-quantization codebooks",
+      "problem": "retrieval",
+      "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "FAISS",
+        "NumPy"
+      ],
+      "symptoms": [
+        "merged FAISS index changes nearest neighbours",
+        "IVFPQ shards use different codebooks",
+        "same record IDs and counts look valid after merge"
+      ],
+      "context": [
+        "FAISS IVFPQ shards can share dimensions, list counts and code sizes while mapping the same product-quantization bytes to different centroids. Merging them preserves every record ID and count but can silently change reconstructed vectors and search results.",
+        "pqmerge executes real FAISS shard merges, classifies codebook compatibility, reconstructs and replays queries against source decoders, applies a copy-only exact code permutation when possible, and refuses lossless repair for genuinely changed codebooks."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run pqmerge gate\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/pqmerge",
+      "release": "https://github.com/openbenchwork/pqmerge/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/pqmerge/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/pqmerge/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
