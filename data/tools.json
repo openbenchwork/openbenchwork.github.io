@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 138,
+  "tool_count": 139,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4099,6 +4099,36 @@
       "release": "https://github.com/openbenchwork/missindex/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/missindex/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/missindex/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "deltafold",
+      "title": "Find reducers that reconstruct different agent state from write batches",
+      "tagline": "Exhaustive LangGraph DeltaChannel batching-invariance checker with minimal counterexamples and verified repairs",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangGraph",
+        "Hypothesis"
+      ],
+      "symptoms": [
+        "reconstructed agent state differs after checkpoint replay",
+        "reducer behaves differently for grouped writes",
+        "history keeps or drops messages depending on batch boundaries"
+      ],
+      "context": [
+        "LangGraph DeltaChannel checkpoints store a sentinel and rebuild accumulated state by applying recorded writes to a reducer in batches. A reducer that keeps recent messages, deduplicates or caps per-batch totals can look correct in live execution yet reconstruct different state after replay.",
+        "deltafold enumerates every contiguous partition of ordered writes, compares real DeltaChannel update results with reconstructed state through real LangGraph graph execution, minimizes discrepancies to deletion-minimal witnesses, and verifies safe reference reducers for bounded histories, deduplication and additive accounting."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python experiments/check_gate.py --check\nuv run deltafold audit --reducer deltafold.reducers:history_batch_cap2 --writes fixtures/corpora/corpus_00.jsonl --initial-state '[]' --out .runtime/audit.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/deltafold",
+      "release": "https://github.com/openbenchwork/deltafold/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/deltafold/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/deltafold/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
