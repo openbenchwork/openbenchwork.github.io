@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 146,
+  "tool_count": 147,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4344,6 +4344,38 @@
       "release": "https://github.com/openbenchwork/flowendpoint/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/flowendpoint/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/flowendpoint/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "maskbridge",
+      "title": "Find invented foreground from COCO-to-YOLO mask conversion",
+      "tagline": "Measure artificial bridge pixels and foreign-instance contamination from multipart COCO-to-YOLO segmentation conversion and verify least-damaging component orders",
+      "problem": "vision",
+      "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Ultralytics",
+        "OpenCV",
+        "pycocotools",
+        "NumPy"
+      ],
+      "symptoms": [
+        "multipart COCO polygon gained connecting pixels after YOLO conversion",
+        "bridge line crossed another annotated instance",
+        "labels syntactically valid but mask contains invented geometry"
+      ],
+      "context": [
+        "An object split by occlusion can have several disconnected COCO polygons. Ultralytics connects components with thin lines when forming one YOLO contour; rasterization turns those lines into extra foreground pixels, potentially inside another annotated object while conversion checks still pass.",
+        "maskbridge runs the real converter and rasterizer against a separate-component baseline, attributes added pixels and foreign contamination to bridge geometry, exhaustively evaluates component orders for least contamination then least artificial foreground, and verifies repaired labels preserve every original interior and class identity."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python experiments/run_benchmark.py\nuv run python experiments/check_gate.py",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/maskbridge",
+      "release": "https://github.com/openbenchwork/maskbridge/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/maskbridge/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/maskbridge/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
