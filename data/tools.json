@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 141,
+  "tool_count": 142,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4191,6 +4191,37 @@
       "release": "https://github.com/openbenchwork/choicewindow/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/choicewindow/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/choicewindow/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "mmrprefix",
+      "title": "Check diversity reranking survives the prefix you consume",
+      "tagline": "Audit whether MMR retrieval adapters preserve greedy selection order in returned prefixes and verify an order-preserving repair",
+      "problem": "retrieval",
+      "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangChain Chroma",
+        "ChromaDB",
+        "NumPy"
+      ],
+      "symptoms": [
+        "MMR returned the right documents in the wrong order",
+        "first retrieved prefix less diverse than intended",
+        "fixed context budget missed the second diverse result"
+      ],
+      "context": [
+        "Maximal marginal relevance computes a greedy selection order, but a vector-store adapter may rebuild the returned list by filtering the original similarity order. The set of selected documents is preserved while prefixes consumed under a context budget lose their intended diversity.",
+        "mmrprefix runs real embedded Chroma searches against an independent float64 greedy MMR oracle, reports same-membership order failures and measurable diversity regressions, and verifies an ordered adapter that reproduces every oracle prefix without changing membership."
+      ],
+      "quickstart": "uv sync --locked\nuv run python -m mmrprefix gate --seed 1729 --report .runtime/gate.json\nuv run pytest -q",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/mmrprefix",
+      "release": "https://github.com/openbenchwork/mmrprefix/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/mmrprefix/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/mmrprefix/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
