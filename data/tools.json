@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 117,
+  "tool_count": 118,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3459,6 +3459,35 @@
       "release": "https://github.com/openbenchwork/parentdepth/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/parentdepth/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/parentdepth/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "routeecho",
+      "title": "Find LangGraph nodes that still run after a routing decision",
+      "tagline": "Causal static-edge ablation diagnosis and minimal verified repair for unintended LangGraph node activations",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangGraph"
+      ],
+      "symptoms": [
+        "extra node runs after Command(goto) routing",
+        "notification or retrieval branch fires unintentionally",
+        "removing a static edge could break required nodes"
+      ],
+      "context": [
+        "LangGraph can keep an existing static edge active when a node returns Command(goto=...). Both routes may execute, so the final answer looks right while an extra notification, retrieval or expensive tool also ran.",
+        "routeecho executes fixture-backed graph factories on deterministic inputs, compares real traces against a routing-intent manifest, identifies the causal static edge set, and verifies the smallest deletion of up to two edges that preserves required activations or refuses unsafe repairs."
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run routeecho diagnose examples/faulty_command_notify.manifest.json\nuv run routeecho repair examples/faulty_command_notify.manifest.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/routeecho",
+      "release": "https://github.com/openbenchwork/routeecho/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/routeecho/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/routeecho/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
