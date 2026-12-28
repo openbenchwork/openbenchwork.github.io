@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 137,
+  "tool_count": 138,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -4069,6 +4069,36 @@
       "release": "https://github.com/openbenchwork/resampleclock/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/resampleclock/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/resampleclock/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "missindex",
+      "title": "Catch embedding vectors reassigned after partial cache hits",
+      "tagline": "Exhaustively verify how embedding gateways reassemble cached rows and provider sub-batches before clients associate vectors with documents",
+      "problem": "retrieval",
+      "category": "retrieval",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LiteLLM",
+        "NumPy"
+      ],
+      "symptoms": [
+        "cached embedding rows moved to wrong documents",
+        "provider response indices refer to sub-batch instead of request",
+        "unique embedding indices still contain swapped vectors"
+      ],
+      "context": [
+        "Embedding gateways merge cached document vectors with provider responses for uncached sub-batches. Provider indices refer to that sub-batch, so skipping translation back to original request positions can silently associate vectors with the wrong documents; reindexing can even make indices unique while keeping wrong ownership.",
+        "missindex invokes the real LiteLLM cache merge helper across every partial-hit layout and miss permutation, reproduces the upstream eight-item example, detects unique-indices-wrong-vectors cases, verifies a reference merger that validates provider-local indices before translation, and rejects malformed responses atomically."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python experiments/generate_evidence.py\nuv run python experiments/check_gate.py --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/missindex",
+      "release": "https://github.com/openbenchwork/missindex/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/missindex/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/missindex/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
