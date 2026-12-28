@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 118,
+  "tool_count": 120,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3488,6 +3488,67 @@
       "release": "https://github.com/openbenchwork/routeecho/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/routeecho/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/routeecho/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "classaxis",
+      "title": "Detect class-identity drift across datasets and predictions",
+      "tagline": "Reconcile dataset class axes, prediction column sidecars and metrics with authoritative class names",
+      "problem": "data",
+      "category": "data",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "Hugging Face Datasets",
+        "Torchvision",
+        "scikit-learn"
+      ],
+      "symptoms": [
+        "validation labels use a different class order",
+        "missing class shifted every integer label",
+        "prediction columns no longer match training classes"
+      ],
+      "context": [
+        "Independent dataset splits and saved prediction matrices can each use valid integer class IDs while meaning different classes. A missing category, a different sort order or lexicographically sorted numeric folders silently changes accuracy and per-class metrics.",
+        "classaxis loads real Hugging Face ClassLabel and Torchvision ImageFolder splits, compares them with prediction-column sidecars using authoritative class names, reports row-level witnesses and confusion-matrix deltas, verifies repaired metrics, and refuses ambiguous remapping."
+      ],
+      "quickstart": "uv sync --locked --extra dev\nuv run python experiments/run_eval.py\nuv run classaxis audit --train .runtime/fixtures/main/main-01/train_hf \\\n  --val .runtime/fixtures/main/main-01/val_hf \\\n  --predictions .runtime/fixtures/main/main-01/predictions.npy \\\n  --sidecar .runtime/fixtures/main/main-01/predictions.columns.json \\\n  --out audit.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/classaxis",
+      "release": "https://github.com/openbenchwork/classaxis/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/classaxis/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/classaxis/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "maskarea",
+      "title": "Explain segmentation AP changes from an extra bbox field",
+      "tagline": "Forensic auditor for COCO segmentation AP changes caused by an extra bounding-box field",
+      "problem": "vision",
+      "category": "preprocessing",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "pycocotools",
+        "NumPy"
+      ],
+      "symptoms": [
+        "segmentation AP changed after adding bounding boxes",
+        "COCO object size bucket shifted",
+        "same masks scored differently with boxes present"
+      ],
+      "context": [
+        "COCO result loading chooses its annotation branch from the first result. If a prediction file includes bounding boxes, pycocotools assigns area from box width times height even when evaluation matches segmentation masks, so small, medium and large AP buckets can change while masks and scores stay identical.",
+        "maskarea runs real COCOeval on independent copies with boxes and mask-only, attributes changed ignore flags and matches to individual detections, and writes a verified mask-only result file that preserves every mask, score, image ID and category ID."
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run python examples/audit_demo.py",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/maskarea",
+      "release": "https://github.com/openbenchwork/maskarea/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/maskarea/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/maskarea/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
