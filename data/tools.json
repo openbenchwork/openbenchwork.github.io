@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 112,
+  "tool_count": 113,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3307,6 +3307,37 @@
       "release": "https://github.com/openbenchwork/hashalias/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/hashalias/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/hashalias/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "qidgap",
+      "title": "Detect retrieval eval wins caused by missing queries",
+      "tagline": "Audit TREC and BEIR retrieval evaluation artifacts for missing query IDs, score inflation and winner reversals",
+      "problem": "serving",
+      "category": "serving",
+      "capabilities": [
+        "audit",
+        "verify"
+      ],
+      "ecosystem": [
+        "trec_eval",
+        "ir-measures",
+        "pytrec-eval-terrier"
+      ],
+      "symptoms": [
+        "retrieval scores rose after failed queries disappeared",
+        "evaluation dropped missing queries from the denominator",
+        "winner flips when every judged query is counted"
+      ],
+      "context": [
+        "Retrieval evaluation usually assumes every judged query appears in every run. When a request fails and its result is omitted, evaluators can drop that query from the denominator, making a system look better while covering fewer queries.",
+        "qidgap reconciles qrels, TREC/BEIR runs and an optional execution manifest, matches pinned trec_eval, ir-measures and pytrec-eval-terrier scores, calculates tight score bounds for unresolved queries, and emits exact rerun manifests and winner-reversal witnesses."
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run --no-sync python experiments/build_trec_eval.py\nuv run --no-sync qidgap compare qrels.tsv baseline.run candidate.run \\\n  --manifest execution.jsonl --metrics recall@5,ndcg@5 --output report.json",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/qidgap",
+      "release": "https://github.com/openbenchwork/qidgap/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/qidgap/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/qidgap/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
