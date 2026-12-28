@@ -1,6 +1,6 @@
 {
   "generated_for": "openbenchwork.github.io",
-  "tool_count": 126,
+  "tool_count": 127,
   "category_count": 10,
   "problem_count": 7,
   "tools": [
@@ -3728,6 +3728,37 @@
       "release": "https://github.com/openbenchwork/nmscliff/releases/tag/v0.1.0",
       "gate": "https://github.com/openbenchwork/nmscliff/blob/v0.1.0/GATE.md",
       "gate_report": "https://github.com/openbenchwork/nmscliff/blob/v0.1.0/reports/gate.json"
+    },
+    {
+      "slug": "errorvoice",
+      "title": "Find tool failures that look like successful results to the model",
+      "tagline": "Paired-execution checker for agent tool failures that look identical to successful executions",
+      "problem": "agents",
+      "category": "agents",
+      "capabilities": [
+        "audit",
+        "repair"
+      ],
+      "ecosystem": [
+        "LangChain",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "symptoms": [
+        "failed tool call reached model with same payload as success",
+        "handled ToolException disappeared before next model turn",
+        "empty result indistinguishable from lookup failure"
+      ],
+      "context": [
+        "Agent frameworks can record a tool outcome as success or error while provider message converters discard that status. A failed lookup whose exception handler returns an empty result can reach the next model call looking identical to a successful empty result.",
+        "errorvoice executes matched real StructuredTool success and handled-ToolException runs with identical content and call IDs, compares model-visible payloads from pinned OpenAI and Anthropic converters, and verifies an opt-in versioned JSON envelope that preserves status and content across both adapters."
+      ],
+      "quickstart": "uv sync --frozen --extra dev\nuv run errorvoice gate\nuv run errorvoice gate --check",
+      "language": "Python",
+      "repo": "https://github.com/openbenchwork/errorvoice",
+      "release": "https://github.com/openbenchwork/errorvoice/releases/tag/v0.1.0",
+      "gate": "https://github.com/openbenchwork/errorvoice/blob/v0.1.0/GATE.md",
+      "gate_report": "https://github.com/openbenchwork/errorvoice/blob/v0.1.0/reports/gate.json"
     }
   ]
 }
