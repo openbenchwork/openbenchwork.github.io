@@ -1,0 +1,28 @@
+{
+  "start_here": [
+    {
+      "slug": "collatecast",
+      "note": "PyTorch default_collate can silently narrow mixed numeric batches, with outcomes depending on sample order."
+    },
+    {
+      "slug": "dropany",
+      "note": "pandas dropna defaults can remove rows because an optional or payload column has a missing cell."
+    },
+    {
+      "slug": "tailblind",
+      "note": "Stored chunks can return from search even when their ending never reached the embedding."
+    },
+    {
+      "slug": "pplledger",
+      "note": "Sliding-window perplexity can drop the very token a new window was meant to score."
+    },
+    {
+      "slug": "previewleak",
+      "note": "Redacted image datasets can retain old EXIF thumbnails that reveal removed content."
+    },
+    {
+      "slug": "finaleffects",
+      "note": "Pydantic AI upgrades can execute tool side effects the previous version skipped."
+    }
+  ]
+}

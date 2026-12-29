@@ -82,6 +82,7 @@ root-relative for GitHub Pages.
 | `data/capabilities.json` | Audit / Verify / Repair / Fixtures / Plan definitions |
 | `data/categories.json` | Ten subject areas used as a secondary filter |
 | `data/notes.json` | Field note metadata, figures and article sections |
+| `data/start_here.json` | Homepage “Start here” curation: ordered tool slugs and symptom notes |
 | `templates/base.html` | Shared head, header, footer and script shell |
 | `templates/home.html`, `checks.html`, `tool.html`, `note.html`, `notes_index.html`, `method.html`, `404.html` | Page templates |
 | `assets/styles.css` | Editorial stylesheet, responsive rules and print styles |

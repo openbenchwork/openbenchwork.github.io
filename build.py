@@ -118,6 +118,7 @@ def load_site_data() -> dict[str, Any]:
     capabilities_doc = load_json(DATA / "capabilities.json")
     tools_doc = load_json(DATA / "tools.json")
     notes_doc = load_json(DATA / "notes.json")
+    start_doc = load_json(DATA / "start_here.json")
 
     categories = _require_ordered_items(
         categories_doc.get("categories"), REQUIRED_CATEGORY_FIELDS, "category"
@@ -280,6 +281,28 @@ def load_site_data() -> dict[str, Any]:
                 raise BuildError(f"note {slug} has an invalid section")
     notes = sorted(notes_raw, key=lambda note: str(note["number"]))
 
+    start_raw = start_doc.get("start_here")
+    if not isinstance(start_raw, list) or not start_raw:
+        raise BuildError("start_here.json must contain a non-empty start_here list")
+    seen_start: set[str] = set()
+    start_entries: list[dict[str, str]] = []
+    for index, raw in enumerate(start_raw):
+        if (
+            not isinstance(raw, dict)
+            or not isinstance(raw.get("slug"), str)
+            or not isinstance(raw.get("note"), str)
+            or not raw["slug"].strip()
+            or not raw["note"].strip()
+        ):
+            raise BuildError(f"start_here entry {index} must contain non-empty slug and note")
+        slug = _require_slug(raw["slug"], "start_here entry")
+        if slug in seen_start:
+            raise BuildError(f"duplicate start_here slug {slug!r}")
+        if slug not in seen_tools:
+            raise BuildError(f"start_here refers to unknown tool {slug!r}")
+        seen_start.add(slug)
+        start_entries.append({"slug": slug, "note": raw["note"].strip()})
+
     category_order = {category["slug"]: index for index, category in enumerate(categories)}
     problem_order = {problem["slug"]: index for index, problem in enumerate(problems)}
     tools.sort(
@@ -290,16 +313,22 @@ def load_site_data() -> dict[str, Any]:
             str(tool["slug"]),
         )
     )
+    tool_by_slug = {tool["slug"]: tool for tool in tools}
+    start_here = [
+        {"slug": entry["slug"], "note": entry["note"], "tool": tool_by_slug[entry["slug"]]}
+        for entry in start_entries
+    ]
     return {
         "categories": categories,
         "problems": problems,
         "capabilities": capabilities,
         "tools": tools,
         "notes": notes,
+        "start_here": start_here,
         "category_by_slug": {category["slug"]: category for category in categories},
         "problem_by_slug": {problem["slug"]: problem for problem in problems},
         "capability_by_slug": capability_by_slug,
-        "tool_by_slug": {tool["slug"]: tool for tool in tools},
+        "tool_by_slug": tool_by_slug,
     }
 
 
@@ -538,11 +567,49 @@ def render_note_cards(data: dict[str, Any]) -> str:
     return "\n".join(cards)
 
 
+START_COUNT_WORDS = {
+    1: "One",
+    2: "Two",
+    3: "Three",
+    4: "Four",
+    5: "Five",
+    6: "Six",
+    7: "Seven",
+    8: "Eight",
+    9: "Nine",
+    10: "Ten",
+}
+
+
+def render_start_here(data: dict[str, Any]) -> str:
+    cards: list[str] = []
+    for entry in data["start_here"]:
+        tool = entry["tool"]
+        problem = data["problem_by_slug"][tool["problem"]]
+        cards.append(
+            f"""<a class="start-card" href="/tools/{escape(tool["slug"])}/" data-problem="{escape(tool["problem"])}">
+  <span class="start-top"><span class="start-problem"><span class="problem-mark" aria-hidden="true"></span>{escape(problem["title"])}</span><span class="start-arrow" aria-hidden="true">→</span></span>
+  <strong class="start-title">{escape(tool["title"])}</strong>
+  <span class="start-note">{escape(entry["note"])}</span>
+  <span class="start-slug">{escape(tool["slug"])}</span>
+</a>"""
+        )
+    return "\n".join(cards)
+
+
+def start_here_title(data: dict[str, Any]) -> str:
+    count = len(data["start_here"])
+    number = START_COUNT_WORDS.get(count, str(count))
+    return f"{number} checks worth trying first."
+
+
 def _home_body(data: dict[str, Any]) -> str:
     template = _template("home.html")
     return _fill(
         template,
         {
+            "[[START_HERE_HTML]]": render_start_here(data),
+            "[[START_TITLE]]": escape(start_here_title(data)),
             "[[NOTE_CARDS_HTML]]": render_note_cards(data),
             "[[PROBLEM_CARDS_HTML]]": render_problem_cards(data),
             "[[TOOL_COUNT]]": str(len(data["tools"])),

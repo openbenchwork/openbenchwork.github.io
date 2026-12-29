@@ -207,6 +207,17 @@ class DataTests(unittest.TestCase):
         ]
         self.assertEqual(keys, sorted(keys))
 
+    def test_start_here_curation_is_valid(self) -> None:
+        entries = self.data["start_here"]
+        self.assertEqual(len(entries), 6)
+        slugs = [entry["slug"] for entry in entries]
+        self.assertEqual(len(set(slugs)), len(slugs))
+        for entry in entries:
+            self.assertIn(entry["slug"], self.data["tool_by_slug"])
+            self.assertEqual(entry["tool"]["slug"], entry["slug"])
+            self.assertTrue(entry["note"].strip())
+        self.assertEqual(len({entry["tool"]["problem"] for entry in entries}), len(entries))
+
     def test_notes_are_valid_and_point_at_real_tools(self) -> None:
         for note in self.raw_notes:
             slug = note["slug"]
@@ -275,6 +286,23 @@ class GeneratedSiteTests(unittest.TestCase):
             self.home,
         )
         self.assertNotIn("collatecast/blob/v0.1.0/LICENSE", self.home)
+
+    def test_homepage_start_here_curation(self) -> None:
+        self.assertIn('id="start-here"', self.home)
+        self.assertIn("Start here", self.home)
+        self.assertIn(build.escape(build.start_here_title(self.data)), self.home)
+        start_links = [
+            anchor
+            for anchor in self.home_parser.anchors
+            if "start-card" in str(anchor["attrs"].get("class", "")).split()
+        ]
+        self.assertEqual(
+            [anchor["attrs"].get("href") for anchor in start_links],
+            [f"/tools/{entry['slug']}/" for entry in self.data["start_here"]],
+        )
+        for entry in self.data["start_here"]:
+            self.assertIn(build.escape(entry["tool"]["title"]), self.home)
+            self.assertIn(build.escape(entry["note"]), self.home)
 
     def test_homepage_links_every_problem_and_note(self) -> None:
         hrefs = [str(anchor["attrs"].get("href", "")) for anchor in self.home_parser.anchors]
